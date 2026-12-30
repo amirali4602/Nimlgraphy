@@ -1,3 +1,5 @@
+import { galleryItems, categoryLabels } from "./gallery-data.js";
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
 
@@ -14,8 +16,49 @@ navigation?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+const gallery = document.querySelector("#gallery");
 const filters = document.querySelectorAll("[data-filter]");
-const cards = document.querySelectorAll(".gallery-card");
+
+function createGalleryCard(item) {
+  const article = document.createElement("article");
+  article.className = item.featured ? "gallery-card gallery-card-large" : "gallery-card";
+  article.dataset.category = item.category;
+  article.dataset.imageId = item.id;
+
+  const button = document.createElement("button");
+  button.className = "photo-button";
+  button.type = "button";
+  button.setAttribute("aria-label", `نمایش تصویر بزرگ: ${item.title}`);
+
+  const image = document.createElement("img");
+  image.src = item.thumbnail;
+  image.alt = item.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+
+  const openIcon = document.createElement("span");
+  openIcon.className = "photo-open";
+  openIcon.setAttribute("aria-hidden", "true");
+  openIcon.textContent = "↗";
+
+  button.append(image, openIcon);
+
+  const meta = document.createElement("div");
+  meta.className = "photo-meta";
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+  const detail = document.createElement("span");
+  detail.textContent = `${categoryLabels[item.category]} · ${item.year}`;
+  meta.append(title, detail);
+  article.append(button, meta);
+  return article;
+}
+
+if (gallery) {
+  const fragment = document.createDocumentFragment();
+  galleryItems.forEach((item) => fragment.append(createGalleryCard(item)));
+  gallery.append(fragment);
+}
 
 filters.forEach((filter) => {
   filter.addEventListener("click", () => {
@@ -25,7 +68,7 @@ filters.forEach((filter) => {
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    cards.forEach((card) => {
+    gallery?.querySelectorAll(".gallery-card").forEach((card) => {
       card.hidden = category !== "all" && card.dataset.category !== category;
     });
   });
@@ -34,23 +77,32 @@ filters.forEach((filter) => {
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox?.querySelector("img");
 const lightboxCaption = lightbox?.querySelector("figcaption");
+const lightboxClose = lightbox?.querySelector(".lightbox-close");
+let lastFocusedPhoto = null;
 
-document.querySelectorAll(".photo-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = button.dataset.full;
-    lightboxImage.alt = button.querySelector("img")?.alt ?? "";
-    if (lightboxCaption) lightboxCaption.textContent = button.dataset.caption ?? "";
-    lightbox.showModal();
-  });
+gallery?.addEventListener("click", (event) => {
+  const button = event.target.closest(".photo-button");
+  if (!button || !lightbox || !lightboxImage) return;
+
+  const card = button.closest(".gallery-card");
+  const item = galleryItems.find((entry) => entry.id === card?.dataset.imageId);
+  if (!item) return;
+
+  lastFocusedPhoto = button;
+  lightboxImage.src = item.full;
+  lightboxImage.alt = item.alt;
+  if (lightboxCaption) lightboxCaption.textContent = item.title;
+  lightbox.showModal();
+  lightboxClose?.focus();
 });
 
-lightbox?.querySelector(".lightbox-close")?.addEventListener("click", () => lightbox.close());
+lightboxClose?.addEventListener("click", () => lightbox.close());
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 lightbox?.addEventListener("close", () => {
   if (lightboxImage) lightboxImage.src = "";
+  lastFocusedPhoto?.focus();
 });
 
 const year = document.querySelector("#year");
