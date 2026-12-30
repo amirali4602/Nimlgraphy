@@ -16,9 +16,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: نصب وابستگی‌ها
-        run: npm install
-      - name: بررسی syntax
+      - name: بررسی ساختار سایت
         run: npm run check
       - name: اجرای آزمون‌ها
         run: npm test
