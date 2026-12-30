@@ -3,17 +3,28 @@ import { galleryItems, categoryLabels } from "./gallery-data.js";
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
 
+function closeMenu({ restoreFocus = false } = {}) {
+  menuButton?.setAttribute("aria-expanded", "false");
+  menuButton?.setAttribute("aria-label", "باز کردن منو");
+  navigation?.classList.remove("is-open");
+  if (restoreFocus) menuButton?.focus();
+}
+
 menuButton?.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
   menuButton.setAttribute("aria-expanded", String(!isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "باز کردن منو" : "بستن منو");
   navigation?.classList.toggle("is-open", !isOpen);
 });
 
 navigation?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuButton?.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-  });
+  link.addEventListener("click", () => closeMenu());
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+    closeMenu({ restoreFocus: true });
+  }
 });
 
 const gallery = document.querySelector("#gallery");
