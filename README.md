@@ -1,29 +1,32 @@
 # Nimlgraphy
 
-A personal photography portfolio website for Nima.
-
-> وضعیت: زیرساخت اولیه پروژه در Sprint 0 آماده‌سازی می‌شود. پیاده‌سازی رابط نهایی تا زمان بررسی فایل مرجع Figma عمداً آغاز نشده است.
+وب‌سایت شخصی و نمونه‌کارهای عکاسی نیما.
 
 ## فناوری‌ها
-- Frontend: HTML, CSS و JavaScript استاندارد (بدون فریم‌ورک)
-- Backend: Node.js و Express
-- Tests/CI: Node.js test runner و GitHub Actions
+- HTML5 معنایی
+- CSS استاندارد و واکنش‌گرا
+- JavaScript خالص با ES Modules
+- بدون فریم‌ورک، بدون وابستگی runtime و بدون بک‌اند
 
-## شروع محلی
+## اجرای محلی
+فایل `index.html` را مستقیماً باز کنید یا یک سرور فایل استاتیک اجرا کنید. در صورت نصب Node.js 20 یا جدیدتر:
 ```bash
-npm install
-npm run dev
+npm start
 ```
-سپس نشانی `http://localhost:3000` را باز کنید.
+سپس `http://localhost:4173` را باز کنید.
 
-## مستندات
-مستندات و توضیحات فنی پروژه به زبان فارسی در پوشه `docs/` نگهداری می‌شوند.
-- [وضعیت پروژه](docs/PROJECT_STATE.md)
-- [نقشه راه](docs/ROADMAP.md)
-- [معماری](docs/ARCHITECTURE.md)
-- [پایگاه دانش](docs/KNOWLEDGE_BASE.md)
-- [راهنمای مشارکت](docs/CONTRIBUTING.md)
-- [تحویل به نشست بعدی](docs/CHATGPT_HANDOFF.md)
+## بررسی کیفیت
+```bash
+npm test
+npm run check
+```
 
-## طراحی
-[مرجع Figma و وضعیت دسترسی](design/figma-reference.md)
+## ساختار
+- `index.html`: صفحه اصلی
+- `css/styles.css`: طراحی و واکنش‌گرایی
+- `js/main.js`: منوی موبایل، فیلتر گالری و lightbox
+- `tests/`: آزمون‌های ساختاری و رفتاری پایه
+- `docs/`: مستندات فارسی پروژه
+
+## وضعیت محتوا و طراحی
+تصاویر فعلی نمونه‌های نمایشی هستند و باید با تصاویر واقعی و تأییدشده نیما جایگزین شوند. فایل Figma مرجع در `design/figma-reference.md` ثبت شده؛ تا زمان دسترسی به آن، این نسخه را نباید پیاده‌سازی نهایی مطابق Figma معرفی کرد.
