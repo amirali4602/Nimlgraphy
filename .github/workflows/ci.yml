@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+      - name: راه‌اندازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: نصب وابستگی‌ها
+        run: npm install
+      - name: بررسی syntax
+        run: npm run check
+      - name: اجرای آزمون‌ها
+        run: npm test
