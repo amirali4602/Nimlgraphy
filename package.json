@@ -5,7 +5,6 @@
   "description": "وب‌سایت استاتیک نمونه‌کارهای عکاسی نیما",
   "type": "module",
   "scripts": {
-    "start": "node scripts/serve.js",
     "check": "node scripts/check.js && node --check js/main.js",
     "test": "node --test"
   },
