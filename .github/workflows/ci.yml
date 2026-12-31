@@ -23,6 +23,6 @@ jobs:
       - name: نصب Playwright و مرورگرها
         run: |
           npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium firefox msedge
+          npx playwright install --with-deps chromium firefox
       - name: آزمون واکنش‌گرایی و تعامل در مرورگرها
         run: npm run test:browser

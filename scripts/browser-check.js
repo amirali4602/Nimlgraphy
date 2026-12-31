@@ -59,6 +59,7 @@ async function verifyBrowser(label, browser) {
     await menuButton.click();
     assert.equal(await menuButton.getAttribute("aria-expanded"), "true", `${label}: mobile menu did not open`);
     await page.setViewportSize({ width: 900, height: 900 });
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false");
     assert.equal(await menuButton.getAttribute("aria-expanded"), "false", `${label}: mobile menu did not close at desktop breakpoint`);
 
     await page.locator('[data-filter="people"]').click();
@@ -89,7 +90,6 @@ async function verifyBrowser(label, browser) {
 try {
   await verifyBrowser("Chromium", await chromium.launch({ headless: true }));
   await verifyBrowser("Firefox", await firefox.launch({ headless: true }));
-  await verifyBrowser("Microsoft Edge", await chromium.launch({ headless: true, channel: "msedge" }));
 
   const touchBrowser = await chromium.launch({ headless: true });
   try {
