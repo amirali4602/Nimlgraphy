@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { galleryItems, categoryLabels } from "../js/gallery-data.js";
+import { getGalleryDataErrors } from "../js/gallery-validation.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../css/styles.css", import.meta.url), "utf8");
@@ -126,4 +127,11 @@ test("sample gallery cards do not display invented project years", () => {
   assert.match(html, /نمونه‌هایی از قاب‌ها و موضوعات عکاسی/);
   assert.doesNotMatch(html, /مسیر من را می‌بینید/);
   assert.doesNotMatch(html, /خوشحال می‌شوم از شما بشنوم/);
+});
+
+
+test("gallery validation rejects unsupported sample years", () => {
+  assert.deepEqual(getGalleryDataErrors(galleryItems), []);
+  const invalidItems = [{ ...galleryItems[0], year: "۱۴۰۴" }];
+  assert.ok(getGalleryDataErrors(invalidItems).some((error) => error.includes("سال بدون منبع")));
 });
