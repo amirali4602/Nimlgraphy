@@ -38,6 +38,23 @@ test("gallery is rendered from the content module and has accessible filters", (
   assert.match(js, /lastFocusedPhoto\?\.focus/);
 });
 
+test("page provides share metadata and a local SVG favicon", () => {
+  assert.match(html, /name="description"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  assert.match(html, /name="twitter:card"/);
+  assert.match(html, /href="assets\/favicon\.svg"/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+});
+
+test("keyboard and focus affordances are present", () => {
+  assert.match(html, /class="skip-link"/);
+  assert.match(css, /:focus-visible/);
+  assert.match(js, /event\.key === "Escape"/);
+  assert.match(js, /closeMenu\(\{ restoreFocus: true \}\)/);
+  assert.match(js, /lastFocusedPhoto\?\.focus/);
+});
+
 test("stylesheet includes mobile and reduced-motion support", () => {
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /prefers-reduced-motion/);
