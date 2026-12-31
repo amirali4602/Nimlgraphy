@@ -18,5 +18,11 @@ jobs:
           node-version: 20
       - name: بررسی ساختار سایت
         run: npm run check
-      - name: اجرای آزمون‌ها
+      - name: اجرای آزمون‌های واحد
         run: npm test
+      - name: نصب Playwright و مرورگرها
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium firefox msedge
+      - name: آزمون واکنش‌گرایی و تعامل در مرورگرها
+        run: npm run test:browser
