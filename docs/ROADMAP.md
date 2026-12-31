@@ -49,7 +49,9 @@
 - [x] ارزیابی GitHub Pages به‌عنوان گزینه اصلی و Cloudflare Pages به‌عنوان جایگزین
 - [x] تهیه راهنمای فارسی انتشار و به‌روزرسانی محتوا در `docs/DEPLOYMENT.md`
 - [x] افزودن workflow دستی GitHub Pages در `.github/workflows/deploy.yml`
-- [x] محدودکردن artifact به فایل‌های عمومی موردنیاز سایت
+- [x] افزودن `actions/configure-pages` و محدودکردن artifact به فایل‌های عمومی موردنیاز سایت
+- [x] موفقیت CI روی head دقیق `6b506822ed118383b999cd839493f90c20096f8f`، run `53002482333`
+- [x] ادغام PR #7؛ merge SHA برابر `631223b8d4b4ae4e85da85ee04c2c4880eda23a6`
 - [ ] تنظیم Source مخزن روی GitHub Actions در Settings → Pages
 - [ ] اجرای workflow و تأیید اولین انتشار زنده
 - [ ] بررسی URL واقعی و مسیرهای CSS، JS و assets در محیط Pages
