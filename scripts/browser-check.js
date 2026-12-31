@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { once } from "node:events";
 import { chromium, firefox } from "playwright";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
