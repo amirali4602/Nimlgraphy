@@ -44,10 +44,14 @@
 - [x] افزودن بررسی overflow، منوی واکنش‌گرا، فیلتر گالری، lightbox صفحه‌کلید و حالت landscape
 - [x] افزودن emulation لمس و reduced-motion به آزمون مرورگر
 - [x] موفقیت CI روی head SHA دقیق `bfd0d99568186d9dd01cafc7a0bde1d495f565ee`، run `52957050000`
-- [ ] اجرای مجدد CI پس از ثبت نتیجه نهایی در مستندات روی head نهایی PR #5
+- [x] موفقیت CI روی head نهایی PR #5 یعنی `470e50df3a74e792945249baf05a770a7aed26e3`، run `52957268174` (تمام ۷ مرحله موفق)
+- [x] نبود review submission و review thread باز؛ PR از نظر GitHub mergeable است
+- [ ] squash merge PR #5 پس از موفقیت CI دقیق و بررسی نهایی وضعیت PR
+
+### چک‌لیست پذیرش پیش از انتشار (پس از merge)
 - [ ] بررسی بصری دستی روی Chrome، Firefox و Edge در اندازه‌های دسکتاپ، تبلت و موبایل
-- [ ] بررسی landscape، بزرگ‌نمایی مرورگر، لمس واقعی، کنتراست و screen reader
-- [ ] squash merge PR #5 پس از تکمیل gateهای CI و QA
+- [ ] بررسی landscape، بزرگ‌نمایی مرورگر و لمس واقعی
+- [ ] بررسی کنتراست رنگ‌ها و screen reader
 
 ## Sprint 5 — انتشار استاتیک
 - انتخاب میزبان استاتیک
