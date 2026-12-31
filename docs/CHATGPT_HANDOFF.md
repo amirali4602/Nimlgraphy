@@ -6,55 +6,47 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 مخزن: https://github.com/amirali4602/Nimlgraphy
 
 ## تصمیم فنی
-فقط HTML، CSS و JavaScript خالص با ES Modules؛ بدون فریم‌ورک، Express، backend، API یا پایگاه داده. ابزارهای Playwright فقط در CI نصب می‌شوند و بخشی از خروجی سایت نیستند.
+فقط HTML، CSS و JavaScript خالص با ES Modules؛ بدون framework، backend، API یا پایگاه داده. ارتباط با کاربر انگلیسی و مستندات مخزن فارسی باشند.
 
 ## وضعیت GitHub
-- PRهای #1 تا #4 ادغام شده‌اند.
-- PR #4 (Sprint 3) با CI موفق روی head SHA دقیق `7761a96af98b406563755db83ed647362516dc57` ادغام شد.
-- SHA ادغام PR #4 و مبنای Sprint 4: `9952cda6bad21c24bb69670d695da551681f71f0`.
-- PR #5 برای Sprint 4 باز است: https://github.com/amirali4602/Nimlgraphy/pull/5
-- شاخه: `feat/sprint-04-responsive-refinement`
-- head فعلی PR #5: `470e50df3a74e792945249baf05a770a7aed26e3`.
-- CI run `52957268174` روی همین head دقیق با موفقیت کامل شد؛ هر هفت مرحله workflow موفق هستند.
-- اجرای مرورگر پیشین `52957050000` روی SHA `bfd0d99568186d9dd01cafc7a0bde1d495f565ee` نیز Chromium، Firefox، Microsoft Edge و emulation لمس/reduced-motion را PASS کرد.
-- اجرای قبلی `52956952775` به‌دلیل مسیر ریشه سرور آزمون شکست خورد؛ اصلاح شد و اجرای موفق بعدی آن را پوشش داد.
-- PR #5 باز و mergeable است؛ هنوز merge نشده. review submission و review thread وجود ندارد.
-- بررسی بصری دستی، لمس واقعی، بزرگ‌نمایی، کنتراست و screen reader به‌عنوان چک‌لیست پذیرش پیش از انتشار باقی می‌مانند، نه آزمون‌هایی که ادعا شود در CI انجام شده‌اند.
+- PRهای #1 تا #5 ادغام شده‌اند.
+- PR #5 (Sprint 4) با روش squash ادغام شد.
+- merge SHA و مبنای main: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
+- head نهایی PR #5: `081ff42aecea24b7c696414234557ce0ab96a1a8`.
+- CI run `52999487353` روی head دقیق PR موفق شد؛ تمام مراحل workflow موفق بودند.
+- GitHub بسته و merged بودن PR #5 را تأیید کرد و مقایسه main با merge SHA وضعیت identical داشت.
+- run مجزای push/post-merge برای merge SHA در بررسی فعلی یافت نشد؛ آن را موفق فرض نکن.
+- شاخه فعال Sprint 5: `feat/sprint-05-static-deployment` (بر پایه merge SHA بالا).
 
-## کارهای Sprint 4
-- فایل مستقل `css/responsive.css` برای اصلاحات responsive اضافه شد.
-- breakpointهای تبلت، موبایل و نمایشگرهای باریک تا عرض ۳۲۰ پیکسل پوشش داده شده‌اند.
-- کنترل‌های لمسی حداقل اندازه ۴۴ پیکسل دارند.
-- اندازه lightbox برای viewport کوتاه و حالت افقی بهبود یافته است.
-- منوی موبایل با تغییر اندازه به حالت دسکتاپ بسته می‌شود.
-- آزمون‌های ساختاری برای breakpointها، کنترل‌های لمسی و رفتار resize اضافه شده‌اند.
-- اسکریپت `scripts/browser-check.js` با Playwright اضافه شده است.
-- CI مرورگرهای Chromium، Firefox و Microsoft Edge را نصب می‌کند و آزمون‌های overflow، منو، فیلتر، lightbox، صفحه‌کلید، بازیابی focus و landscape را اجرا می‌کند.
-- emulation لمس و prefers-reduced-motion نیز در Chromium بررسی می‌شوند.
+## Sprint 5 — تغییرات ثبت‌شده در branch
+- `docs/DEPLOYMENT.md`: راهنمای فارسی انتخاب میزبان، تنظیم Pages، اولین انتشار، artifact، به‌روزرسانی محتوا، دامنه و چک‌لیست انتشار.
+- `.github/workflows/deploy.yml`: انتشار دستی GitHub Pages با trigger از نوع `workflow_dispatch`.
+- workflow آزمون‌های `npm run check` و `npm test` را اجرا می‌کند.
+- فقط `index.html`، `css/`، `js/` و `assets/` در پوشه `_site` قرار می‌گیرند؛ docs و تست‌ها وارد artifact نمی‌شوند.
+- GitHub Pages از طریق Settings هنوز روی GitHub Actions تنظیم نشده و deploy واقعی انجام نشده است.
+- تنظیم Pages با ابزارهای موجود قابل تغییر نبود؛ راهنمای دستی در DEPLOYMENT.md آمده است.
+- پس از تنظیم Source و اولین deploy موفق، trigger خودکار push به main را فعال کن.
+- Cloudflare Pages جایگزین دارای preview deployment برای branch و PR است.
 
-## محدودیت‌های محتوا و طراحی
-- تصاویر Unsplash فقط نمونه نمایشی هستند و نباید عکس واقعی نیما معرفی شوند.
-- اطلاعات تماس، تاریخ‌ها، مکان‌ها و توضیحات پروژه‌ها نباید حدس زده شوند.
-- دامنه canonical یا تصویر اجتماعی تأییدنشده اضافه نکن.
-- Figma قبلاً قابل دسترسی نبود؛ فقط اگر وضعیت دسترسی واقعاً تغییر کرده بود دوباره امتحان کن.
-- آزمون headless خودکار جایگزین بررسی بصری دستی روی دستگاه واقعی، لمس واقعی یا screen reader نیست.
+## محدودیت‌ها
+- تصاویر Unsplash صرفاً نمونه هستند.
+- اطلاعات تماس، مکان، تاریخ، پروژه‌ها، دامنه و هویت واقعی را جعل نکن.
+- GitHub Pages محتوای منتشرشده را عمومی می‌کند؛ پیش از انتشار داده حساس را حذف کن.
+- بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader هنوز در چک‌لیست پیش از انتشار عمومی هستند.
+- Figma قبلاً در دسترس نبود؛ فقط اگر وضعیت دسترسی واقعاً تغییر کرد دوباره بررسی شود.
 
-## قواعد کار
-- ارتباط با کاربر انگلیسی باشد؛ تمام اسناد مخزن فارسی بمانند.
-- وضعیت زنده GitHub، PRها، branch head، changed paths، reviewها، review threads و Actions را پیش از ادامه تازه‌سازی کن.
-- CI را فقط وقتی موفق اعلام کن که نتیجه به head SHA دقیق همان PR متصل باشد.
-- اگر آزمون مرورگر شکست خورد، لاگ دقیق را بررسی و اصلاح کن؛ سپس CI را روی SHA جدید تأیید کن.
-- PR فقط پس از موفقیت CI دقیق و نبود مانع review یا merge به‌صورت squash ادغام شود.
-- هرگز بدون تأیید محتوایی، اطلاعات یا تصاویر واقعی نیما را جعل نکن.
-- پایان هر نشست باید شامل به‌روزرسانی state، roadmap، handoff و پرامپت آماده ادامه باشد.
+## قواعد ادامه
+- ابتدا وضعیت زنده main، branch، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن.
+- CI را فقط وقتی موفق اعلام کن که روی SHA دقیق همان PR یا commit اجرا شده باشد.
+- PRهای واجد شرایط را پس از CI دقیق موفق و نبود blocker به‌صورت squash merge کن.
+- همه مستندات مخزن فارسی باشند.
+- پایان هر نشست PROJECT_STATE.md، ROADMAP.md، CHATGPT_HANDOFF.md و پرامپت آماده ادامه به‌روز شوند.
 
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، PR #5، شاخه `feat/sprint-04-responsive-refinement`، head SHA، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. head ثبت‌شده `470e50df3a74e792945249baf05a770a7aed26e3` و CI run `52957268174` روی همین SHA با موفقیت کامل (۷ مرحله) پایان یافته است. این اطلاعات را با وضعیت زنده تطبیق بده.
+ابتدا وضعیت زنده main، شاخه `feat/sprint-05-static-deployment`، PR مرتبط، head SHA، changed paths، reviewها، review threads و Actions را بررسی کن. PR Sprint 5 را بازبینی کن و CI را روی head دقیق اجرا و تأیید کن. در صورت موفقیت کامل و نبود مانع، PR را squash merge کن و merge SHA و main را دوباره بررسی کن.
 
-اگر head تغییر کرده یا CI موفق به SHA فعلی متصل نیست، لاگ‌ها را بررسی کن و آزمون را روی head دقیق اجرا/تأیید کن. در صورت موفقیت کامل و نبود review یا merge blocker، PR #5 را با روش squash ادغام کن؛ سپس merge SHA، main و CI پس از merge را تأیید کن.
+بعد از merge، بررسی کن GitHub Pages هنوز Source را روی GitHub Actions دارد یا نه؛ اگر از طریق ابزارها قابل خواندن/تغییر نبود، وضعیت را صادقانه ثبت کن و از من فقط اقدام دستی لازم را بخواه: Settings → Pages → Source → GitHub Actions. تا پیش از آن deploy را اجراشده یا سایت را live اعلام نکن. پس از تنظیم، workflow دستی را اجرا کن، خروجی واقعی را بررسی کن و سپس deploy خودکار روی push به main را فعال کن.
 
-پس از ادغام، Sprint 5 را ادامه بده: میزبان استاتیک مناسب را با گزینه‌های قابل استقرار بدون دامنه فرضی ارزیابی کن، راهنمای انتشار و به‌روزرسانی محتوا را فارسی بنویس و workflow انتشار امن را بررسی کن. هیچ دامنه canonical، اطلاعات تماس، عکس یا اطلاعات واقعی نیما را جعل نکن. فقط HTML/CSS/Vanilla JavaScript نگه دار. بررسی بصری دستی، لمس واقعی، بزرگ‌نمایی، کنتراست و screen reader را به‌عنوان چک‌لیست پیش از انتشار حفظ کن.
-
-تمام مستندات فارسی بمانند. در پایان PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md را به‌روز کن و پرامپت آماده ادامه را ارائه بده.»
+فقط HTML/CSS/Vanilla JavaScript حفظ شود. دامنه canonical، اطلاعات تماس، تصاویر یا جزئیات شخصی نیما را جعل نکن. بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader را پیش از انتشار عمومی پیگیری کن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه را به‌روز کن.»
