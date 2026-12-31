@@ -115,3 +115,28 @@ Sprint 8 را اجرا کن: ممیزی و بهینه‌سازی کیفیت ان
 main پس از merge PR #12 برابر `83c482a6a0aceeb43d7b14c99e84ca4d28338d03` است؛ وضعیت زنده را تازه کن. PR #11 و #12 merged هستند. PR قدیمی #13 از base قبلی منشعب شده و نباید بدون بررسی ancestry/mergeability ادغام شود. branch تازه Sprint 8: `feat/sprint-08-publication-integrity`.
 
 ابتدا PR قدیمی #13 و Actions را بررسی کن. برای Sprint 8 از branch تازه PR جدید بساز. تغییرات شامل حذف بیوگرافی/مکان و تاریخ‌های بدون منبع، placeholder شفاف برای معرفی، ابعاد و alt تصاویر نمونه و آزمون‌های ساختاری است. CI باید روی head دقیق PR موفق باشد و همه jobها بررسی شوند. سپس ممیزی metadata/linkها و GitHub Pages را انجام بده؛ تا deploy موفق و URL واقعی تأیید نشود، سایت را live اعلام نکن. در پایان اسناد PROJECT_STATE، ROADMAP، CHATGPT_HANDOFF و پرامپت بعدی را به‌روز کن.»
+
+
+## اصلاحیه ادامه Sprint 8 — شفافیت محتوای نمونه
+- PR #14 ادغام شد؛ head دقیق `feb7efcedeba564603c3c05f42be01e2cdc0397b` و CI run `53012583884` موفق بود.
+- main پس از PR #14: `b724880b1da03c8d385ac52786aef5b3cf687a76`.
+- CI پس از merge main run `53013263556` نیز با موفقیت کامل شد.
+- بازبینی بیشتر نشان داد سال‌های ۱۴۰۲ تا ۱۴۰۴ در داده‌های نمونه گالری به‌صورت metadata واقعی نمایش داده می‌شدند. این داده‌ها حذف شدند؛ کارت‌ها اکنون «تصویر نمونه» نمایش می‌دهند. متن معرفی گالری و تماس نیز خنثی شد.
+- branch تکمیلی: `feat/sprint-08-demo-content-clarity`.
+- Pages Source هنوز از طریق ابزار قابل تأیید/تنظیم نبود؛ اقدام دستی Admin در Settings → Pages → Source → GitHub Actions لازم است. deploy عمومی را تأییدشده فرض نکن.
+
+### گام بعد
+1. PR تکمیلی را بساز و CI را روی head دقیق اجرا کن.
+2. همه مراحل CI را بررسی کن؛ پس از موفقیت و نبود blocker، squash merge کن.
+3. وضعیت Pages را مجدداً بررسی کن؛ اگر API/connector دسترسی نداد، دستور دستی Settings → Pages را در handoff نگه دار.
+4. بعد از تأیید Source توسط کاربر/Admin، workflow `Publish static site` را دستی اجرا کن و deployment URL را از GitHub Actions environment output / Settings → Pages استخراج و با بازکردن صفحه تأیید کن.
+5. تا آن زمان هیچ URL را live اعلام نکن.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+مکالمه انگلیسی و مستندات repository فارسی باشند. فقط HTML/CSS/Vanilla JS ES Modules. اطلاعات شخصی نیما یا تصاویر و پروژه‌های واقعی را جعل نکن.
+
+main پس از PR #14 برابر `b724880b1da03c8d385ac52786aef5b3cf687a76` است. CI پس از merge run `53013263556` موفق بود. branch تکمیلی `feat/sprint-08-demo-content-clarity` شامل حذف سال‌های ساختگی ۱۴۰۲–۱۴۰۴ از گالری، برچسب صریح «تصویر نمونه»، خنثی‌سازی متن اول‌شخص و آزمون‌های regression است. PR هنوز باید ساخته شود؛ پس از ساخت، CI دقیق head و همه مراحل را بررسی کن و فقط پس از موفقیت squash merge کن.
+
+سپس Pages Source را بررسی کن. اگر API امکان تأیید ندارد، از کاربر بخواه Settings → Pages → Source را روی GitHub Actions تنظیم کند. workflow انتشار دستی است؛ فقط پس از deploy موفق و تأیید URL واقعی، سایت را live اعلام کن. اسناد فارسی PROJECT_STATE، ROADMAP و CHATGPT_HANDOFF و پرامپت بعدی را به‌روز نگه دار.»
