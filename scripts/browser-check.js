@@ -55,6 +55,7 @@ async function verifyBrowser(label, browser) {
     assert.equal(reservedDimensions.width, "1200", `${label}: gallery image width reservation is missing`);
     assert.equal(reservedDimensions.height, "900", `${label}: gallery image height reservation is missing`);
     assert.match(reservedDimensions.alt, /تصویر در دسترس نیست/);
+    assert.equal(await firstImage.evaluate((image) => image.classList.contains("is-loading")), false, `${label}: failed image kept its loading state`);
     const fallbackBounds = await firstImage.boundingBox();
     assert.ok(fallbackBounds && fallbackBounds.height > 0, `${label}: fallback image has no layout box`);
 
@@ -123,11 +124,13 @@ try {
     const media = await page.evaluate(() => ({
       touch: matchMedia("(hover: none)").matches,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-      transition: getComputedStyle(document.querySelector(".photo-button img")).transitionDuration
+      transition: getComputedStyle(document.querySelector(".photo-button img")).transitionDuration,
+      animation: getComputedStyle(document.querySelector(".photo-button img")).animationDuration
     }));
     assert.equal(media.touch, true, "Touch emulation did not activate the no-hover media query");
     assert.equal(media.reducedMotion, true, "Reduced-motion preference was not exposed to the page");
     assert.equal(media.transition, "0s", "Reduced-motion preference did not disable image transitions");
+    assert.equal(media.animation, "0s", "Reduced-motion preference did not disable image loading animation");
     await context.close();
     process.stdout.write("PASS Chromium touch/reduced-motion emulation\n");
   } finally {
