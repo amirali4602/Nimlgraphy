@@ -6,7 +6,6 @@ const validItem = {
   id: "sample",
   category: "nature",
   title: "نمونه",
-  year: "۱۴۰۴",
   alt: "توصیف دقیق تصویر نمونه",
   thumbnail: "https://example.com/thumb.webp",
   full: "assets/images/full.webp",

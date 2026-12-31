@@ -82,7 +82,7 @@ function createGalleryCard(item) {
   const title = document.createElement("h3");
   title.textContent = item.title;
   const detail = document.createElement("span");
-  detail.textContent = `${categoryLabels[item.category]} · ${item.year}`;
+  detail.textContent = `${categoryLabels[item.category]} · تصویر نمونه`;
   meta.append(title, detail);
   article.append(button, meta);
   return article;

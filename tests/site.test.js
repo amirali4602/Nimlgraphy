@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { galleryItems, categoryLabels } from "../js/gallery-data.js";
+import { getGalleryDataErrors } from "../js/gallery-validation.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../css/styles.css", import.meta.url), "utf8");
@@ -116,4 +117,21 @@ test("large editorial images reserve intrinsic dimensions and defer below-fold m
   assert.match(html, /alt="دوربین عکاسی روی میز کار؛ تصویر نمونه" width="1200" height="900" loading="lazy"/);
   assert.match(html, /<meta name="description"/);
   assert.match(html, /<meta property="og:title"/);
+});
+
+
+test("sample gallery cards do not display invented project years", () => {
+  assert.ok(galleryItems.every((item) => !Object.hasOwn(item, "year")));
+  assert.match(js, /تصویر نمونه/);
+  assert.doesNotMatch(js, /item\.year/);
+  assert.match(html, /نمونه‌هایی از قاب‌ها و موضوعات عکاسی/);
+  assert.doesNotMatch(html, /مسیر من را می‌بینید/);
+  assert.doesNotMatch(html, /خوشحال می‌شوم از شما بشنوم/);
+});
+
+
+test("gallery validation rejects unsupported sample years", () => {
+  assert.deepEqual(getGalleryDataErrors(galleryItems), []);
+  const invalidItems = [{ ...galleryItems[0], year: "۱۴۰۴" }];
+  assert.ok(getGalleryDataErrors(invalidItems).some((error) => error.includes("سال بدون منبع")));
 });
