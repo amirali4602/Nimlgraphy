@@ -188,3 +188,26 @@ GitHub Pages هنوز live تأیید نشده است. بررسی کن Source ر
 
 ### تأیید post-merge
 - CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`، run `53028850025`، موفق شد؛ تمام مراحل validate و Playwright سبز هستند.
+
+
+## اصلاحیه تحویل قطعی — پس از PR #16 و آغاز Sprint 9
+- PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978817667d3c`، CI run `53029025946` با تمام ۷ مرحله موفق.
+- merge commit / main: `e00783e95ddf45173514a744f9147c8536f298cd`.
+- CI پس از merge run `53037703759` در آخرین مشاهده queued بود؛ ابتدا نتیجه و SHA دقیق را بررسی کن.
+- کاربر صریحاً تأیید کرده GitHub Pages Source روی GitHub Actions تنظیم شده است؛ دیگر از کاربر نخواه این مرحله را انجام دهد.
+- workflow `.github/workflows/deploy.yml` فعلاً فقط workflow_dispatch دارد؛ تغییر Sprint 9 آن را به push روی main نیز متصل می‌کند تا merge تغییرات بعدی deployment را trigger کند.
+- branch جاری: `feat/sprint-09-link-integrity-pages-deploy`.
+- تغییرات Sprint 9: checker برای پیوندهای داخلی href="#..." مقصدهای id را بررسی می‌کند؛ آزمون regression نیز اضافه شده است.
+- پس از PR Sprint 9، CI را روی SHA دقیق بررسی کن، همه jobها و stepها را بخوان، سپس در صورت موفقیت squash merge کن.
+- بعد از merge، deployment خودکار را از Actions بررسی کن؛ URL را از environment github-pages استخراج و با بازکردن صفحه و بررسی CSS/JS تأیید کن. فقط آن زمان سایت را live اعلام کن.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن؛ تمام مستندات repository فارسی باشند. فقط HTML/CSS/Vanilla JavaScript ES Modules مجاز است. اطلاعات شخصی نیما، مکان، سابقه، پروژه‌ها، تماس، دامنه یا عکس‌های واقعی را جعل نکن.
+
+PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978817667d3c`، CI run `53029025946` موفق و merge commit/main برابر `e00783e95ddf45173514a744f9147c8536f298cd`. ابتدا run پس از merge `53037703759` را بررسی کن و تطابق SHA را تأیید کن.
+
+ادامه branch `feat/sprint-09-link-integrity-pages-deploy`: بررسی fragment linkها در scripts/check.js، آزمون regression در tests/site.test.js و فعال‌سازی push: main در .github/workflows/deploy.yml. GitHub Pages Source روی GitHub Actions تنظیم شده است؛ کاربر این را تأیید کرده. پس از ساخت PR، CI دقیق head و همه مراحل را بررسی و فقط در صورت موفقیت squash merge کن. سپس deployment خودکار را بررسی، URL واقعی را از environment استخراج و باز کن؛ فقط پس از موفقیت واقعی سایت را live اعلام کن.
+
+سه سند فارسی PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md را به‌روز نگه دار و در پایان پرامپت آماده نشست بعد را ارائه کن.»
