@@ -3,6 +3,7 @@ const allowedCategories = new Set(["nature", "people", "places"]);
 function isSafeImageSource(value) {
   if (typeof value !== "string" || value.trim() === "") return false;
   if (/^(?!\/\/)(?:\.\/|\/|assets\/)/.test(value)) return true;
+  if (!/^https:\/\//i.test(value)) return false;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname !== "" && !url.username && !url.password;
