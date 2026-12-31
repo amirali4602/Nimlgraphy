@@ -125,3 +125,13 @@
 - [ ] تأیید Source در GitHub Pages، اجرای workflow دستی و بررسی URL واقعی.
 
 - [x] CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`؛ run `53028850025` با تمام مراحل موفق.
+
+
+## Sprint 9 — یکپارچگی لینک‌ها و انتشار خودکار Pages
+- [x] PR #16 و مستندات فارسی وضعیت پس از PR #15 ادغام شد؛ CI دقیق head run `53029025946` موفق بود.
+- [ ] CI پس از merge روی main commit `e00783e95ddf45173514a744f9147c8536f298cd`؛ run `53037703759` باید تکمیل و بررسی شود.
+- [x] افزودن بررسی fragment linkها در checker و آزمون regression برای مقصدهای داخلی.
+- [x] فعال‌سازی trigger خودکار push روی main در workflow Pages در کنار اجرای دستی.
+- [ ] CI کامل روی head دقیق PR Sprint 9 و squash merge.
+- [ ] تأیید deployment موفق و URL واقعی GitHub Pages؛ کاربر تأیید کرده Source روی GitHub Actions تنظیم شده است.
+- [ ] بررسی URL منتشرشده و منابع CSS/JS/تصاویر.
