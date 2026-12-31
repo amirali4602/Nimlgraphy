@@ -2,54 +2,58 @@
 
 ## پروژه
 Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
-
 مخزن: https://github.com/amirali4602/Nimlgraphy
 
 ## تصمیم فنی
-فقط HTML، CSS و JavaScript خالص با ES Modules؛ بدون framework، backend، API یا پایگاه داده. ارتباط با کاربر انگلیسی و مستندات مخزن فارسی باشند.
+فقط HTML، CSS و JavaScript خالص با ES Modules؛ بدون framework، backend، API یا پایگاه داده. Playwright فقط ابزار CI است. مکالمه انگلیسی و اسناد مخزن فارسی باشند.
 
-## وضعیت GitHub
-- PR #5 و PR #7 با موفقیت squash merge شدند؛ PR #6 بسته و superseded شد.
-- PR #8 (همگام‌سازی مستندات Sprint 5) با موفقیت squash merge شد.
-- merge SHA فعلی ثبت‌شده: `53435e78270f45b3851c99fd1a59092fb78b3668`.
-- head دقیق PR #8: `0113b4ac16877dc6383022a2fc74342aa2b40946`.
-- CI run `53002775102` روی head دقیق PR #8 موفق شد؛ بررسی ساختار، آزمون‌های Node و آزمون مرورگر کامل شدند.
-- برای merge commit مربوط به PR #8، run مجزای push/post-merge در بررسی حاضر پیدا نشد؛ آن را موفق فرض نکن.
-- شاخه توسعه Sprint 6: `feat/sprint-06-gallery-integrity`؛ تغییرات پیاده‌سازی شده‌اند اما PR و CI هنوز باید بررسی شوند.
+## وضعیت فعلی
+- main آخرین بار با SHA `53435e78270f45b3851c99fd1a59092fb78b3668` تأیید شده؛ قبل از هر اقدام وضعیت زنده را تازه‌سازی کن.
+- PR #9 باز است: https://github.com/amirali4602/Nimlgraphy/pull/9
+- شاخه: `feat/sprint-06-gallery-integrity`.
+- تغییرات Sprint 6 شامل اعتبارسنجی داده گالری، آزمون‌های واحد و آزمون مرورگر است.
+- run `53005543089` روی SHA `bb99b80b713238d08a71cbfae46dbc1fe280481d` به‌خاطر آزمون مرورگر شکست خورد؛ تست بلافاصله پس از resize وضعیت منو را بررسی می‌کرد.
+- در `scripts/browser-check.js` انتظار برای بسته‌شدن منوی موبایل پس از تغییر breakpoint اضافه شده است.
+- commit `ef7194f4b47a3d4de2f898e59fc0599c778c9e69` run `53011234326` را آغاز کرد، اما این SHA بعداً با اصلاح قالب log به‌روزرسانی شد.
+- head جاری را از GitHub بخوان. هیچ run قدیمی را به‌عنوان تأیید head جدید حساب نکن.
+- PR تا CI کامل موفق روی head دقیق و بررسی reviewها ادغام نشود.
 
-## Sprint 6 — تغییرات پیاده‌سازی‌شده روی branch
-- `js/gallery-validation.js`: اعتبارسنجی مستقل داده گالری، شامل ساختار آیتم، شناسه یکتا، دسته‌بندی مجاز، فیلدهای متنی ضروری، URL امن تصویر و نوع featured.
-- `scripts/check.js`: بررسی ارجاعات فایل‌های استاتیک و اعتبارسنجی داده‌های واقعی گالری.
-- `tests/gallery-validation.test.js`: آزمون داده معتبر، شناسه تکراری، دسته‌بندی ناشناخته، alt خالی، URL ناامن و ساختار نامعتبر.
-- پیش از merge، تمام CI را روی head دقیق PR بررسی کن.
+## اولین اقدامات نشست بعد
+1. تازه‌سازی main، PR #9، branch، changed paths، reviews، review threads و Actions.
+2. تعیین SHA دقیق head فعلی PR.
+3. پیدا کردن CI run مربوط به همان SHA؛ اگر وجود ندارد، با commit بی‌ضرورت یا شاخه تکراری اقدام نکن. از تغییر مستند/مفید بعدی برای trigger کردن CI استفاده کن یا workflow dispatch موجود را بررسی کن.
+4. همه jobها و log آزمون مرورگر را بررسی کن.
+5. در صورت شکست، علت را از log مشخص و اصلاح کن؛ سپس CI را دوباره روی head نهایی اجرا کن.
+6. فقط پس از موفقیت کامل CI و نبود blocker، PR #9 را squash merge کن و SHA جدید main را تأیید کن.
+7. سپس Sprint 7 را اجرا کن.
 
-## Sprint 5 — انتشار
-- راهنمای فارسی در `docs/DEPLOYMENT.md`.
-- workflow دستی در `.github/workflows/deploy.yml` با trigger فعلی `workflow_dispatch`.
-- artifact فقط شامل `index.html`، `css/`، `js/` و `assets/` است.
-- GitHub Pages هنوز با Source=GitHub Actions تنظیم و deploy واقعی آن تأیید نشده است.
-- پس از تنظیم دستی Pages و اولین deploy موفق، trigger خودکار push به main را فعال کن.
-- URL پیش‌فرض Pages را تا قبل از deploy موفق live معرفی نکن.
+## Sprint 7 — عملکرد و پایداری تصاویر
+- ابعاد/نسبت تصاویر و جلوگیری از layout shift.
+- fallback دسترس‌پذیر برای تصاویر خراب.
+- مدیریت loading و error state.
+- lazy loading و decoding مناسب.
+- آزمون مرورگر برای خطای بارگذاری تصویر و پایداری کارت‌ها.
+- بدون فریم‌ورک یا وابستگی runtime جدید.
 
-## محدودیت‌ها
-- تصاویر Unsplash صرفاً نمونه هستند.
-- اطلاعات تماس، مکان، تاریخ، پروژه‌ها، دامنه و هویت واقعی را جعل نکن.
-- GitHub Pages محتوای منتشرشده را عمومی می‌کند؛ پیش از انتشار داده حساس را حذف کن.
-- بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader هنوز در چک‌لیست پیش از انتشار عمومی هستند.
-- Figma قبلاً در دسترس نبود؛ فقط اگر وضعیت دسترسی واقعاً تغییر کرد دوباره بررسی شود.
+## GitHub Pages
+- راهنمای انتشار در `docs/DEPLOYMENT.md`.
+- workflow دستی در `.github/workflows/deploy.yml` با `workflow_dispatch`.
+- وضعیت Pages باید از تنظیمات واقعی مخزن و نتیجه deploy بررسی شود.
+- تا پیش از deploy موفق و تأیید URL، سایت را live اعلام نکن.
+- تصاویر فعلی نمونه‌اند؛ اطلاعات تماس، مکان، پروژه‌ها و دامنه واقعی نیما را جعل نکن.
 
-## قواعد ادامه
-- ابتدا وضعیت زنده main، branch، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن.
-- CI را فقط وقتی موفق اعلام کن که روی SHA دقیق همان PR یا commit اجرا شده باشد.
-- PRهای واجد شرایط را پس از CI دقیق موفق و نبود blocker به‌صورت squash merge کن.
-- همه مستندات مخزن فارسی باشند.
-- پایان هر نشست PROJECT_STATE.md، ROADMAP.md، CHATGPT_HANDOFF.md و پرامپت آماده ادامه به‌روز شوند.
+## قواعد الزامی
+- تمام اسناد مخزن فارسی باشند.
+- CI فقط برای SHA دقیق همان PR معتبر است.
+- review blockerها و changed paths بررسی شوند.
+- PR فقط پس از موفقیت کامل CI و نبود blocker squash merge شود.
+- پایان هر نشست، PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md به‌روز و یک پرامپت ادامه آماده کپی درج شود.
 
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، شاخه‌ها، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. merge SHA ثبت‌شده main برابر `53435e78270f45b3851c99fd1a59092fb78b3668` است؛ با وضعیت زنده تطبیق بده.
+ابتدا وضعیت زنده main، PR #9، شاخه‌ها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. main قبلاً روی `53435e78270f45b3851c99fd1a59092fb78b3668` بوده، اما SHA فعلی را از GitHub بخوان.
 
-ابتدا PR مربوط به شاخه `feat/sprint-06-gallery-integrity` را بررسی کن. تغییرات Sprint 6 اعتبارسنجی داده‌های گالری را شامل می‌شوند. changed paths، patch، reviewها و review threads را بررسی کن؛ CI را روی head دقیق PR اجرا و نتیجه همه jobها را تأیید کن. در صورت موفقیت کامل و نبود blocker، squash merge کن و merge SHA را از GitHub تأیید کن. در صورت شکست، log را بررسی و اصلاح کن.
+PR #9 در شاخه `feat/sprint-06-gallery-integrity` است. head دقیق را از GitHub بخوان و فقط CI همان SHA را معتبر بدان. runهای قدیمی `53003403999`، `53003448453`، `53005543089` و `53011234326` را به‌عنوان تأیید head جدید حساب نکن. همه jobها و log آزمون مرورگر را بررسی کن. در صورت شکست، اصلاح کن و CI را دوباره روی head دقیق اجرا کن. فقط پس از موفقیت کامل و نبود blocker، squash merge کن و SHA جدید main را تأیید کن.
 
-پس از آن Sprint بعدی را ادامه بده: بهبود کیفیت و دسترس‌پذیری محتوای گالری و آمادگی انتشار، بدون جعل اطلاعات واقعی نیما. فقط HTML/CSS/Vanilla JavaScript حفظ شود. وضعیت GitHub Pages را بررسی کن؛ اگر دسترسی ابزارها برای تأیید Source ممکن نبود، راهنمای دستی Settings → Pages → Source → GitHub Actions را ارائه کن. تا پیش از deploy موفق، سایت را live اعلام نکن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه به‌روز شوند.»
+سپس Sprint 7 را اجرا کن: عملکرد و پایداری رسانه گالری، ابعاد تصویر، جلوگیری از layout shift، fallback دسترس‌پذیر برای تصاویر خراب، loading/error state و آزمون مرورگر. فقط HTML/CSS/Vanilla JavaScript حفظ شود. مستندات فارسی بمانند. وضعیت واقعی GitHub Pages را بررسی کن و تا پیش از deploy موفق و تأیید URL، سایت را live اعلام نکن. در پایان هر سه سند وضعیت/نقشه‌راه/handoff و پرامپت ادامه را به‌روز کن.»
