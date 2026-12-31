@@ -5,6 +5,7 @@ import { galleryItems, categoryLabels } from "../js/gallery-data.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../css/styles.css", import.meta.url), "utf8");
+const responsiveCss = await readFile(new URL("../css/responsive.css", import.meta.url), "utf8");
 const js = await readFile(new URL("../js/main.js", import.meta.url), "utf8");
 
 test("static home page contains the portfolio's main sections", () => {
@@ -17,6 +18,7 @@ test("page uses Persian RTL markup and local static assets", () => {
   assert.match(html, /lang="fa"/);
   assert.match(html, /dir="rtl"/);
   assert.match(html, /href="css\/styles\.css"/);
+  assert.match(html, /href="css\/responsive\.css"/);
   assert.match(html, /src="js\/main\.js"/);
 });
 
@@ -53,6 +55,27 @@ test("keyboard and focus affordances are present", () => {
   assert.match(js, /event\.key === "Escape"/);
   assert.match(js, /closeMenu\(\{ restoreFocus: true \}\)/);
   assert.match(js, /lastFocusedPhoto\?\.focus/);
+});
+
+test("responsive stylesheet covers tablet, mobile and narrow screens", () => {
+  assert.match(responsiveCss, /max-width:\s*1100px/);
+  assert.match(responsiveCss, /max-width:\s*850px/);
+  assert.match(responsiveCss, /max-width:\s*620px/);
+  assert.match(responsiveCss, /max-width:\s*420px/);
+  assert.match(responsiveCss, /max-height:\s*520px/);
+  assert.match(responsiveCss, /aspect-ratio:\s*4\s*\/\s*3/);
+});
+
+test("touch controls meet minimum target sizing and reduced-motion preferences", () => {
+  assert.match(responsiveCss, /min-width:\s*44px/);
+  assert.match(responsiveCss, /min-height:\s*44px/);
+  assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/);
+  assert.match(responsiveCss, /hover:\s*none/);
+});
+
+test("mobile navigation resets when the viewport returns to desktop", () => {
+  assert.match(js, /matchMedia\("\(min-width: 621px\)"\)/);
+  assert.match(js, /if \(event\.matches\) closeMenu\(\)/);
 });
 
 test("stylesheet includes mobile and reduced-motion support", () => {
