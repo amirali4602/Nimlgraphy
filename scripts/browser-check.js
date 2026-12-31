@@ -81,7 +81,7 @@ async function verifyBrowser(label, browser) {
     assert.ok(dialogBounds && dialogBounds.y >= 0 && dialogBounds.y + dialogBounds.height <= 391, `${label}: landscape lightbox exceeds the viewport`);
     await page.locator(".lightbox-close").click();
     await page.close();
-    process.stdout.write(`PASS ${label}: responsive widths, navigation, filters, keyboard lightbox and landscape dialog\\n`);
+    process.stdout.write(`PASS ${label}: responsive widths, navigation, filters, keyboard lightbox and landscape dialog\n`);
   } finally {
     await browser.close();
   }
@@ -111,7 +111,7 @@ try {
     assert.equal(media.reducedMotion, true, "Reduced-motion preference was not exposed to the page");
     assert.equal(media.transition, "0s", "Reduced-motion preference did not disable image transitions");
     await context.close();
-    process.stdout.write("PASS Chromium touch/reduced-motion emulation\\n");
+    process.stdout.write("PASS Chromium touch/reduced-motion emulation\n");
   } finally {
     await touchBrowser.close();
   }
