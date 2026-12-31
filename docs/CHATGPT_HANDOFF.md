@@ -85,3 +85,33 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 ابتدا وضعیت زنده main، branchها، PRها، issueها، reviewها، review threads و Actions را تازه‌سازی کن. main پس از merge PR #11 برابر `25a5686473225e4dc30932552f8a992999545b09` است. CI پس از merge run `53012240241` در آخرین بررسی queued بود؛ نتیجه و SHA دقیق را تأیید کن. Sprint 7 / PR #11 ادغام شده؛ head تأییدشده `ad9f5ee760a4b074da189b0e6583fbdb9141c6c8` و CI run `53011927068` موفق بود.
 
 Sprint 8 را اجرا کن: ممیزی و بهینه‌سازی کیفیت انتشار، metadata/SEO، تصاویر responsive و دارایی‌ها، لینک‌ها، خطاهای کنسول و دسترس‌پذیری. هر تغییر باید آزمون‌پذیر باشد. وضعیت واقعی GitHub Pages را بررسی کن و تا پیش از deploy موفق و تأیید URL، سایت را live اعلام نکن. PR را پس از CI موفق روی head دقیق و نبود blocker squash merge کن. در پایان هر نشست سه سند فارسی وضعیت/نقشه‌راه/handoff و پرامپت ادامه را به‌روز کن.»
+
+
+## اصلاحیه وضعیت — پس از PR #12
+- PR #11 با CI موفق روی SHA دقیق `ad9f5ee760a4b074da189b0e6583fbdb9141c6c8` (run `53011927068`) squash merge شد؛ main به `25a5686473225e4dc30932552f8a992999545b09` رسید.
+- CI پس از merge PR #11، run `53012240241`، موفق شد.
+- PR #12 برای همگام‌سازی اسناد با head `6a56b395f5deb45937b9476db809587bdf46e911` و CI run `53012313525` موفق squash merge شد.
+- main فعلی پس از PR #12: `83c482a6a0aceeb43d7b14c99e84ca4d28338d03`.
+
+## Sprint 8 — در حال توسعه
+- branch جاری: `feat/sprint-08-publication-integrity` (مستقیماً از main جدید ساخته شده).
+- تغییرات: حذف مکان/بیوگرافی و تاریخ‌های تأییدنشده؛ placeholder صریح برای معرفی؛ ابعاد ذاتی و alt مناسب برای تصاویر نمونه.
+- آزمون‌های جدید برای عدم بازگشت ادعاهای بی‌منبع و کنترل مشخصات تصاویر.
+- PR و CI نهایی هنوز ایجاد/تأیید نشده‌اند.
+
+## اقدامات بعدی
+1. PR قدیمی #13 را که از base قبلی منشعب شده و یک commit عقب است، merge نکن؛ از branch تازه `feat/sprint-08-publication-integrity` استفاده کن.
+2. PR جدید Sprint 8 را از branch تازه بساز و head دقیق را ثبت کن.
+3. CI را روی head دقیق PR اجرا کن؛ تمام jobها و مراحل را بررسی کن. در صورت شکست، log را بررسی و اصلاح کن.
+4. ممیزی metadata و لینک‌ها را تکمیل کن، بدون canonical یا دامنه حدسی.
+5. وضعیت واقعی Pages را بررسی کن؛ تا deploy موفق و URL تأییدشده، سایت live نیست.
+6. پس از موفقیت کامل CI و نبود blocker، PR را squash merge کن و main را دوباره تأیید کن.
+
+## پرامپت آماده ادامه
+«Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن و تمام مستندات repository را فارسی نگه دار. فقط HTML/CSS/Vanilla JavaScript ES Modules مجاز است؛ framework/backend/database اضافه نکن. اطلاعات شخصی نیما، مکان، سابقه، تصاویر واقعی، پروژه‌ها، تماس یا دامنه را جعل نکن.
+
+main پس از merge PR #12 برابر `83c482a6a0aceeb43d7b14c99e84ca4d28338d03` است؛ وضعیت زنده را تازه کن. PR #11 و #12 merged هستند. PR قدیمی #13 از base قبلی منشعب شده و نباید بدون بررسی ancestry/mergeability ادغام شود. branch تازه Sprint 8: `feat/sprint-08-publication-integrity`.
+
+ابتدا PR قدیمی #13 و Actions را بررسی کن. برای Sprint 8 از branch تازه PR جدید بساز. تغییرات شامل حذف بیوگرافی/مکان و تاریخ‌های بدون منبع، placeholder شفاف برای معرفی، ابعاد و alt تصاویر نمونه و آزمون‌های ساختاری است. CI باید روی head دقیق PR موفق باشد و همه jobها بررسی شوند. سپس ممیزی metadata/linkها و GitHub Pages را انجام بده؛ تا deploy موفق و URL واقعی تأیید نشود، سایت را live اعلام نکن. در پایان اسناد PROJECT_STATE، ROADMAP، CHATGPT_HANDOFF و پرامپت بعدی را به‌روز کن.»
