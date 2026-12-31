@@ -128,3 +128,14 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 
 ### نتیجه نهایی CI پس از merge PR #15
 - CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`، run `53028850025`، با نتیجه success پایان یافت؛ تمام مراحل ساختار، آزمون واحد و Playwright موفق شدند.
+
+
+## اصلاحیه قطعی — PR #16 و Sprint 9
+- PR #16 با عنوان «ثبت ادغام PR #15 و همگام‌سازی handoff» squash merge شد.
+- head دقیق PR #16: `fbed53fbb744f32a148cc0e6d18d978817667d3c`؛ CI run `53029025946` با نتیجه success و تمام ۷ مرحله موفق شد.
+- merge commit و main پس از PR #16: `e00783e95ddf45173514a744f9147c8536f298cd`.
+- CI پس از merge روی همین commit با run `53037703759` آغاز شده و هنگام ثبت این اصلاحیه queued است؛ نتیجه نهایی باید بررسی شود.
+- کاربر تأیید کرده است که GitHub Pages Source را روی GitHub Actions تنظیم کرده است. وضعیت قدیمی «نیاز به تنظیم دستی Source» دیگر معتبر نیست.
+- workflow انتشار `Publish static site` در ابتدا فقط workflow_dispatch داشت؛ در Sprint 9 به push روی main نیز متصل می‌شود تا merge بعدی، انتشار را خودکار آغاز کند.
+- Sprint 9: افزودن بررسی خودکار تمام پیوندهای fragment داخلی در `scripts/check.js` و آزمون regression در `tests/site.test.js`.
+- تا زمانی که deployment موفق و URL واقعی از محیط GitHub Pages استخراج و بازبینی نشده، live بودن را ادعا نکن.
