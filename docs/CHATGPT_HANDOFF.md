@@ -185,3 +185,6 @@ main پس از PR #14 برابر `b724880b1da03c8d385ac52786aef5b3cf687a76` اس
 GitHub Pages هنوز live تأیید نشده است. بررسی کن Source روی GitHub Actions باشد؛ workflow دستی `Publish static site` را اجرا کن و URL را از deployment موفق استخراج و با بازکردن آن تأیید کن. تا آن زمان سایت را live اعلام نکن.
 
 در پایان docs/PROJECT_STATE.md، docs/ROADMAP.md و docs/CHATGPT_HANDOFF.md را فارسی به‌روز کن و پرامپت آماده ادامه را در هر نشست ارائه بده.»
+
+### تأیید post-merge
+- CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`، run `53028850025`، موفق شد؛ تمام مراحل validate و Playwright سبز هستند.
