@@ -140,3 +140,10 @@ main پس از merge PR #12 برابر `83c482a6a0aceeb43d7b14c99e84ca4d28338d03
 main پس از PR #14 برابر `b724880b1da03c8d385ac52786aef5b3cf687a76` است. CI پس از merge run `53013263556` موفق بود. branch تکمیلی `feat/sprint-08-demo-content-clarity` شامل حذف سال‌های ساختگی ۱۴۰۲–۱۴۰۴ از گالری، برچسب صریح «تصویر نمونه»، خنثی‌سازی متن اول‌شخص و آزمون‌های regression است. PR هنوز باید ساخته شود؛ پس از ساخت، CI دقیق head و همه مراحل را بررسی کن و فقط پس از موفقیت squash merge کن.
 
 سپس Pages Source را بررسی کن. اگر API امکان تأیید ندارد، از کاربر بخواه Settings → Pages → Source را روی GitHub Actions تنظیم کند. workflow انتشار دستی است؛ فقط پس از deploy موفق و تأیید URL واقعی، سایت را live اعلام کن. اسناد فارسی PROJECT_STATE، ROADMAP و CHATGPT_HANDOFF و پرامپت بعدی را به‌روز نگه دار.»
+
+
+### شکست و اصلاح CI در PR #15
+- CI run `53013442947` روی head اولیه `626b6fe1768f0ce081e0a61a24c81d90b894001f` در `scripts/check.js` شکست خورد، چون `js/gallery-validation.js` هنوز year را اجباری می‌کرد.
+- validator اصلاح شد تا year دیگر لازم نباشد و هر year بدون منبع رد شود؛ آزمون regression نیز اضافه شد.
+- head فعلی branch: `9440bee678715d3d7ddc514b70cb5297d0419ba3`.
+- اقدام بعدی: وضعیت CI دقیق همین head را تازه کن، همه jobها و مراحل را بررسی کن؛ در صورت شکست log را بخوان و اصلاح کن. تا موفقیت کامل merge نکن.
