@@ -14,11 +14,12 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 - SHA ادغام PR #4 و مبنای Sprint 4: `9952cda6bad21c24bb69670d695da551681f71f0`.
 - PR #5 برای Sprint 4 باز است: https://github.com/amirali4602/Nimlgraphy/pull/5
 - شاخه: `feat/sprint-04-responsive-refinement`
-- head قبل از افزودن آزمون مرورگر: `a20e673396bcd4ff6b63e911c72f03cc1f8f0889`
-- CI run شماره `52956671377` روی همان SHA با موفقیت کامل شد؛ job شامل بررسی ساختار و آزمون‌های Node.js بود.
-- پس از آن، اسکریپت Playwright، دستور package و مراحل نصب مرورگر و آزمون cross-browser به CI اضافه شدند.
-- فایل‌های PROJECT_STATE، ROADMAP و این handoff نیز پس از آن تغییر کرده‌اند؛ بنابراین باید CI را روی head فعلی PR اجرا و SHA دقیق را تأیید کرد.
-- PR #5 ادغام نشده است. QA بصری دستی، لمس واقعی، کنتراست و screen reader هنوز gateهای جداگانه‌اند.
+- آخرین head کد و آزمون مرورگر که CI روی آن موفق شد: `bfd0d99568186d9dd01cafc7a0bde1d495f565ee`.
+- CI run شماره `52957050000` روی همین SHA با موفقیت کامل شد؛ بررسی ساختار، ۱۱ آزمون Node.js و آزمون مرورگرها موفق بودند.
+- گزارش آزمون مرورگر: Chromium PASS، Firefox PASS، Microsoft Edge PASS و Chromium touch/reduced-motion PASS.
+- CI run قبلی `52956952775` به‌علت نرمال‌سازی‌نشدن مسیر ریشه سرور آزمون شکست خورد؛ این ایراد اصلاح و در اجرای موفق بعدی تأیید شد.
+- پس از ثبت نتیجه، مستندات PROJECT_STATE و ROADMAP به‌روزرسانی شده‌اند و این handoff نیز اکنون در حال به‌روزرسانی است؛ بنابراین CI باید مجدداً روی head نهایی مستندات اجرا شود.
+- PR #5 هنوز ادغام نشده است. QA بصری دستی، لمس واقعی، کنتراست و screen reader هنوز gateهای جداگانه‌اند.
 
 ## کارهای Sprint 4
 - فایل مستقل `css/responsive.css` برای اصلاحات responsive اضافه شد.
@@ -50,9 +51,9 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، PR #5، شاخه `feat/sprint-04-responsive-refinement`، head SHA، changed files، reviewها، review threads و Actions را تازه‌سازی کن. CI run `52956671377` روی SHA `a20e673396bcd4ff6b63e911c72f03cc1f8f0889` فقط نسخه قبل از افزودن آزمون مرورگر را تأیید کرده است. پس از آن scripts/browser-check.js، package.json، .github/workflows/ci.yml و مستندات تغییر کرده‌اند؛ CI را روی head فعلی PR اجرا کن و نتیجه را دقیقاً با همان SHA تطبیق بده.
+ابتدا وضعیت زنده main، PR #5، شاخه `feat/sprint-04-responsive-refinement`، head SHA، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. CI run `52957050000` روی SHA دقیق `bfd0d99568186d9dd01cafc7a0bde1d495f565ee` موفق شد. گزارش ثبت‌شده شامل Chromium، Firefox، Microsoft Edge و emulation لمس/reduced-motion است. پس از آن مستندات به‌روزرسانی شده‌اند؛ CI را روی head فعلی PR اجرا و نتیجه را با SHA دقیق تطبیق بده.
 
-اسکریپت Playwright باید در Chromium، Firefox و Microsoft Edge اجرا شود. اگر CI شکست خورد، لاگ job را بررسی کن و آزمون یا کد را اصلاح کن. آزمون‌ها باید overflow افقی را در عرض‌های ۳۲۰، ۳۶۰، ۴۲۰، ۶۲۰، ۶۲۱، ۸۵۰ و ۱۱۰۰ پیکسل، منوی موبایل و تغییر اندازه به دسکتاپ، فیلتر گالری، باز و بسته‌شدن lightbox با صفحه‌کلید، بازگرداندن focus و حالت landscape بررسی کنند. emulation لمس و reduced-motion نیز باید بررسی شوند.
+اگر CI شکست خورد، لاگ job را بررسی کن و کد یا آزمون را اصلاح کن. آزمون‌های Playwright باید overflow افقی را در عرض‌های ۳۲۰، ۳۶۰، ۴۲۰، ۶۲۰، ۶۲۱، ۸۵۰ و ۱۱۰۰ پیکسل، منوی موبایل و تغییر اندازه به دسکتاپ، فیلتر گالری، باز و بسته‌شدن lightbox با صفحه‌کلید، بازگرداندن focus و حالت landscape بررسی کنند. emulation لمس و reduced-motion نیز باید بررسی شوند.
 
 سایت باید فقط HTML/CSS/Vanilla JavaScript بماند؛ Playwright فقط ابزار CI است و dependency زمان اجرا نیست. آزمون headless را به‌عنوان QA بصری دستی معرفی نکن. اگر امکان مرورگر واقعی وجود ندارد، محدودیت بررسی بصری، لمس واقعی، کنتراست و screen reader را شفاف ثبت کن.
 
