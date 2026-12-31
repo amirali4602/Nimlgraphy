@@ -43,7 +43,8 @@
 - [x] افزودن آزمون خودکار Playwright برای Chromium، Firefox و Microsoft Edge
 - [x] افزودن بررسی overflow، منوی واکنش‌گرا، فیلتر گالری، lightbox صفحه‌کلید و حالت landscape
 - [x] افزودن emulation لمس و reduced-motion به آزمون مرورگر
-- [ ] اجرای موفق CI روی head نهایی PR #5 و بررسی گزارش هر سه مرورگر
+- [x] موفقیت CI روی head SHA دقیق `bfd0d99568186d9dd01cafc7a0bde1d495f565ee`، run `52957050000`
+- [ ] اجرای مجدد CI پس از ثبت نتیجه نهایی در مستندات روی head نهایی PR #5
 - [ ] بررسی بصری دستی روی Chrome، Firefox و Edge در اندازه‌های دسکتاپ، تبلت و موبایل
 - [ ] بررسی landscape، بزرگ‌نمایی مرورگر، لمس واقعی، کنتراست و screen reader
 - [ ] squash merge PR #5 پس از تکمیل gateهای CI و QA
