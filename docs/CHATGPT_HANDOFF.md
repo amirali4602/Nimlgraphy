@@ -211,3 +211,29 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 ادامه branch `feat/sprint-09-link-integrity-pages-deploy`: بررسی fragment linkها در scripts/check.js، آزمون regression در tests/site.test.js و فعال‌سازی push: main در .github/workflows/deploy.yml. GitHub Pages Source روی GitHub Actions تنظیم شده است؛ کاربر این را تأیید کرده. پس از ساخت PR، CI دقیق head و همه مراحل را بررسی و فقط در صورت موفقیت squash merge کن. سپس deployment خودکار را بررسی، URL واقعی را از environment استخراج و باز کن؛ فقط پس از موفقیت واقعی سایت را live اعلام کن.
 
 سه سند فارسی PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md را به‌روز نگه دار و در پایان پرامپت آماده نشست بعد را ارائه کن.»
+
+
+## اصلاحیه تحویل قطعی — پس از PR #17 و انتشار Pages
+- PR #17 ادغام شد؛ head دقیق `337710d574cc2e2825a1d6235eb56bf866f19a70`، CI run `53037875510` با هر ۷ مرحله موفق.
+- merge commit / main: `2850acda9dc7d906b011a01003256c7a6fee73aa`.
+- اجرای خودکار workflow «Publish static site» پس از merge: run `53039607855`، head SHA برابر main merge commit و نتیجه success. تمام مراحل از configure Pages تا upload artifact و deploy-pages موفق شدند.
+- artifact با نام `github-pages` و شناسه `18360896421` تولید شد.
+- کاربر تأیید کرده Pages Source روی GitHub Actions تنظیم شده؛ دیگر این کار را از او درخواست نکن.
+- URL نهایی page_url در پاسخ ابزارها ارائه نشد و دسترسی شبکه برای بازکردن سایت در این نشست محدود بود. deployment موفق است، ولی URL و محتوای صفحه در مرورگر مستقل هنوز تأیید نشده؛ URL را حدس نزن یا live بودن را فراتر از شواهد اعلام نکن.
+- PR #17 بررسی fragment linkها را به checker/test افزود و deploy workflow را با push روی main خودکار کرد.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن؛ تمام مستندات repository فارسی باشند. سایت فقط HTML/CSS/Vanilla JavaScript ES Modules است. هیچ اطلاعات شخصی، عکس واقعی، پروژه، مکان، تماس یا دامنه‌ای را جعل نکن.
+
+وضعیت زنده:
+- PR #17 squash merged شد؛ head دقیق `337710d574cc2e2825a1d6235eb56bf866f19a70` و CI run `53037875510` با همه ۷ مرحله موفق.
+- main / merge SHA: `2850acda9dc7d906b011a01003256c7a6fee73aa`.
+- Pages auto-deploy run `53039607855` روی همین SHA با نتیجه success؛ تمام مراحل deploy موفق شدند. artifact `github-pages` شناسه `18360896421` ساخته شد.
+- کاربر Pages Source را روی GitHub Actions تنظیم کرده است؛ این مرحله را دوباره از او نخواه.
+- URL نهایی page_url از ابزارهای موجود قابل استخراج نشد و مرورگر/شبکه این نشست دسترسی نداد. ابتدا URL واقعی را از GitHub Pages environment/deployment metadata پیدا کن؛ آن را باز کن و index، CSS، JS و تصاویر را بررسی کن. تا پیش از آن فقط موفقیت deployment را اعلام کن، نه تأیید کامل صفحه عمومی.
+
+گام بعدی: ممیزی نهایی محتوای منتشرشده، امنیت حریم خصوصی، دسترس‌پذیری، SEO metadata، تصاویر نمونه و رفتار موبایل را با آزمون‌های قابل تکرار کامل کن. اگر تغییر کد لازم است، PR مستقل بساز، CI دقیق head را بررسی و پس از عبور همه gateها squash merge کن. بعد از هر merge اجرای خودکار Pages را بررسی کن.
+
+در پایان docs/PROJECT_STATE.md، docs/ROADMAP.md و docs/CHATGPT_HANDOFF.md را فارسی به‌روزرسانی کن و یک پرامپت آماده نشست بعد ارائه بده.»
