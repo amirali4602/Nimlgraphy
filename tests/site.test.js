@@ -138,8 +138,8 @@ test("gallery validation rejects unsupported sample years", () => {
 
 
 test("every internal fragment link resolves to an element ID", () => {
-  const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]));
-  const fragmentTargets = [...html.matchAll(/\\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
+  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]));
+  const fragmentTargets = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
   assert.ok(fragmentTargets.length > 0, "the page should contain internal navigation links");
   for (const target of fragmentTargets) {
     let decodedTarget = target;
