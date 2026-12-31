@@ -59,7 +59,7 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 دسترسی قبلی موفق نبود؛ پیاده‌سازی به‌عنوان تطبیق قطعی Figma معرفی نشود.
 
 ## چک‌لیست پیش از انتشار عمومی
-- [ ] تأیید CI پس از merge روی main
+- [x] تأیید CI پس از merge روی main؛ run `53011478613` موفق شد
 - [ ] CI کامل روی head دقیق Sprint 7
 - [ ] squash merge و تأیید SHA جدید main
 - [ ] تنظیم GitHub Pages روی GitHub Actions
