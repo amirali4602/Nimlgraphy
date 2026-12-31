@@ -123,3 +123,5 @@
 - [ ] بررسی نهایی CI پس از merge، run `53028850025`، روی همین SHA.
 - [ ] تکمیل ممیزی metadata/link و بررسی دسترس‌پذیری با شواهد آزمون.
 - [ ] تأیید Source در GitHub Pages، اجرای workflow دستی و بررسی URL واقعی.
+
+- [x] CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`؛ run `53028850025` با تمام مراحل موفق.
