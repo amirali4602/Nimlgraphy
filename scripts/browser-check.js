@@ -39,8 +39,24 @@ const baseUrl = `http://127.0.0.1:${address.port}/`;
 async function verifyBrowser(label, browser) {
   try {
     const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+    await page.route(/https:\/\/images\.unsplash\.com\/photo-1500530855697-b586d89ba3ee.*/, (route) => route.abort());
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.locator("#gallery .gallery-card").first().waitFor();
+    const firstImage = page.locator("#gallery .gallery-card img").first();
+    await page.waitForFunction(() => {
+      const image = document.querySelector("#gallery .gallery-card img");
+      return image?.classList.contains("is-fallback") && image.currentSrc.endsWith("/assets/image-unavailable.svg");
+    });
+    const reservedDimensions = await firstImage.evaluate((image) => ({
+      width: image.getAttribute("width"),
+      height: image.getAttribute("height"),
+      alt: image.alt
+    }));
+    assert.equal(reservedDimensions.width, "1200", `${label}: gallery image width reservation is missing`);
+    assert.equal(reservedDimensions.height, "900", `${label}: gallery image height reservation is missing`);
+    assert.match(reservedDimensions.alt, /تصویر در دسترس نیست/);
+    const fallbackBounds = await firstImage.boundingBox();
+    assert.ok(fallbackBounds && fallbackBounds.height > 0, `${label}: fallback image has no layout box`);
 
     for (const width of [320, 360, 420, 620, 621, 850, 1100]) {
       await page.setViewportSize({ width, height: 900 });
@@ -71,6 +87,9 @@ async function verifyBrowser(label, browser) {
     await page.keyboard.press("Enter");
     const dialog = page.locator(".lightbox");
     assert.equal(await dialog.evaluate((element) => element.open), true, `${label}: keyboard did not open the lightbox`);
+    await page.waitForFunction(() => document.querySelector(".lightbox img")?.classList.contains("is-fallback"));
+    const lightboxAlt = await dialog.locator("img").getAttribute("alt");
+    assert.match(lightboxAlt, /تصویر در دسترس نیست/, `${label}: lightbox failure was not announced accessibly`);
     await page.keyboard.press("Escape");
     assert.equal(await dialog.evaluate((element) => element.open), false, `${label}: Escape did not close the lightbox`);
     assert.equal(await firstPhoto.evaluate((element) => element === document.activeElement), true, `${label}: focus was not restored after closing the lightbox`);
