@@ -117,3 +117,13 @@ test("large editorial images reserve intrinsic dimensions and defer below-fold m
   assert.match(html, /<meta name="description"/);
   assert.match(html, /<meta property="og:title"/);
 });
+
+
+test("sample gallery cards do not display invented project years", () => {
+  assert.ok(galleryItems.every((item) => !Object.hasOwn(item, "year")));
+  assert.match(js, /تصویر نمونه/);
+  assert.doesNotMatch(js, /item\.year/);
+  assert.match(html, /نمونه‌هایی از قاب‌ها و موضوعات عکاسی/);
+  assert.doesNotMatch(html, /مسیر من را می‌بینید/);
+  assert.doesNotMatch(html, /خوشحال می‌شوم از شما بشنوم/);
+});
