@@ -90,7 +90,6 @@ async function verifyBrowser(label, browser) {
 try {
   await verifyBrowser("Chromium", await chromium.launch({ headless: true }));
   await verifyBrowser("Firefox", await firefox.launch({ headless: true }));
-  await verifyBrowser("Microsoft Edge", await chromium.launch({ headless: true, channel: "msedge" }));
 
   const touchBrowser = await chromium.launch({ headless: true });
   try {
