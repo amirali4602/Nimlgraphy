@@ -27,6 +27,11 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const desktopNavigation = window.matchMedia("(min-width: 621px)");
+desktopNavigation.addEventListener?.("change", (event) => {
+  if (event.matches) closeMenu();
+});
+
 const gallery = document.querySelector("#gallery");
 const filters = document.querySelectorAll("[data-filter]");
 
