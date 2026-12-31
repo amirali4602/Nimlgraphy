@@ -101,3 +101,19 @@ test("gallery images reserve dimensions and provide a local failure fallback", a
   assert.match(responsiveCss, /niml-image-loading/);
   assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/);
 });
+
+
+test("homepage does not publish unverified photographer biography or location", () => {
+  assert.match(html, /مجموعه‌کارهای عکاسی/);
+  assert.match(html, /متن معرفی و دیدگاه هنری نیما پس از دریافت توضیحات تأییدشده/);
+  assert.doesNotMatch(html, /عکاس مستقل · ایران/);
+  assert.doesNotMatch(html, /من نیما هستم/);
+  assert.doesNotMatch(html, /2022—2026/);
+});
+
+test("large editorial images reserve intrinsic dimensions and defer below-fold media", () => {
+  assert.match(html, /alt="چشم‌انداز کوهستان و دریاچه؛ تصویر نمونه" width="1500" height="1000" fetchpriority="high"/);
+  assert.match(html, /alt="دوربین عکاسی روی میز کار؛ تصویر نمونه" width="1200" height="900" loading="lazy"/);
+  assert.match(html, /<meta name="description"/);
+  assert.match(html, /<meta property="og:title"/);
+});
