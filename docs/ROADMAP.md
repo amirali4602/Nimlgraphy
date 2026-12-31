@@ -26,7 +26,7 @@
 - [x] لایه responsive مستقل
 - [x] بهبود layout تا عرض ۳۲۰ پیکسل و کنترل لمسی ۴۴ پیکسلی
 - [x] آزمون overflow، منو، فیلتر، lightbox، keyboard و landscape
-- [x] موفقیت CI روی head دقیق PR #5 و squash merge
+- [x] CI و squash merge PR #5
 - [ ] بررسی دستی روی دستگاه واقعی
 
 ## Sprint 5 — انتشار استاتیک
@@ -44,17 +44,20 @@
 - [x] آزمون واحد ورودی‌های معتبر و نامعتبر
 - [x] اصلاح اعتبارسنجی URL نامعتبر HTTPS
 - [x] اصلاح انتظار آزمون breakpoint در Playwright
-- [ ] موفقیت کامل CI روی SHA دقیق head جاری PR #9
-- [ ] بررسی review blockerها و squash merge
-- [ ] تأیید SHA جدید main و همگام‌سازی مستندات پس از merge
+- [x] CI موفق روی head دقیق `d96c9cf11ff4aa49949ae35c278b7180fffac625`
+- [x] squash merge PR #9؛ main SHA برابر `0a58f474e513e3f2ba0b97d8fe57c9c8629c0ad4`
+- [ ] تأیید CI پس از merge روی main
 
 ## Sprint 7 — عملکرد و پایداری رسانه
-- [ ] بررسی ابعاد و نسبت تصاویر برای جلوگیری از layout shift
-- [ ] fallback دسترس‌پذیر برای تصویر خراب
-- [ ] مدیریت وضعیت بارگذاری و خطای تصویر
-- [ ] بهینه‌سازی lazy loading و decoding بدون افزودن runtime dependency
-- [ ] آزمون مرورگر برای شکست درخواست تصویر و پایداری چیدمان
-- [ ] مستندسازی راهنمای تصاویر و محدودیت‌های محتوای نمونه
+- [x] رزرو ابعاد ذاتی برای تصویرهای گالری
+- [x] eager/high برای اولین تصویر و lazy برای تصاویر بعدی
+- [x] fallback محلی SVG برای thumbnail و lightbox در خطای بارگذاری
+- [x] متن جایگزین فارسی هنگام خطای تصویر
+- [x] وضعیت loading با رعایت reduced-motion
+- [x] آزمون واحد برای fallback و asset محلی
+- [x] آزمون مرورگر برای خطای thumbnail و lightbox
+- [ ] موفقیت کامل CI روی SHA دقیق PR Sprint 7
+- [ ] squash merge و تأیید SHA جدید main
 
 ## اصول خارج از محدوده
 - React، Vue، Angular و سایر فریم‌ورک‌ها ممنوع‌اند.
