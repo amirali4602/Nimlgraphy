@@ -46,7 +46,7 @@
 - [x] اصلاح انتظار آزمون breakpoint در Playwright
 - [x] CI موفق روی head دقیق `d96c9cf11ff4aa49949ae35c278b7180fffac625`
 - [x] squash merge PR #9؛ main SHA برابر `0a58f474e513e3f2ba0b97d8fe57c9c8629c0ad4`
-- [ ] تأیید CI پس از merge روی main
+- [x] تأیید CI پس از merge روی main؛ run `53011478613` موفق شد
 
 ## Sprint 7 — عملکرد و پایداری رسانه
 - [x] رزرو ابعاد ذاتی برای تصویرهای گالری
