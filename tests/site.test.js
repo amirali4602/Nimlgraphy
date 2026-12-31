@@ -135,3 +135,15 @@ test("gallery validation rejects unsupported sample years", () => {
   const invalidItems = [{ ...galleryItems[0], year: "۱۴۰۴" }];
   assert.ok(getGalleryDataErrors(invalidItems).some((error) => error.includes("سال بدون منبع")));
 });
+
+
+test("every internal fragment link resolves to an element ID", () => {
+  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]));
+  const fragmentTargets = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
+  assert.ok(fragmentTargets.length > 0, "the page should contain internal navigation links");
+  for (const target of fragmentTargets) {
+    let decodedTarget = target;
+    try { decodedTarget = decodeURIComponent(target); } catch {}
+    assert.ok(ids.has(decodedTarget), `internal link #${target} has no matching id`);
+  }
+});

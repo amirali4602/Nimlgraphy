@@ -80,3 +80,8 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 - [GitHub Pages: workflow سفارشی](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [Cloudflare Pages: اتصال Git](https://developers.cloudflare.com/pages/configuration/git-integration/)
 - [Cloudflare Pages: انتشار HTML استاتیک](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
+
+
+## وضعیت فعلی انتشار — تأیید کاربر
+
+دارنده دسترسی مخزن تأیید کرده است که گزینه **Settings → Pages → Source** روی **GitHub Actions** تنظیم شده است. بنابراین دیگر نیازی به درخواست تنظیم مجدد این گزینه نیست. workflow انتشار با نام **Publish static site** علاوه بر اجرای دستی، پس از فعال‌شدن trigger push روی شاخه main به‌صورت خودکار اجرا خواهد شد. وضعیت live فقط پس از موفقیت job انتشار و تأیید URL واقعی در GitHub Pages ثبت می‌شود.
