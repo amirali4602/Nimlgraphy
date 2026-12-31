@@ -139,3 +139,14 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - workflow انتشار `Publish static site` در ابتدا فقط workflow_dispatch داشت؛ در Sprint 9 به push روی main نیز متصل می‌شود تا merge بعدی، انتشار را خودکار آغاز کند.
 - Sprint 9: افزودن بررسی خودکار تمام پیوندهای fragment داخلی در `scripts/check.js` و آزمون regression در `tests/site.test.js`.
 - تا زمانی که deployment موفق و URL واقعی از محیط GitHub Pages استخراج و بازبینی نشده، live بودن را ادعا نکن.
+
+
+## اصلاحیه قطعی — ادغام Sprint 9 و انتشار نخست GitHub Pages
+- PR #17 با عنوان «اعتبارسنجی پیوندهای داخلی و انتشار خودکار Pages روی main» squash merge شد.
+- head دقیق PR #17: `337710d574cc2e2825a1d6235eb56bf866f19a70`؛ CI run `53037875510` با نتیجه success و هر ۷ مرحله موفق شد.
+- merge commit و main فعلی: `2850acda9dc7d906b011a01003256c7a6fee73aa`.
+- CI انتشار خودکار با run `53039607855` روی همین merge SHA با نتیجه success پایان یافت؛ job deploy، بررسی ساختار و آزمون واحد، آماده‌سازی خروجی، بارگذاری artifact و مرحله «انتشار در GitHub Pages» همگی موفق شدند.
+- artifact انتشار با نام `github-pages` و شناسه `18360896421` ایجاد شد.
+- کاربر تأیید کرده Pages Source روی GitHub Actions تنظیم است؛ تنظیمات مجدد از کاربر درخواست نشود.
+- URL خروجی `page_url` از ابزارهای در دسترس قابل بازیابی نبود و دسترسی شبکه این نشست برای بازکردن URL عمومی محدود بود؛ بنابراین deployment موفق تأیید شده، اما بررسی مستقل صفحه عمومی و منابع آن هنوز باز است. URL حدسی را به‌عنوان URL تأییدشده ثبت نکن.
+- PR #17 همچنین بررسی مقصدهای `href="#..."` را به checker و آزمون regression اضافه کرد و trigger خودکار `push: main` را برای workflow Pages فعال کرد.
