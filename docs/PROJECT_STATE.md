@@ -12,13 +12,15 @@
 
 ## وضعیت GitHub
 - PRهای #1 تا #5 ادغام شده‌اند.
-- PR #5 (Sprint 4) با روش squash ادغام شد.
-- SHA ادغام PR #5 و مبنای فعلی main: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
-- head نهایی PR #5: `081ff42aecea24b7c696414234557ce0ab96a1a8`.
-- CI run `52999487353` روی head دقیق PR #5 موفق شد؛ همه مراحل ساختار، آزمون Node، نصب مرورگرها و آزمون Playwright موفق بودند.
-- GitHub پس از ادغام تأیید کرد PR #5 بسته و merged است و main با merge commit برابر است.
-- برای merge commit، در بررسی فعلی run مجزای push/post-merge در فهرست Actions برنگشت؛ موفقیت CI قبل از merge روی head دقیق PR را با CI پس از merge اشتباه نگیرید.
-- Sprint 5 در شاخه `feat/sprint-05-static-deployment` در حال آماده‌سازی است.
+- PR #5 (Sprint 4) با روش squash ادغام شد؛ merge SHA: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
+- PR #7 (Sprint 5: آماده‌سازی میزبانی استاتیک) با روش squash ادغام شد.
+- merge SHA و مبنای فعلی main: `631223b8d4b4ae4e85da85ee04c2c4880eda23a6`.
+- PR #6 بسته شد و merge نشد؛ PR #7 همان محتوای نهایی را روی همان head تأییدشده ارائه کرد.
+- head ادغام‌شده Sprint 5: `6b506822ed118383b999cd839493f90c20096f8f`.
+- CI run `53002482333` روی همین SHA دقیق با موفقیت کامل شد؛ همه مراحل ساختار، آزمون Node و آزمون مرورگر موفق بودند.
+- CI run `53002523849` نیز برای PR #7 روی همین SHA آغاز شد؛ نتیجه آن برای ثبت نهایی باید در صورت نیاز از Actions دوباره بررسی شود.
+- GitHub بسته و merged بودن PR #7 را تأیید کرد و مقایسه main با merge SHA وضعیت identical داشت.
+- برای merge commit، run مجزای push/post-merge در بررسی فعلی برنگشت؛ موفقیت CI پیش از merge روی head دقیق PR را با CI پس از merge اشتباه نگیرید.
 
 ## قابلیت‌های موجود
 - صفحه فارسی و راست‌چین با بخش معرفی، گالری، درباره و تماس.
@@ -36,13 +38,15 @@
 - آزمون‌های مرورگر در CI موفق شدند.
 - بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader هنوز انجام‌شده تلقی نمی‌شوند و در چک‌لیست پیش از انتشار عمومی باقی می‌مانند.
 
-## Sprint 5 — انتشار استاتیک
-- میزبان پیشنهادی: GitHub Pages؛ مخزن عمومی است و محتوای سایت بدون build به فایل‌های استاتیک تبدیل می‌شود.
-- راهنمای فارسی در `docs/DEPLOYMENT.md` اضافه شده است.
-- workflow انتشار در `.github/workflows/deploy.yml` اضافه شده و فعلاً فقط `workflow_dispatch` دارد.
-- workflow قبل از انتشار `npm run check` و `npm test` را اجرا می‌کند و فقط `index.html`، `css/`، `js/` و `assets/` را در artifact قرار می‌دهد.
+## Sprint 5 — وضعیت انتشار استاتیک
+- GitHub Pages میزبان پیشنهادی اولیه است؛ مخزن عمومی است و سایت بدون build منتشر می‌شود.
+- راهنمای فارسی در `docs/DEPLOYMENT.md` قرار دارد.
+- workflow انتشار در `.github/workflows/deploy.yml` قرار دارد و فعلاً فقط `workflow_dispatch` دارد.
+- workflow از `actions/configure-pages@v5`، `actions/upload-pages-artifact@v3` و `actions/deploy-pages@v4` استفاده می‌کند.
+- قبل از انتشار `npm run check` و `npm test` اجرا می‌شوند.
+- فقط `index.html`، `css/`، `js/` و `assets/` در artifact قرار می‌گیرند.
 - GitHub Pages هنوز از طریق Settings → Pages → Source روی GitHub Actions تنظیم یا انتشار زنده آن تأیید نشده است.
-- دسترسی تنظیم Pages از طریق اتصال GitHub موجود در این نشست در دسترس نبود؛ راهنمای انجام دستی ثبت شده است.
+- تنظیم Pages با اتصال GitHub موجود در این نشست قابل تغییر/تأیید نبود؛ راهنمای انجام دستی ثبت شده است.
 - پس از فعال‌سازی Pages و اولین deploy موفق، می‌توان trigger خودکار push به main را فعال کرد.
 - Cloudflare Pages به‌عنوان جایگزین دارای preview deployment برای branch و pull request مستند شده است.
 
