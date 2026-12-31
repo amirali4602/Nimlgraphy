@@ -98,4 +98,6 @@ test("gallery images reserve dimensions and provide a local failure fallback", a
   assert.match(js, /image\.classList\.add\("is-fallback"\)/);
   assert.match(js, /activeLightboxItem/);
   assert.match(fallback, /<svg/);
+  assert.match(responsiveCss, /niml-image-loading/);
+  assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/);
 });
