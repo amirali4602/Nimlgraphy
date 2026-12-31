@@ -24,10 +24,11 @@ test("شناسه تکراری و دسته‌بندی ناشناخته گزارش
 });
 
 test("متن جایگزین خالی و URL ناامن رد می‌شوند", () => {
-  const invalid = { ...validItem, alt: " ", full: "javascript:alert(1)" };
-  const errors = getGalleryDataErrors([invalid]);
-  assert.ok(errors.some((error) => error.includes("alt")));
-  assert.ok(errors.some((error) => error.includes("full")));
+  for (const full of ["javascript:alert(1)", "//example.com/image.webp", "../private/image.webp", "https:missing-host"]) {
+    const errors = getGalleryDataErrors([{ ...validItem, alt: " ", full }]);
+    assert.ok(errors.some((error) => error.includes("alt")));
+    assert.ok(errors.some((error) => error.includes("full")));
+  }
 });
 
 test("ساختار غیرآرایه و آیتم نامعتبر گزارش می‌شوند", () => {
