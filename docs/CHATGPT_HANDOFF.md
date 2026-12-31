@@ -54,3 +54,34 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 شاخه `feat/sprint-07-gallery-media-reliability` را بررسی کن. تغییرات شامل ابعاد ذاتی تصویر، eager/lazy loading، loading state، fallback محلی SVG برای thumbnail و lightbox و آزمون‌های واحد/مرورگر برای شکست بارگذاری هستند. PR را در صورت نبود، از این branch ایجاد کن. همه CI را روی head دقیق PR اجرا و log همه jobها را بررسی کن. فقط پس از موفقیت کامل و نبود blocker، squash merge کن و SHA جدید main را تأیید کن.
 
 بعد از آن Sprint بعدی را اجرا کن. فقط HTML/CSS/Vanilla JavaScript حفظ شود. مستندات فارسی بمانند. وضعیت واقعی GitHub Pages را بررسی کن و تا پیش از deploy موفق و تأیید URL، سایت را live اعلام نکن. در پایان هر سه سند و پرامپت ادامه را به‌روز کن.»
+
+
+## اصلاحیه تحویل — ۱۴۰۵/۱۰/۱۰
+وضعیت این بخش بر هر وضعیت قدیمی Sprint 7 در بالا اولویت دارد.
+
+- PR #11 با عنوان `feat(sprint-07): improve gallery media reliability` ادغام شد.
+- branch: `feat/sprint-07-gallery-media-reliability`.
+- head دقیق پیش از merge: `ad9f5ee760a4b074da189b0e6583fbdb9141c6c8`.
+- CI دقیق همان head: run `53011927068` با نتیجه success؛ job `validate` و تمام مراحل از جمله Playwright موفق شدند.
+- PR #11 changed paths شامل SVG fallback، CSS، JS، تست‌های ساختاری/مرورگر و سه سند فارسی بود. Reviewها و review threads خالی بودند.
+- main پس از squash merge: `25a5686473225e4dc30932552f8a992999545b09`.
+- CI پس از merge run `53012240241` در لحظه آخرین بررسی queued بود؛ ابتدا وضعیت نهایی آن و تطابق SHA را بررسی کن.
+- تنظیم Pages و deploy واقعی هنوز تأیید نشده‌اند؛ سایت را live اعلام نکن.
+
+## اولین اقدامات نشست بعد
+1. main، PRها، branchها، issueها و Actions را تازه‌سازی کن.
+2. run `53012240241` را بررسی کن و مطمئن شو head SHA آن `25a5686473225e4dc30932552f8a992999545b09` است؛ همه jobها و مراحل را بررسی کن.
+3. PR/branch باقی‌مانده Sprint 7 را بررسی و در صورت امن بودن پاک‌سازی کن؛ main را تغییر نده مگر با PR.
+4. Sprint 8 را اجرا کن: ممیزی SEO/metadata، responsive images، وزن دارایی‌ها، لینک‌ها، خطاهای مرورگر و دسترس‌پذیری. بهبودها باید بر اساس بررسی واقعی کد و آزمون باشند، نه حدس.
+5. وضعیت GitHub Pages را بخوان؛ اگر تنظیم Source یا مجوز آن از طریق ابزارها قابل تغییر نیست، فقط اقدام دستی لازم را دقیق توضیح بده. deploy موفق و URL را مستقل تأیید کن.
+6. اسناد فارسی `PROJECT_STATE.md`، `ROADMAP.md` و `CHATGPT_HANDOFF.md` را همگام کن.
+7. PR Sprint 8 را فقط پس از CI موفق روی head دقیق و نبود blocker squash merge کن.
+
+## پرامپت آماده نشست بعد
+«ادامه بده با Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+مکالمه انگلیسی و تمام اسناد مخزن فارسی باشند. سایت باید فقط HTML/CSS/Vanilla JavaScript ES Modules باشد؛ هیچ framework/backend/database اضافه نکن. اطلاعات شخصی، تصاویر، پروژه‌ها، تماس یا دامنه نیما را جعل نکن.
+
+ابتدا وضعیت زنده main، branchها، PRها، issueها، reviewها، review threads و Actions را تازه‌سازی کن. main پس از merge PR #11 برابر `25a5686473225e4dc30932552f8a992999545b09` است. CI پس از merge run `53012240241` در آخرین بررسی queued بود؛ نتیجه و SHA دقیق را تأیید کن. Sprint 7 / PR #11 ادغام شده؛ head تأییدشده `ad9f5ee760a4b074da189b0e6583fbdb9141c6c8` و CI run `53011927068` موفق بود.
+
+Sprint 8 را اجرا کن: ممیزی و بهینه‌سازی کیفیت انتشار، metadata/SEO، تصاویر responsive و دارایی‌ها، لینک‌ها، خطاهای کنسول و دسترس‌پذیری. هر تغییر باید آزمون‌پذیر باشد. وضعیت واقعی GitHub Pages را بررسی کن و تا پیش از deploy موفق و تأیید URL، سایت را live اعلام نکن. PR را پس از CI موفق روی head دقیق و نبود blocker squash merge کن. در پایان هر نشست سه سند فارسی وضعیت/نقشه‌راه/handoff و پرامپت ادامه را به‌روز کن.»
