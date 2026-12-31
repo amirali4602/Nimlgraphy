@@ -12,7 +12,7 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 - main SHA پس از merge: `0a58f474e513e3f2ba0b97d8fe57c9c8629c0ad4`.
 - CI روی head دقیق پیش از merge یعنی `d96c9cf11ff4aa49949ae35c278b7180fffac625` در runهای `53011355900` و `53011377492` موفق شد؛ تمام مراحل ساختار، واحد و مرورگر موفق بودند.
 - PR #10 یک PR موقت برای اجرای CI روی SHA دقیق بود و پس از موفقیت CI بسته شد؛ merge نشده است.
-- run پس از merge روی main SHA جدید: `53011478613`؛ وضعیت نهایی آن را در ادامه از GitHub بررسی کن.
+- run پس از merge روی main SHA جدید: `53011478613` با موفقیت کامل شد؛ همه jobها موفق بودند.
 - شاخه فعال Sprint 7: `feat/sprint-07-gallery-media-reliability`.
 
 ## Sprint 7 — پیاده‌سازی موجود روی شاخه
@@ -26,7 +26,7 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 
 ## اولین اقدامات نشست بعد
 1. تازه‌سازی main، branch، PRها، changed paths، reviews، review threads و Actions.
-2. بررسی CI پس از merge run `53011478613` روی SHA `0a58f474e513e3f2ba0b97d8fe57c9c8629c0ad4`.
+2. CI پس از merge run `53011478613` روی SHA `0a58f474e513e3f2ba0b97d8fe57c9c8629c0ad4` موفق بوده است؛ در ادامه فقط وضعیت فعلی main را تازه‌سازی کن.
 3. بررسی شاخه Sprint 7 و اجرای `npm run check`، `npm test` و Playwright در CI روی SHA دقیق PR.
 4. اگر CI شکست خورد، log را بررسی و اصلاح کن.
 5. پس از موفقیت کامل و نبود blocker، PR را squash merge کن و SHA جدید main را تأیید کن.
