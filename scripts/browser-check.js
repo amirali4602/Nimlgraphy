@@ -59,6 +59,7 @@ async function verifyBrowser(label, browser) {
     await menuButton.click();
     assert.equal(await menuButton.getAttribute("aria-expanded"), "true", `${label}: mobile menu did not open`);
     await page.setViewportSize({ width: 900, height: 900 });
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false");
     assert.equal(await menuButton.getAttribute("aria-expanded"), "false", `${label}: mobile menu did not close at desktop breakpoint`);
 
     await page.locator('[data-filter="people"]').click();
@@ -80,7 +81,7 @@ async function verifyBrowser(label, browser) {
     assert.ok(dialogBounds && dialogBounds.y >= 0 && dialogBounds.y + dialogBounds.height <= 391, `${label}: landscape lightbox exceeds the viewport`);
     await page.locator(".lightbox-close").click();
     await page.close();
-    process.stdout.write(`PASS ${label}: responsive widths, navigation, filters, keyboard lightbox and landscape dialog\n`);
+    process.stdout.write(`PASS ${label}: responsive widths, navigation, filters, keyboard lightbox and landscape dialog\\n`);
   } finally {
     await browser.close();
   }
@@ -110,7 +111,7 @@ try {
     assert.equal(media.reducedMotion, true, "Reduced-motion preference was not exposed to the page");
     assert.equal(media.transition, "0s", "Reduced-motion preference did not disable image transitions");
     await context.close();
-    process.stdout.write("PASS Chromium touch/reduced-motion emulation\n");
+    process.stdout.write("PASS Chromium touch/reduced-motion emulation\\n");
   } finally {
     await touchBrowser.close();
   }
