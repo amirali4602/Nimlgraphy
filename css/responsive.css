@@ -267,3 +267,21 @@ img {
   max-width: min(100%, 640px);
   max-height: min(70vh, 480px);
 }
+
+
+.photo-button img.is-loading,
+.lightbox img.is-loading {
+  animation: niml-image-loading 1.25s ease-in-out infinite;
+}
+
+@keyframes niml-image-loading {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-button img.is-loading,
+  .lightbox img.is-loading {
+    animation: none;
+  }
+}
