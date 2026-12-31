@@ -10,17 +10,20 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 
 ## وضعیت GitHub
 - PRهای #1 تا #5 ادغام شده‌اند.
-- PR #5 (Sprint 4) با روش squash ادغام شد.
-- merge SHA و مبنای main: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
-- head نهایی PR #5: `081ff42aecea24b7c696414234557ce0ab96a1a8`.
-- CI run `52999487353` روی head دقیق PR موفق شد؛ تمام مراحل workflow موفق بودند.
-- GitHub بسته و merged بودن PR #5 را تأیید کرد و مقایسه main با merge SHA وضعیت identical داشت.
-- run مجزای push/post-merge برای merge SHA در بررسی فعلی یافت نشد؛ آن را موفق فرض نکن.
-- شاخه فعال Sprint 5: `feat/sprint-05-static-deployment` (بر پایه merge SHA بالا).
+- PR #5 (Sprint 4) با squash merge شد؛ SHA: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
+- PR #7 (Sprint 5: آماده‌سازی GitHub Pages) با squash merge شد.
+- merge SHA و مبنای فعلی main: `631223b8d4b4ae4e85da85ee04c2c4880eda23a6`.
+- PR #6 بسته شد و merge نشد؛ PR #7 همان تغییرات نهایی را روی همان head تأییدشده ارائه کرد.
+- head ادغام‌شده Sprint 5: `6b506822ed118383b999cd839493f90c20096f8f`.
+- CI run `53002482333` روی همین SHA دقیق با موفقیت کامل شد؛ تمام مراحل workflow موفق بودند.
+- CI run `53002523849` نیز برای PR #7 روی همین SHA اجرا شده بود؛ در صورت نیاز وضعیت نهایی آن را از Actions دوباره بررسی کن.
+- GitHub بسته و merged بودن PR #7 را تأیید کرد و مقایسه main با merge SHA وضعیت identical داشت.
+- برای merge commit، run مجزای push/post-merge در بررسی فعلی یافت نشد؛ آن را موفق فرض نکن.
 
-## Sprint 5 — تغییرات ثبت‌شده در branch
-- `docs/DEPLOYMENT.md`: راهنمای فارسی انتخاب میزبان، تنظیم Pages، اولین انتشار، artifact، به‌روزرسانی محتوا، دامنه و چک‌لیست انتشار.
+## Sprint 5 — پیاده‌سازی ادغام‌شده
+- `docs/DEPLOYMENT.md`: راهنمای فارسی میزبانی، تنظیم Pages، اولین انتشار، artifact، به‌روزرسانی محتوا، دامنه و چک‌لیست.
 - `.github/workflows/deploy.yml`: انتشار دستی GitHub Pages با trigger از نوع `workflow_dispatch`.
+- workflow از `actions/configure-pages@v5`، `actions/upload-pages-artifact@v3` و `actions/deploy-pages@v4` استفاده می‌کند.
 - workflow آزمون‌های `npm run check` و `npm test` را اجرا می‌کند.
 - فقط `index.html`، `css/`، `js/` و `assets/` در پوشه `_site` قرار می‌گیرند؛ docs و تست‌ها وارد artifact نمی‌شوند.
 - GitHub Pages از طریق Settings هنوز روی GitHub Actions تنظیم نشده و deploy واقعی انجام نشده است.
@@ -45,8 +48,8 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، شاخه `feat/sprint-05-static-deployment`، PR مرتبط، head SHA، changed paths، reviewها، review threads و Actions را بررسی کن. PR Sprint 5 را بازبینی کن و CI را روی head دقیق اجرا و تأیید کن. در صورت موفقیت کامل و نبود مانع، PR را squash merge کن و merge SHA و main را دوباره بررسی کن.
+ابتدا وضعیت زنده main، شاخه‌ها، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. مبنای ثبت‌شده main برابر `631223b8d4b4ae4e85da85ee04c2c4880eda23a6` است؛ این مقدار را با وضعیت زنده تطبیق بده. PR #7 ادغام شده و PR #6 بسته و superseded شده است.
 
-بعد از merge، بررسی کن GitHub Pages هنوز Source را روی GitHub Actions دارد یا نه؛ اگر از طریق ابزارها قابل خواندن/تغییر نبود، وضعیت را صادقانه ثبت کن و از من فقط اقدام دستی لازم را بخواه: Settings → Pages → Source → GitHub Actions. تا پیش از آن deploy را اجراشده یا سایت را live اعلام نکن. پس از تنظیم، workflow دستی را اجرا کن، خروجی واقعی را بررسی کن و سپس deploy خودکار روی push به main را فعال کن.
+اول وضعیت GitHub Pages را بررسی کن. اگر از طریق ابزارها قابل خواندن نبود، از من فقط اقدام دستی لازم را بخواه: Settings → Pages → Source → GitHub Actions. تا پیش از تنظیم، workflow انتشار را اجراشده یا سایت را live اعلام نکن. پس از تنظیم، workflow دستی را اجرا کن، artifact و URL واقعی را بررسی کن و فقط پس از موفقیت، trigger خودکار push به main را فعال کن.
 
-فقط HTML/CSS/Vanilla JavaScript حفظ شود. دامنه canonical، اطلاعات تماس، تصاویر یا جزئیات شخصی نیما را جعل نکن. بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader را پیش از انتشار عمومی پیگیری کن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه را به‌روز کن.»
+اگر GitHub Pages هنوز آماده نیست، به‌جای توقف، Sprint بعدی را با بهبود آماده‌سازی محتوا، عملکرد، SEO و accessibility ادامه بده. فقط HTML/CSS/Vanilla JavaScript حفظ شود. دامنه canonical، اطلاعات تماس، تصاویر یا جزئیات شخصی نیما را جعل نکن. بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader را پیش از انتشار عمومی پیگیری کن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه را به‌روز کن.»
