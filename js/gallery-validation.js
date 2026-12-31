@@ -33,7 +33,8 @@ export function getGalleryDataErrors(items) {
     }
 
     if (!allowedCategories.has(item.category)) errors.push(`${label}: دسته‌بندی ناشناخته است.`);
-    for (const field of ["title", "year", "alt"]) {
+    if (Object.hasOwn(item, "year")) errors.push(`${label}: metadata سال بدون منبع مجاز نیست.`);
+    for (const field of ["title", "alt"]) {
       if (typeof item[field] !== "string" || item[field].trim() === "") {
         errors.push(`${label}: فیلد «${field}» نباید خالی باشد.`);
       }
