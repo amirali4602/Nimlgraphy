@@ -88,3 +88,16 @@ test("the project has no framework or server runtime dependency", async () => {
   assert.deepEqual(pkg.dependencies ?? {}, {});
   assert.equal(pkg.type, "module");
 });
+
+
+test("gallery images reserve dimensions and provide a local failure fallback", async () => {
+  const fallback = await readFile(new URL("../assets/image-unavailable.svg", import.meta.url), "utf8");
+  assert.match(js, /image\.width = 1200/);
+  assert.match(js, /image\.height = 900/);
+  assert.match(js, /image\.addEventListener\("error"/);
+  assert.match(js, /image\.classList\.add\("is-fallback"\)/);
+  assert.match(js, /activeLightboxItem/);
+  assert.match(fallback, /<svg/);
+  assert.match(responsiveCss, /niml-image-loading/);
+  assert.match(responsiveCss, /prefers-reduced-motion:\s*reduce/);
+});

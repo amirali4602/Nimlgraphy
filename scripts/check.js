@@ -8,6 +8,8 @@ for (const asset of required) {
   if (!html.includes(asset)) throw new Error(`Missing static asset reference: ${asset}`);
 }
 
+await readFile(new URL("../assets/image-unavailable.svg", import.meta.url), "utf8");
+
 const galleryErrors = getGalleryDataErrors(galleryItems);
 if (galleryErrors.length) throw new Error(`داده گالری نامعتبر است:\n- ${galleryErrors.join("\n- ")}`);
 

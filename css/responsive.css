@@ -239,3 +239,49 @@ img {
     transition: none;
   }
 }
+
+
+/* Sprint 7: stable gallery media boxes and unavailable-image fallback */
+.photo-button {
+  background: #e5e1d8;
+}
+
+.photo-button img {
+  background: #e5e1d8;
+}
+
+.photo-button img.is-fallback,
+.lightbox img.is-fallback {
+  object-fit: contain;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  background: #e5e1d8;
+  filter: none;
+  transform: none;
+}
+
+.photo-button img.is-fallback:hover {
+  transform: none;
+}
+
+.lightbox img.is-fallback {
+  max-width: min(100%, 640px);
+  max-height: min(70vh, 480px);
+}
+
+
+.photo-button img.is-loading,
+.lightbox img.is-loading {
+  animation: niml-image-loading 1.25s ease-in-out infinite;
+}
+
+@keyframes niml-image-loading {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-button img.is-loading,
+  .lightbox img.is-loading {
+    animation: none;
+  }
+}

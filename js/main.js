@@ -34,6 +34,19 @@ desktopNavigation.addEventListener?.("change", (event) => {
 
 const gallery = document.querySelector("#gallery");
 const filters = document.querySelectorAll("[data-filter]");
+const fallbackImage = "assets/image-unavailable.svg";
+
+function attachThumbnailHandlers(image, item) {
+  image.addEventListener("load", () => image.classList.remove("is-loading"), { once: true });
+  image.addEventListener("error", () => {
+    if (image.dataset.fallbackApplied === "true") return;
+    image.dataset.fallbackApplied = "true";
+    image.classList.remove("is-loading");
+    image.classList.add("is-fallback");
+    image.alt = `تصویر در دسترس نیست: ${item.title}`;
+    image.src = fallbackImage;
+  }, { once: true });
+}
 
 function createGalleryCard(item) {
   const article = document.createElement("article");
@@ -47,10 +60,15 @@ function createGalleryCard(item) {
   button.setAttribute("aria-label", `نمایش تصویر بزرگ: ${item.title}`);
 
   const image = document.createElement("img");
-  image.src = item.thumbnail;
+  image.className = "is-loading";
+  image.width = 1200;
+  image.height = 900;
   image.alt = item.alt;
-  image.loading = "lazy";
+  image.loading = item.id === galleryItems[0]?.id ? "eager" : "lazy";
   image.decoding = "async";
+  image.fetchPriority = item.id === galleryItems[0]?.id ? "high" : "auto";
+  attachThumbnailHandlers(image, item);
+  image.src = item.thumbnail;
 
   const openIcon = document.createElement("span");
   openIcon.className = "photo-open";
@@ -95,6 +113,19 @@ const lightboxImage = lightbox?.querySelector("img");
 const lightboxCaption = lightbox?.querySelector("figcaption");
 const lightboxClose = lightbox?.querySelector(".lightbox-close");
 let lastFocusedPhoto = null;
+let activeLightboxItem = null;
+
+lightboxImage?.addEventListener("error", () => {
+  if (!activeLightboxItem || lightboxImage.dataset.fallbackApplied === "true") return;
+  lightboxImage.dataset.fallbackApplied = "true";
+  lightboxImage.classList.add("is-fallback");
+  lightboxImage.alt = `تصویر در دسترس نیست: ${activeLightboxItem.title}`;
+  lightboxImage.src = fallbackImage;
+});
+
+lightboxImage?.addEventListener("load", () => {
+  lightboxImage.classList.remove("is-loading");
+});
 
 gallery?.addEventListener("click", (event) => {
   const button = event.target.closest(".photo-button");
@@ -105,8 +136,12 @@ gallery?.addEventListener("click", (event) => {
   if (!item) return;
 
   lastFocusedPhoto = button;
-  lightboxImage.src = item.full;
+  activeLightboxItem = item;
+  lightboxImage.dataset.fallbackApplied = "false";
+  lightboxImage.classList.remove("is-fallback");
+  lightboxImage.classList.add("is-loading");
   lightboxImage.alt = item.alt;
+  lightboxImage.src = item.full;
   if (lightboxCaption) lightboxCaption.textContent = item.title;
   lightbox.showModal();
   lightboxClose?.focus();
@@ -117,7 +152,8 @@ lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 lightbox?.addEventListener("close", () => {
-  if (lightboxImage) lightboxImage.src = "";
+  activeLightboxItem = null;
+  lightboxImage?.removeAttribute("src");
   lastFocusedPhoto?.focus();
 });
 
