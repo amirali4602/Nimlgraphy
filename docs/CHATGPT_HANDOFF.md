@@ -14,12 +14,12 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 - SHA ادغام PR #4 و مبنای Sprint 4: `9952cda6bad21c24bb69670d695da551681f71f0`.
 - PR #5 برای Sprint 4 باز است: https://github.com/amirali4602/Nimlgraphy/pull/5
 - شاخه: `feat/sprint-04-responsive-refinement`
-- آخرین head کد و آزمون مرورگر که CI روی آن موفق شد: `bfd0d99568186d9dd01cafc7a0bde1d495f565ee`.
-- CI run شماره `52957050000` روی همین SHA با موفقیت کامل شد؛ بررسی ساختار، ۱۱ آزمون Node.js و آزمون مرورگرها موفق بودند.
-- گزارش آزمون مرورگر: Chromium PASS، Firefox PASS، Microsoft Edge PASS و Chromium touch/reduced-motion PASS.
-- CI run قبلی `52956952775` به‌علت نرمال‌سازی‌نشدن مسیر ریشه سرور آزمون شکست خورد؛ این ایراد اصلاح و در اجرای موفق بعدی تأیید شد.
-- پس از ثبت نتیجه، مستندات PROJECT_STATE و ROADMAP به‌روزرسانی شده‌اند و این handoff نیز اکنون در حال به‌روزرسانی است؛ بنابراین CI باید مجدداً روی head نهایی مستندات اجرا شود.
-- PR #5 هنوز ادغام نشده است. QA بصری دستی، لمس واقعی، کنتراست و screen reader هنوز gateهای جداگانه‌اند.
+- head فعلی PR #5: `470e50df3a74e792945249baf05a770a7aed26e3`.
+- CI run `52957268174` روی همین head دقیق با موفقیت کامل شد؛ هر هفت مرحله workflow موفق هستند.
+- اجرای مرورگر پیشین `52957050000` روی SHA `bfd0d99568186d9dd01cafc7a0bde1d495f565ee` نیز Chromium، Firefox، Microsoft Edge و emulation لمس/reduced-motion را PASS کرد.
+- اجرای قبلی `52956952775` به‌دلیل مسیر ریشه سرور آزمون شکست خورد؛ اصلاح شد و اجرای موفق بعدی آن را پوشش داد.
+- PR #5 باز و mergeable است؛ هنوز merge نشده. review submission و review thread وجود ندارد.
+- بررسی بصری دستی، لمس واقعی، بزرگ‌نمایی، کنتراست و screen reader به‌عنوان چک‌لیست پذیرش پیش از انتشار باقی می‌مانند، نه آزمون‌هایی که ادعا شود در CI انجام شده‌اند.
 
 ## کارهای Sprint 4
 - فایل مستقل `css/responsive.css` برای اصلاحات responsive اضافه شد.
@@ -51,10 +51,10 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، PR #5، شاخه `feat/sprint-04-responsive-refinement`، head SHA، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. CI run `52957050000` روی SHA دقیق `bfd0d99568186d9dd01cafc7a0bde1d495f565ee` موفق شد. گزارش ثبت‌شده شامل Chromium، Firefox، Microsoft Edge و emulation لمس/reduced-motion است. پس از آن مستندات به‌روزرسانی شده‌اند؛ CI را روی head فعلی PR اجرا و نتیجه را با SHA دقیق تطبیق بده.
+ابتدا وضعیت زنده main، PR #5، شاخه `feat/sprint-04-responsive-refinement`، head SHA، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. head ثبت‌شده `470e50df3a74e792945249baf05a770a7aed26e3` و CI run `52957268174` روی همین SHA با موفقیت کامل (۷ مرحله) پایان یافته است. این اطلاعات را با وضعیت زنده تطبیق بده.
 
-اگر CI شکست خورد، لاگ job را بررسی کن و کد یا آزمون را اصلاح کن. آزمون‌های Playwright باید overflow افقی را در عرض‌های ۳۲۰، ۳۶۰، ۴۲۰، ۶۲۰، ۶۲۱، ۸۵۰ و ۱۱۰۰ پیکسل، منوی موبایل و تغییر اندازه به دسکتاپ، فیلتر گالری، باز و بسته‌شدن lightbox با صفحه‌کلید، بازگرداندن focus و حالت landscape بررسی کنند. emulation لمس و reduced-motion نیز باید بررسی شوند.
+اگر head تغییر کرده یا CI موفق به SHA فعلی متصل نیست، لاگ‌ها را بررسی کن و آزمون را روی head دقیق اجرا/تأیید کن. در صورت موفقیت کامل و نبود review یا merge blocker، PR #5 را با روش squash ادغام کن؛ سپس merge SHA، main و CI پس از merge را تأیید کن.
 
-سایت باید فقط HTML/CSS/Vanilla JavaScript بماند؛ Playwright فقط ابزار CI است و dependency زمان اجرا نیست. آزمون headless را به‌عنوان QA بصری دستی معرفی نکن. اگر امکان مرورگر واقعی وجود ندارد، محدودیت بررسی بصری، لمس واقعی، کنتراست و screen reader را شفاف ثبت کن.
+پس از ادغام، Sprint 5 را ادامه بده: میزبان استاتیک مناسب را با گزینه‌های قابل استقرار بدون دامنه فرضی ارزیابی کن، راهنمای انتشار و به‌روزرسانی محتوا را فارسی بنویس و workflow انتشار امن را بررسی کن. هیچ دامنه canonical، اطلاعات تماس، عکس یا اطلاعات واقعی نیما را جعل نکن. فقط HTML/CSS/Vanilla JavaScript نگه دار. بررسی بصری دستی، لمس واقعی، بزرگ‌نمایی، کنتراست و screen reader را به‌عنوان چک‌لیست پیش از انتشار حفظ کن.
 
-PR را فقط وقتی squash-merge کن که CI روی head دقیق موفق باشد، همه gateهای لازم انجام شده باشند و هیچ review یا merge blocker وجود نداشته باشد. پس از ادغام main و CI پس از merge را بررسی کن. هیچ تصویر، اطلاعات تماس، مکان، تاریخ یا توضیح پروژه واقعی برای نیما جعل نکن. Figma را فقط در صورت تغییر واقعی دسترسی بررسی کن. تمام مستندات را فارسی نگه دار و در پایان PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md و یک پرامپت آماده ادامه را به‌روز کن.»
+تمام مستندات فارسی بمانند. در پایان PROJECT_STATE.md، ROADMAP.md و CHATGPT_HANDOFF.md را به‌روز کن و پرامپت آماده ادامه را ارائه بده.»
