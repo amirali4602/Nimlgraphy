@@ -124,3 +124,7 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - PR #15 شامل حذف سال‌های ساختگی از داده‌های گالری، برچسب «تصویر نمونه»، خنثی‌سازی متن معرفی و تماس، منع year بدون منبع در validator و آزمون‌های regression است.
 - شاخه‌های قدیمی Sprint 8 و PRهای #13 و #14 نباید به‌عنوان کار باز جاری معرفی شوند؛ PR #13 بسته و superseded است و PR #14/#15 ادغام شده‌اند.
 - GitHub Pages هنوز live اعلام نشده است. workflow انتشار دستی است و باید Source و اجرای deploy واقعی را تأیید کرد.
+
+
+### نتیجه نهایی CI پس از merge PR #15
+- CI پس از merge روی main SHA `525f6f577f7718dd93372d5c193a7b378caabdfe`، run `53028850025`، با نتیجه success پایان یافت؛ تمام مراحل ساختار، آزمون واحد و Playwright موفق شدند.
