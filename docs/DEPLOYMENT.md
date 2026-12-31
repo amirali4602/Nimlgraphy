@@ -1,0 +1,82 @@
+# راهنمای انتشار وب‌سایت
+
+## انتخاب میزبان
+
+گزینه پیشنهادی اولیه برای این مخزن **GitHub Pages** است:
+
+- مخزن عمومی است و خروجی وب‌سایت فقط فایل‌های استاتیک HTML، CSS، JavaScript و دارایی‌های محلی است.
+- انتشار از طریق GitHub Actions انجام می‌شود؛ نیازی به فریم‌ورک، build system یا سرور اختصاصی نیست.
+- فایل‌های سایت در یک پوشه موقت `_site` جمع‌آوری می‌شوند تا فایل‌های توسعه، مستندات و آزمون‌ها وارد artifact عمومی وب‌سایت نشوند.
+- هیچ دامنه سفارشی یا canonical URL تنظیم نمی‌شود تا زمانی که دامنه واقعی از صاحب پروژه دریافت و تأیید شود.
+
+GitHub Pages برای مخازن عمومی در GitHub Free در دسترس است. محتوای منتشرشده عمومی خواهد بود؛ پیش از انتشار باید مطمئن شد هیچ داده خصوصی در فایل‌های سایت وجود ندارد.
+
+### گزینه جایگزین: Cloudflare Pages
+
+اگر در آینده preview deployment خودکار برای pull requestها یا کنترل‌های انتشار Cloudflare لازم شد، Cloudflare Pages گزینه جایگزین مناسبی است. اتصال Git آن می‌تواند برای branchها و pull requestها preview ایجاد کند. در تنظیمات پروژه بدون build، فرمان build را خالی/بدون build و پوشه خروجی را مطابق پوشه فایل‌های سایت قرار دهید. برای این پروژه فعلاً GitHub Pages انتخاب ساده‌تر و کم‌وابسته‌تری است.
+
+## آماده‌سازی یک‌باره GitHub Pages
+
+این مرحله باید توسط دارنده دسترسی Admin مخزن انجام شود:
+
+1. مخزن [Nimlgraphy](https://github.com/amirali4602/Nimlgraphy) را باز کنید.
+2. وارد **Settings → Pages** شوید.
+3. در بخش **Build and deployment**، گزینه **Source** را روی **GitHub Actions** قرار دهید.
+4. workflow با نام **Publish static site** در تب Actions قابل اجرا خواهد بود.
+
+تنظیم Pages از طریق اتصال GitHub در این محیط قابل تغییر/تأیید نبود؛ بنابراین این راهنما آن را به‌عنوان کار انجام‌شده گزارش نمی‌کند.
+
+## اولین انتشار
+
+پس از تنظیم Source:
+
+1. به تب **Actions** بروید.
+2. workflow با نام **Publish static site** را انتخاب کنید.
+3. گزینه **Run workflow** را روی شاخه `main` اجرا کنید.
+4. بررسی کنید مراحل اعتبارسنجی، ساخت artifact و deploy همگی موفق باشند.
+5. URL واقعی نمایش‌داده‌شده در بخش **Settings → Pages** را باز کنید و صفحه، CSS، تصاویر و ماژول‌های JavaScript را بررسی کنید.
+
+workflow در ابتدا فقط با اجرای دستی فعال است تا پیش از تنظیم Pages، هر push به `main` باعث شکست بی‌مورد deployment نشود. پس از اولین انتشار موفق، می‌توان trigger خودکار `push: main` را به workflow افزود.
+
+## ساختار artifact
+
+workflow فقط این موارد را به `_site` کپی می‌کند:
+
+- `index.html`
+- `css/`
+- `js/`
+- `assets/`
+- فایل خالی `.nojekyll`
+
+مستندات، فایل‌های آزمون، تنظیمات Node و فایل‌های مخزن وارد خروجی منتشرشده نمی‌شوند.
+
+## به‌روزرسانی محتوا
+
+1. تصاویر و داده‌های تأییدشده را با راهنمای `GALLERY_CONTENT.md` جایگزین کنید.
+2. تغییرات را در یک branch جداگانه انجام دهید.
+3. CI و بررسی pull request را کامل کنید.
+4. پس از merge به `main`، تا زمانی که trigger خودکار فعال نشده، workflow انتشار را دستی اجرا کنید.
+5. پس از deploy، نسخه زنده را در desktop و mobile بررسی کنید.
+
+## دامنه و HTTPS
+
+- دامنه سفارشی را فقط پس از دریافت دامنه واقعی و دسترسی DNS تنظیم کنید.
+- فایل `CNAME` یا metadata مربوط به canonical را با دامنه حدسی اضافه نکنید.
+- GitHub Pages تنظیمات دامنه و HTTPS را در Settings → Pages نمایش می‌دهد. پس از اتصال دامنه واقعی، وضعیت HTTPS را همان‌جا تأیید کنید.
+- URL پیش‌فرض Pages را تا زمان انتشار موفق، URL زنده یا canonical معرفی نکنید.
+
+## کنترل‌های پیش از انتشار عمومی
+
+- [ ] محتوای عمومی مخزن و پوشه سایت از نظر اطلاعات خصوصی بررسی شود.
+- [ ] تصاویر نمونه Unsplash با تصاویر واقعی و مجاز جایگزین شوند یا صریحاً نمونه باقی بمانند.
+- [ ] اطلاعات تماس و متن معرفی با صاحب محتوا تأیید شوند.
+- [ ] بررسی بصری واقعی، لمس، zoom، کنتراست و screen reader انجام شود.
+- [ ] workflow انتشار موفق و URL واقعی در GitHub تأیید شود.
+- [ ] دامنه سفارشی فقط در صورت دریافت و تأیید تنظیم شود.
+
+## منابع رسمی
+
+- [GitHub Pages: پیکربندی منبع انتشار](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- [GitHub Pages: workflow سفارشی](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Cloudflare Pages: اتصال Git](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Cloudflare Pages: انتشار HTML استاتیک](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
