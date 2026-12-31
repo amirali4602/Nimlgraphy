@@ -135,3 +135,14 @@
 - [ ] CI کامل روی head دقیق PR Sprint 9 و squash merge.
 - [ ] تأیید deployment موفق و URL واقعی GitHub Pages؛ کاربر تأیید کرده Source روی GitHub Actions تنظیم شده است.
 - [ ] بررسی URL منتشرشده و منابع CSS/JS/تصاویر.
+
+
+## Sprint 9 — تکمیل اعتبارسنجی لینک و انتشار Pages
+- [x] اعتبارسنجی fragment linkهای داخلی در `scripts/check.js`.
+- [x] آزمون regression برای تطبیق همه fragment targetها با IDهای صفحه.
+- [x] فعال‌سازی trigger خودکار push به main برای workflow انتشار Pages.
+- [x] CI دقیق head PR #17، run `53037875510` روی SHA `337710d574cc2e2825a1d6235eb56bf866f19a70`؛ تمام ۷ مرحله موفق.
+- [x] squash merge PR #17؛ main برابر `2850acda9dc7d906b011a01003256c7a6fee73aa`.
+- [x] اجرای خودکار Pages پس از merge؛ run `53039607855` روی همان SHA با نتیجه success؛ مرحله انتشار GitHub Pages موفق.
+- [x] تولید artifact با نام `github-pages`، شناسه `18360896421`.
+- [ ] بازیابی URL نهایی از خروجی environment به نام `github-pages` و بازکردن صفحه عمومی برای تأیید بصری و بررسی CSS/JS/تصاویر؛ deployment موفق است اما بازبینی مستقل URL هنوز انجام نشده.
