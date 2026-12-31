@@ -9,27 +9,27 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 فقط HTML، CSS و JavaScript خالص با ES Modules؛ بدون framework، backend، API یا پایگاه داده. ارتباط با کاربر انگلیسی و مستندات مخزن فارسی باشند.
 
 ## وضعیت GitHub
-- PRهای #1 تا #5 ادغام شده‌اند.
-- PR #5 (Sprint 4) با squash merge شد؛ SHA: `650e5a27a370a3b479a5d867d24d85b431ae713f`.
-- PR #7 (Sprint 5: آماده‌سازی GitHub Pages) با squash merge شد.
-- merge SHA و مبنای فعلی main: `631223b8d4b4ae4e85da85ee04c2c4880eda23a6`.
-- PR #6 بسته شد و merge نشد؛ PR #7 همان تغییرات نهایی را روی همان head تأییدشده ارائه کرد.
-- head ادغام‌شده Sprint 5: `6b506822ed118383b999cd839493f90c20096f8f`.
-- CI run `53002482333` روی همین SHA دقیق با موفقیت کامل شد؛ تمام مراحل workflow موفق بودند.
-- CI run `53002523849` نیز برای PR #7 روی همین SHA اجرا شده بود؛ در صورت نیاز وضعیت نهایی آن را از Actions دوباره بررسی کن.
-- GitHub بسته و merged بودن PR #7 را تأیید کرد و مقایسه main با merge SHA وضعیت identical داشت.
-- برای merge commit، run مجزای push/post-merge در بررسی فعلی یافت نشد؛ آن را موفق فرض نکن.
+- PR #5 و PR #7 با موفقیت squash merge شدند؛ PR #6 بسته و superseded شد.
+- PR #8 (همگام‌سازی مستندات Sprint 5) با موفقیت squash merge شد.
+- merge SHA فعلی ثبت‌شده: `53435e78270f45b3851c99fd1a59092fb78b3668`.
+- head دقیق PR #8: `0113b4ac16877dc6383022a2fc74342aa2b40946`.
+- CI run `53002775102` روی head دقیق PR #8 موفق شد؛ بررسی ساختار، آزمون‌های Node و آزمون مرورگر کامل شدند.
+- برای merge commit مربوط به PR #8، run مجزای push/post-merge در بررسی حاضر پیدا نشد؛ آن را موفق فرض نکن.
+- شاخه توسعه Sprint 6: `feat/sprint-06-gallery-integrity`؛ تغییرات پیاده‌سازی شده‌اند اما PR و CI هنوز باید بررسی شوند.
 
-## Sprint 5 — پیاده‌سازی ادغام‌شده
-- `docs/DEPLOYMENT.md`: راهنمای فارسی میزبانی، تنظیم Pages، اولین انتشار، artifact، به‌روزرسانی محتوا، دامنه و چک‌لیست.
-- `.github/workflows/deploy.yml`: انتشار دستی GitHub Pages با trigger از نوع `workflow_dispatch`.
-- workflow از `actions/configure-pages@v5`، `actions/upload-pages-artifact@v3` و `actions/deploy-pages@v4` استفاده می‌کند.
-- workflow آزمون‌های `npm run check` و `npm test` را اجرا می‌کند.
-- فقط `index.html`، `css/`، `js/` و `assets/` در پوشه `_site` قرار می‌گیرند؛ docs و تست‌ها وارد artifact نمی‌شوند.
-- GitHub Pages از طریق Settings هنوز روی GitHub Actions تنظیم نشده و deploy واقعی انجام نشده است.
-- تنظیم Pages با ابزارهای موجود قابل تغییر نبود؛ راهنمای دستی در DEPLOYMENT.md آمده است.
-- پس از تنظیم Source و اولین deploy موفق، trigger خودکار push به main را فعال کن.
-- Cloudflare Pages جایگزین دارای preview deployment برای branch و PR است.
+## Sprint 6 — تغییرات پیاده‌سازی‌شده روی branch
+- `js/gallery-validation.js`: اعتبارسنجی مستقل داده گالری، شامل ساختار آیتم، شناسه یکتا، دسته‌بندی مجاز، فیلدهای متنی ضروری، URL امن تصویر و نوع featured.
+- `scripts/check.js`: بررسی ارجاعات فایل‌های استاتیک و اعتبارسنجی داده‌های واقعی گالری.
+- `tests/gallery-validation.test.js`: آزمون داده معتبر، شناسه تکراری، دسته‌بندی ناشناخته، alt خالی، URL ناامن و ساختار نامعتبر.
+- پیش از merge، تمام CI را روی head دقیق PR بررسی کن.
+
+## Sprint 5 — انتشار
+- راهنمای فارسی در `docs/DEPLOYMENT.md`.
+- workflow دستی در `.github/workflows/deploy.yml` با trigger فعلی `workflow_dispatch`.
+- artifact فقط شامل `index.html`، `css/`، `js/` و `assets/` است.
+- GitHub Pages هنوز با Source=GitHub Actions تنظیم و deploy واقعی آن تأیید نشده است.
+- پس از تنظیم دستی Pages و اولین deploy موفق، trigger خودکار push به main را فعال کن.
+- URL پیش‌فرض Pages را تا قبل از deploy موفق live معرفی نکن.
 
 ## محدودیت‌ها
 - تصاویر Unsplash صرفاً نمونه هستند.
@@ -48,8 +48,8 @@ Nimlgraphy — وب‌سایت شخصی استاتیک عکاسی نیما
 ## پرامپت آماده نشست بعد
 «Nimlgraphy را ادامه بده: https://github.com/amirali4602/Nimlgraphy
 
-ابتدا وضعیت زنده main، شاخه‌ها، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. مبنای ثبت‌شده main برابر `631223b8d4b4ae4e85da85ee04c2c4880eda23a6` است؛ این مقدار را با وضعیت زنده تطبیق بده. PR #7 ادغام شده و PR #6 بسته و superseded شده است.
+ابتدا وضعیت زنده main، شاخه‌ها، PRها، changed paths، reviewها، review threads و Actions را تازه‌سازی کن. merge SHA ثبت‌شده main برابر `53435e78270f45b3851c99fd1a59092fb78b3668` است؛ با وضعیت زنده تطبیق بده.
 
-اول وضعیت GitHub Pages را بررسی کن. اگر از طریق ابزارها قابل خواندن نبود، از من فقط اقدام دستی لازم را بخواه: Settings → Pages → Source → GitHub Actions. تا پیش از تنظیم، workflow انتشار را اجراشده یا سایت را live اعلام نکن. پس از تنظیم، workflow دستی را اجرا کن، artifact و URL واقعی را بررسی کن و فقط پس از موفقیت، trigger خودکار push به main را فعال کن.
+ابتدا PR مربوط به شاخه `feat/sprint-06-gallery-integrity` را بررسی کن. تغییرات Sprint 6 اعتبارسنجی داده‌های گالری را شامل می‌شوند. changed paths، patch، reviewها و review threads را بررسی کن؛ CI را روی head دقیق PR اجرا و نتیجه همه jobها را تأیید کن. در صورت موفقیت کامل و نبود blocker، squash merge کن و merge SHA را از GitHub تأیید کن. در صورت شکست، log را بررسی و اصلاح کن.
 
-اگر GitHub Pages هنوز آماده نیست، به‌جای توقف، Sprint بعدی را با بهبود آماده‌سازی محتوا، عملکرد، SEO و accessibility ادامه بده. فقط HTML/CSS/Vanilla JavaScript حفظ شود. دامنه canonical، اطلاعات تماس، تصاویر یا جزئیات شخصی نیما را جعل نکن. بررسی بصری دستی، لمس واقعی، zoom، کنتراست و screen reader را پیش از انتشار عمومی پیگیری کن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه را به‌روز کن.»
+پس از آن Sprint بعدی را ادامه بده: بهبود کیفیت و دسترس‌پذیری محتوای گالری و آمادگی انتشار، بدون جعل اطلاعات واقعی نیما. فقط HTML/CSS/Vanilla JavaScript حفظ شود. وضعیت GitHub Pages را بررسی کن؛ اگر دسترسی ابزارها برای تأیید Source ممکن نبود، راهنمای دستی Settings → Pages → Source → GitHub Actions را ارائه کن. تا پیش از deploy موفق، سایت را live اعلام نکن. تمام اسناد فارسی بمانند و در پایان state، roadmap، handoff و پرامپت ادامه به‌روز شوند.»
