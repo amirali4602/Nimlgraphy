@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">تصویر در دسترس نیست</title>
+  <desc id="desc">جایگزین خنثی برای تصویری که بارگذاری نشده است</desc>
+  <rect width="640" height="480" fill="#e5e1d8"/>
+  <g fill="none" stroke="#77766e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="214" y="145" width="212" height="160" rx="12"/>
+    <circle cx="320" cy="225" r="43"/>
+    <path d="M250 145l18-28h104l18 28M235 334h170"/>
+  </g>
+  <path d="M190 365l260-250" stroke="#a65d42" stroke-width="9" stroke-linecap="round"/>
+</svg>
