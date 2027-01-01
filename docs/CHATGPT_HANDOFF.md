@@ -783,7 +783,7 @@ End with updated Persian docs and a fresh continuation prompt.
 
 ## وضعیت فعلی پس از Sprint 12 — ۱۴۰۵/۱۰/۱۱
 
-- main: `591420ae09de109b7827b5e3b58b06e08f394fb1`.
+- Sprint 12 implementation merge SHA: `591420ae09de109b7827b5e3b58b06e08f394fb1`; refresh main before any new work.
 - PR #32 برنامه‌ریزی Sprint 12 و PR #34 پیاده‌سازی Sprint 12 ادغام شده‌اند.
 - Issueهای #31 و #33 بسته‌اند.
 - CI exact-head پیاده‌سازی: run `53158926472` روی `ccff5f6e4188b2d4a36de162841b58b850e13f39` موفق؛ ۲۰ آزمون واحد و مرورگرهای Chromium/Firefox موفق.
@@ -805,7 +805,7 @@ Speak English with me. Keep all repository documentation in Persian.
 Keep the website static HTML/CSS/Vanilla JavaScript.
 Do not invent Nima's biography, photographs, captions or contact details.
 
-CURRENT MAIN
+SPRINT 12 IMPLEMENTATION BASELINE
 591420ae09de109b7827b5e3b58b06e08f394fb1
 
 SPRINT 12 COMPLETE
