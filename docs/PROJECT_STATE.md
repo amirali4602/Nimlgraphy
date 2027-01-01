@@ -55,8 +55,11 @@
 - دامنه canonical، CNAME و تصویر اجتماعی فقط با اطلاعات واقعی و تأییدشده اضافه شوند.
 
 ## مرجع Figma
-https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
-دسترسی قبلی موفق نبود؛ پیاده‌سازی به‌عنوان تطبیق قطعی Figma معرفی نشود.
+- لینک مرجع فعلی که کاربر مستقیماً تأیید کرده است: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- File key: `4KR7KBzG1ksY071Q2XZQhf`.
+- لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` منسوخ است و نباید در کارهای جدید استفاده شود.
+- درخواست بازخوانی Figma MCP در نشست اخیر به سقف فراخوانی پلن Starter برخورد کرد؛ این موضوع اثبات‌کننده مشکل permission یا نبود دسترسی در حساب کاربر نیست.
+- تا زمان دریافت screenshot/design context معتبر و مقایسه با سایت، pixel-perfect بودن را تأیید نکنید.
 
 ## چک‌لیست پیش از انتشار عمومی
 - [x] تأیید CI پس از merge روی main؛ run `53011478613` موفق شد
@@ -274,7 +277,7 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - قبل از انتخاب نهایی، هر گروه عکس/کپشن با export تطبیق داده شود؛ کپشن ساختگی ممنوع.
 
 
-## پیشرفت اجرایی Sprint 11 — ۱۴۰۶/۱۰/۱۱
+## پیشرفت اجرایی Sprint 11 — ۱۴۰۵/۱۰/۱۱
 - PR برنامه‌ریزی #28 با CI موفق روی head دقیق `9bad909857abb0b6749e897b3c054ca8533d9b10` squash merge شد؛ merge SHA: `251812c3bd2a24d60959c6d2da9fce32d4cee9a3`.
 - branch اجرایی: `feat/sprint-11-telegram-posts`؛ آخرین head ثبت‌شده در این مرحله: `f8619dfe70d0f75ce991390d0eb91074b619d567`.
 - خروجی Telegram با بررسی HTML و مشاهده thumbnailها بازبینی شد. ۵۱ تصویر در ۲۷ گروه زمانی/پستی بر اساس timestamp دقیق منبع قرار گرفتند؛ گروه‌های چندتصویری یک کارت واحد دارند.
@@ -297,7 +300,7 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - این اصلاحیه پس از هر تغییر مستندات/کد، head جدیدتری ایجاد می‌کند؛ بنابراین پیش از merge باید CI روی آخرین SHA PR دوباره تأیید شود.
 
 
-## تکمیل Sprint 11 — ۱۴۰۶/۱۰/۱۱
+## تکمیل Sprint 11 — ۱۴۰۵/۱۰/۱۱
 - PR اجرایی #29 با squash merge ادغام شد؛ merge SHA نهایی main: `5e9f82dbce5b9b03ca35e459c24884178233fbb6`.
 - head دقیق PR پیش از merge: `f8757a8651cc9b7e9ca2121a4677b5e973afb2c5`; CI run `53156673540` با نتیجه success.
 - CI پس از merge روی SHA دقیق main در run `53156804433` با نتیجه success؛ مراحل ساختار، unit و browser tests در Chromium و Firefox موفق شدند.
@@ -335,3 +338,10 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - CI پس از merge با run `53159111964` و Pages deploy با run `53159111871` روی همین SHA هر دو با نتیجه success پایان یافتند. Artifact شناسه `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت و digest برابر `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653` است؛ وجود `robots.txt` و `sitemap.xml` در artifact نیز بررسی شد.
 - URL رسمی: https://amirali4602.github.io/Nimlgraphy/
 - workflow انتشار اکنون `robots.txt` و `sitemap.xml` را نیز در artifact قرار می‌دهد.
+
+
+## اصلاحیه مرجع Figma — ۱۴۰۵/۱۰/۱۱
+- کاربر لینک فعلی فایل Figma را مستقیماً ارائه و تأیید کرد: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- فایل مرجع محلی `design/figma-reference.md` و راهنمای ادامه کار باید از همین لینک و File key استفاده کنند.
+- ابزار Figma MCP در تلاش فعلی به سقف فراخوانی پلن Starter برخورد کرد؛ بنابراین screenshot یا design context تازه دریافت نشد. این محدودیت ابزار را با مشکل permission حساب کاربر اشتباه نگیرید و از کاربر نخواهید لینک را دوباره ارسال کند.
+- اطلاعات ساختاری قبلی Sprint 10 در این سند، تا زمان بازخوانی مجدد، صرفاً سابقه ثبت‌شده است؛ جزئیات تازه‌ای از طراحی حدس زده نشود.
