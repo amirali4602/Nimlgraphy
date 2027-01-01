@@ -170,3 +170,11 @@
 - [ ] بررسی و ادغام PR اصلاح کنتراست در شاخه `fix/final-accessibility-contrast-audit`؛ CI باید روی SHA دقیق head موفق شود.
 - [ ] آزمون دستی screen reader، zoom، کنتراست در تمام حالت‌ها و دستگاه واقعی.
 - [ ] جایگزینی عکس‌های نمونه و تکمیل بیوگرافی/تماس فقط با محتوای واقعی و مجاز نیما.
+
+
+## PR #20 — اصلاح کنتراست
+- [x] شناسایی نسبت کنتراست پایین متن muted و accent در سطوح روشن.
+- [x] اصلاح رنگ‌های muted و accent و تعریف accent روشن برای سطح تیره.
+- [x] افزودن آزمون محاسبه WCAG AA برای متن عادی.
+- [x] ایجاد PR #20 روی شاخه `fix/final-accessibility-contrast-audit`.
+- [ ] CI run `53138547357` روی head `101bfc9ed67563f73b1e2c2c8425156a981680bc` باید با نتیجه success پایان یابد؛ سپس reviewها و changed files را بررسی و squash merge کن.
