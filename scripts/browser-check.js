@@ -32,6 +32,8 @@ async function verify(label, browser) {
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#home")?.classList.contains("on"));
     await page.waitForSelector("#posts-grid .post-card", { state: "attached" });
+    await page.waitForFunction(() => { const image = document.querySelector(".hero img[data-k]"); return image?.complete && image.naturalWidth > 0; });
+
     const performanceMetrics = await page.evaluate(() => {
       const navigation = performance.getEntriesByType("navigation")[0];
       const resources = performance.getEntriesByType("resource");
@@ -40,7 +42,8 @@ async function verify(label, browser) {
         documentTransferBytes: navigation?.transferSize ?? 0,
         resourceCount: resources.length,
         resourceTransferBytes: resources.reduce((sum, resource) => sum + resource.transferSize, 0),
-        imageRequests: resources.filter((resource) => /\\.(?:png|jpe?g|webp|avif)(?:\\?|$)/i.test(resource.name)).length
+        imageRequests: resources.filter((resource) => /\.(?:png|jpe?g|webp|avif)(?:\?|$)/i.test(resource.name)).length,
+        imageTransferBytes: resources.filter((resource) => /\.(?:png|jpe?g|webp|avif)(?:\?|$)/i.test(resource.name)).reduce((sum, resource) => sum + resource.transferSize, 0)
       };
     });
     assert.ok(performanceMetrics.documentEncodedBytes > 0, `${label}: document transfer metrics unavailable`);
@@ -48,7 +51,6 @@ async function verify(label, browser) {
     const heroLoading = await page.locator(".hero img[data-k]").evaluate((img) => ({ loading: img.loading, fetchPriority: img.fetchPriority }));
     assert.deepEqual(heroLoading, { loading: "eager", fetchPriority: "high" }, `${label}: hero image priority is incorrect`);
     assert.equal(await page.title(), "نیمول گرافی | عکاسی عروس، کودک و پرتره", `${label}: wrong title`);
-    await page.waitForFunction(() => { const image = document.querySelector(".hero img[data-k]"); return image?.complete && image.naturalWidth > 0; });
     const imageState = await page.locator("#home img[data-k]").first().evaluate((img) => ({ src: img.src, alt: img.alt, complete: img.complete, naturalWidth: img.naturalWidth }));
     assert.match(imageState.src, /assets\/portfolio\/p1\.jpg$/, `${label}: local hero image path is incorrect`);
     assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: external hero image did not load`);
