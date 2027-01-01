@@ -383,7 +383,7 @@ document.querySelectorAll("#grid .pic").forEach(function(p){p.style.display=(f==
 document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){setF(c.dataset.f)})});
 document.querySelectorAll("[data-go]").forEach(function(t){t.addEventListener("click",function(){setF(t.dataset.go)})});
 var lb=document.getElementById("lb"),cur=0,vis=[];
-function show(i){cur=(i+vis.length)%vis.length;lb.querySelector("img").src=IMG[vis[cur].dataset.k]}
+function show(i){cur=(i+vis.length)%vis.length;var im=lb.querySelector("img");im.src=IMG[vis[cur].dataset.k];im.alt=vis[cur].querySelector("img.m")?.alt||"تصویر پرتفولیو"}
 var lastPhoto=null;
 function openLb(el){lastPhoto=el;vis=[].slice.call(document.querySelectorAll("#grid .pic")).filter(function(p){return p.style.display!=="none"});show(vis.indexOf(el));lb.classList.add("on");lb.setAttribute("aria-hidden","false");document.getElementById("lbx").focus()}
 function closeLb(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true");if(lastPhoto)lastPhoto.focus()}
