@@ -213,3 +213,18 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - بررسی عمومی: هیچ alt خالی/مفقود برای تصاویر، تصویر شکسته، دکمه بی‌نام یا پیوند fragment خراب پیدا نشد. چند مورد contrast در axe در وضعیت incomplete باقی ماندند و نیازمند بازبینی بصری دستی‌اند.
 - lightbox در نسخه منتشرشده: Tab و Shift+Tab داخل dialog ماندند؛ Escape آن را بست و focus به دکمه عکس بازگشت.
 - screen reader دستی، zoom واقعی، دستگاه واقعی و بازبینی کامل تصاویر/محتوای واقعی هنوز انجام نشده‌اند.
+
+
+## Sprint 10 — بازطراحی نیمول گرافی بر اساس Figma و HTML مرجع
+- Issue #24: https://github.com/amirali4602/Nimlgraphy/issues/24
+- شاخه کاری: feat/sprint-10-nimolgraphy-figma-redesign؛ مبنا شاخه main است.
+- هدف: جایگزینی طرح فعلی با وب‌سایت «نیمول گرافی» مطابق ساختار فایل Figma جدید و HTML مرجع ارائه‌شده در گفتگو.
+- فایل Figma: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf/Nimolgraphy?node-id=0-1
+- ساختار Figma شامل پنج بخش خانه، نمونه‌کارها، درباره، خدمات و رزرو و هماهنگی است؛ عرض frame اصلی دسکتاپ ۱۴۴۰ پیکسل و طراحی راست‌چین است.
+- HTML مرجع شامل ۱۷ تصویر داخلی با کلیدهای logo، sig، k1، k2، k3، p1، p2، bs، w3، w4، w5، w6، w7، k4، p3، p4 و p5 است؛ این تصاویر مرجع مجاز پروژه‌اند و نباید با عکس ساختگی جایگزین شوند.
+- جهت بصری HTML: پس‌زمینه زغالی تیره، کارت‌های تیره، متن کرم، accent طلایی، تایپوگرافی فارسی و چیدمان RTL.
+- معماری پروژه همچنان HTML/CSS/Vanilla JavaScript است؛ framework، backend و database اضافه نشود.
+- تعاملات موردنیاز: ناوبری واکنش‌گرا، فیلتر گالری، lightbox، انتخاب بسته خدمات و ساخت پیام رزرو تلگرام.
+- محدودیت Figma: ساختار و نام صفحه‌ها از metadata خوانده شد، اما درخواست screenshot و design context به سقف فراخوانی Figma MCP در پلن Starter برخورد کرد. بنابراین تطبیق pixel-perfect هنوز قابل ادعا نیست.
+- CI و Pages پس از PR #23 روی merge SHA 33c7d839c6a417b47292b67d1aa027473b2e0a73 با runهای 53147270633 و 53147270672 موفق شدند.
+- پیاده‌سازی کد Sprint 10 هنوز در حال انجام است؛ تا بررسی PR، CI دقیق head و انتشار پس از merge، این sprint کامل اعلام نشود.
