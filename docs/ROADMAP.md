@@ -326,3 +326,12 @@
 - route داخلی `posts` و ترتیب آزمون مرورگر اصلاح شدند.
 - CI run `53156494868` روی exact head `eceeb8f982362fbe15a254628c127ecb8087d20f` با نتیجه success پایان یافت؛ Chromium و Firefox هر دو موفق شدند.
 - PR #29 در آخرین بررسی mergeable و بدون review/thread مسدودکننده بود. قبل از merge، پس از آخرین sync مستندات، exact-head CI را دوباره اجرا و بررسی کن.
+
+
+## Sprint 11 — تکمیل‌شده
+- Issue #27 و PR اجرایی #29 تکمیل شدند؛ merge SHA: `5e9f82dbce5b9b03ca35e459c24884178233fbb6`.
+- CI exact-head PR: run `53156673540` روی `f8757a8651cc9b7e9ca2121a4677b5e973afb2c5` موفق.
+- CI پس از merge: run `53156804433` روی merge SHA موفق؛ Chromium و Firefox موفق.
+- Pages deploy: run `53156804276` روی همان merge SHA موفق.
+- سکشن جدید «از کانال» شامل ۲۷ گروه پست از ۵۱ تصویر export و هشت caption واقعی است؛ داده‌ها و رفتار در ماژول‌های مستقل Vanilla JS پیاده شده‌اند.
+- Sprint 12 پیشنهادی: ممیزی SEO/performance/accessibility و بهبود تجربه بارگذاری/تصاویر و کنترل محتوای واقعی؛ پیش از شروع، وضعیت live را تازه‌سازی کن.

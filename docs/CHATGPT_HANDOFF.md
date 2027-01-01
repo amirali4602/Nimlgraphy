@@ -725,3 +725,58 @@ FIRST
 6. Close out Issue #27 and sync Persian docs with real SHA/run IDs.
 7. End with a new ready-to-copy continuation prompt.
 ```
+
+
+## تحویل نهایی — Sprint 11 بسته شد
+
+### وضعیت قطعی GitHub
+- main: `5e9f82dbce5b9b03ca35e459c24884178233fbb6`.
+- PR برنامه‌ریزی #28 و PR اجرایی #29 ادغام شده‌اند.
+- Issue #27 بسته شده است.
+- PR اجرایی #29 head دقیق: `f8757a8651cc9b7e9ca2121a4677b5e973afb2c5`; CI run `53156673540` موفق.
+- CI پس از merge run `53156804433` روی merge SHA موفق.
+- Pages deploy run `53156804276` روی همان SHA موفق؛ artifact id `18408147899`; URL: https://amirali4602.github.io/Nimlgraphy/
+- artifact حجم ۲٬۹۹۴٬۴۵۵ بایت و digest `sha256:b650fd65fde117b991096d3ff7303b1346cd34ea0f374d029dfd10dc390576f2`.
+- raw export در `refrence/` خارج از فهرست کپی workflow باقی مانده است.
+- بررسی بصری مستقل URL زنده در ابزار مرورگر انجام نشد؛ این محدودیت را صریح نگه دار.
+
+### خروجی Sprint 11
+- ۲۷ گروه پست از ۵۱ تصویر واقعی؛ ۸ caption اصلی عیناً حفظ شده‌اند.
+- سکشن RTL «از کانال»، تاریخ فارسی، نمایش شش‌تایی، dialog چندتصویری و لینک عمومی کانال.
+- فقط Vanilla JS و HTML/CSS؛ بدون backend/API/framework.
+- آزمون‌های ساختاری، ۱۶ unit tests و مرورگرهای Chromium/Firefox موفق‌اند.
+
+### پرامپت آماده نشست بعد
+```text
+Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me; keep repository documentation in Persian.
+Keep the site static HTML/CSS/Vanilla JavaScript only.
+Do not invent Nima's content, identity or contact details.
+
+CURRENT MAIN
+5e9f82dbce5b9b03ca35e459c24884178233fbb6
+
+SPRINT 11 COMPLETE
+- PR #28 planning and PR #29 implementation merged.
+- Issue #27 closed.
+- 27 Telegram post groups, 51 actual photos, 8 original captions.
+- New "از کانال" section, show-more, accessible multi-photo dialog.
+- Exact PR-head CI run 53156673540 succeeded on
+  f8757a8651cc9b7e9ca2121a4677b5e973afb2c5.
+- Post-merge CI run 53156804433 succeeded on main SHA above.
+- Pages deploy run 53156804276 succeeded on the same SHA.
+- Artifact ID 18408147899, size 2,994,455 bytes,
+  digest sha256:b650fd65fde117b991096d3ff7303b1346cd34ea0f374d029dfd10dc390576f2.
+- Published URL: https://amirali4602.github.io/Nimlgraphy/
+- Raw refrence/ export remains excluded from the Pages artifact.
+
+NEXT SPRINT SUGGESTION
+Plan Sprint 12 around measured performance, SEO, accessibility
+and content quality. First refresh live GitHub state and inspect
+the current website source and tests. Do not claim a visual live
+review unless you can actually inspect it. Keep all changes in
+a separate branch and PR, verify exact-head CI, merge only when
+checks and reviews are clean, then verify post-merge CI and Pages.
+End with updated Persian docs and a fresh continuation prompt.
+```

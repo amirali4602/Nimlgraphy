@@ -172,3 +172,13 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 - این run شامل ساختار، unit tests و مرورگرهای Chromium و Firefox است.
 - هنوز این SHA در main ادغام نشده و انتشار Pages مربوط به Sprint 11 انجام نشده است. فقط پس از squash merge، CI و deployment را روی SHA دقیق merge بررسی کن.
 - artifact باید شامل `assets/posts/` باشد و فاقد پوشه خام `refrence/` بماند.
+
+
+## انتشار Sprint 11 — PR #29
+- merge SHA: `5e9f82dbce5b9b03ca35e459c24884178233fbb6`.
+- CI پس از merge run `53156804433` روی همین SHA با نتیجه success.
+- Pages run `53156804276` روی همین SHA با نتیجه success؛ تمام مراحل deploy موفق شدند.
+- artifact `github-pages` با شناسه `18408147899`، اندازه ۲٬۹۹۴٬۴۵۵ بایت و digest `sha256:b650fd65fde117b991096d3ff7303b1346cd34ea0f374d029dfd10dc390576f2`.
+- URL رسمی environment: https://amirali4602.github.io/Nimlgraphy/
+- workflow کپی عمومی را به `index.html`، `css`، `js` و `assets` محدود می‌کند؛ پوشه خام `refrence/` وارد artifact نمی‌شود. تصاویر پست‌ها از `assets/posts/` منتشر می‌شوند.
+- بازبینی بصری مستقل صفحه زنده به دلیل محدودیت دسترسی مرورگر انجام نشد؛ CI و deployment موفق‌اند، ولی بررسی دستی دسکتاپ/موبایل همچنان توصیه می‌شود.
