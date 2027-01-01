@@ -334,3 +334,40 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 8. docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی نگه دار.
 
 در پایان نشست، پرامپت ادامه کار را به‌روز و آماده کپی ارائه کن.»
+
+
+## وضعیت قطعی پس از PR #21 و ممیزی عمومی
+- PR #21 squash merge شده است؛ main: `4be2c6a8edf65a4e6339255247f4d1e76f520108`.
+- CI روی head دقیق PR با run `53140073784` موفق شد؛ CI پس از merge با run `53143008659` و Pages با run `53143008662` نیز موفق شدند.
+- سایت عمومی با Chromium باز شد: HTTP 200، بدون خطای JS و بدون درخواست ناموفق.
+- responsive در عرض‌های 320، 375، 768، 1024 و 1440 پیکسل بدون overflow افقی بود.
+- فیلتر گالری، lightbox و Escape، و منوی موبایل بررسی شدند.
+- axe-core دو مشکل باقی‌مانده را نشان داد: `.hero-index` (۲٫۰۶:۱ در برابر ۴٫۵:۱) و `.contact-decoration` (۱٫۰۸:۱ در برابر ۳:۱).
+- شاخه جاری برای اصلاح این دو مورد: `fix/complete-visible-text-contrast-audit`.
+- کار بعدی: اجرای آزمون‌ها، تکمیل PR اصلاح کنتراست، بررسی CI روی SHA دقیق، squash merge پس از موفقیت و تأیید Pages.
+- آزمون دستی screen reader، zoom و دستگاه واقعی هنوز انجام نشده است.
+- تصاویر Unsplash همچنان نمونه هستند؛ هیچ اطلاعات شخصی نیما بدون تأیید اضافه نشود.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن و همه مستندات مخزن را فارسی نگه دار. پروژه فقط HTML، CSS و Vanilla JavaScript ES Modules است. هیچ اطلاعات، عکس، بیوگرافی یا راه تماس شخصی نیما را جعل نکن.
+
+وضعیت پایه:
+- PRهای #19، #20 و #21 squash merge شده‌اند.
+- main: `4be2c6a8edf65a4e6339255247f4d1e76f520108`.
+- CI پس از PR #21: run `53143008659` موفق.
+- Pages پس از PR #21: run `53143008662` موفق.
+- سایت عمومی https://amirali4602.github.io/Nimlgraphy/ با Chromium پاسخ HTTP 200 می‌دهد.
+- عرض‌های 320، 375، 768، 1024 و 1440 بدون overflow افقی‌اند.
+- فیلتر گالری، lightbox و Escape و منوی موبایل در Chromium بررسی شدند.
+- ممیزی axe-core دو مشکل کنتراست نشان داد: `.hero-index` برابر ۲٫۰۶:۱ (نیاز ۴٫۵:۱) و `.contact-decoration` برابر ۱٫۰۸:۱ (نیاز ۳:۱).
+
+کارهای بعدی:
+1. branch `fix/complete-visible-text-contrast-audit` را تازه کن و تغییرات دو رنگ و آزمون regression را بررسی کن.
+2. اجرای CI و Playwright روی head دقیق PR را تأیید کن.
+3. پس از merge، CI و Pages را روی SHA دقیق main بررسی کن.
+4. axe-core را روی سایت منتشرشده در همه عرض‌های یادشده دوباره اجرا کن.
+5. ممیزی keyboard/focus را برای تمام مسیرهای تعاملی کامل کن؛ screen reader دستی، zoom و دستگاه واقعی همچنان بازند.
+6. بررسی link destinations و alt text را تکمیل کن.
+7. اسناد فارسی را همگام نگه دار و در پایان نشست prompt ادامه آماده کپی ارائه کن.»
