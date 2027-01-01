@@ -175,16 +175,45 @@ nav.d{display:flex}.hd-cta{display:inline-flex}.bg{display:none}
 .cta{padding:64px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+
+/* Sprint 11 — curated Telegram posts */
+.posts-section{padding-block:clamp(4.5rem,9vw,7rem);background:linear-gradient(180deg,#14120e 0%,#0e0d0b 100%)}
+.posts-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+.posts-intro .lead{max-width:42ch}
+.posts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;align-items:start}
+.post-card{min-width:0;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.post-cover{display:block;position:relative;width:100%;padding:0;border:1px solid rgba(201,162,75,.22);background:#1b1812;overflow:hidden;cursor:pointer;aspect-ratio:4/5}
+.post-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .4s ease}
+.post-cover:hover img,.post-cover:focus-visible img{transform:scale(1.035);filter:saturate(1.08)}
+.post-count{position:absolute;inset-inline-start:12px;bottom:12px;padding:4px 10px;border-radius:30px;background:rgba(14,13,11,.82);border:1px solid rgba(201,162,75,.5);color:var(--acc2);font-size:12px;backdrop-filter:blur(8px)}
+.post-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--mute);font-size:12px}
+.post-caption{margin-top:8px;color:var(--ink);font-size:15px;line-height:1.9}
+.post-channel-link{display:inline-flex;margin-top:9px;color:var(--acc);font-size:12px;border-bottom:1px solid rgba(201,162,75,.45);padding-bottom:2px}
+.posts-more-wrap{text-align:center;margin-top:38px}
+.posts-more{min-width:190px}
+.post-dialog{width:min(900px,94vw);max-width:none;max-height:92dvh;padding:0;border:1px solid var(--line);background:#14120e;color:var(--ink);overflow:auto}
+.post-dialog::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(5px)}
+.post-dialog-inner{position:relative;padding:clamp(18px,4vw,34px)}
+.post-dialog-close{position:sticky;top:0;float:left;z-index:2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#211d15;color:var(--ink);font-size:25px;cursor:pointer}
+.post-dialog-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;clear:both}
+.post-dialog-gallery figure{margin:0;background:#0e0d0b}
+.post-dialog-gallery img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.post-dialog-caption{margin:20px 0 8px;font-size:18px;line-height:2}
+.post-dialog-date{display:block;color:var(--mute);font-size:13px;margin-bottom:14px}
+.post-dialog-link{display:inline-flex;color:var(--acc2);border-bottom:1px solid var(--acc)}
+@media(max-width:820px){.posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.posts-intro{align-items:start;flex-direction:column}}
+@media(max-width:520px){.posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.post-caption{font-size:13px}.post-meta{font-size:11px;flex-direction:column;gap:2px}.post-dialog-gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.post-cover img{transition:none}}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap">
 <a class="logo" href="#home" aria-label="نیمول گرافی"><img data-k="logo" alt="لوگو نیمول گرافی"><span>نیمول گرافی</span></a>
-<nav class="d" aria-label="منوی اصلی"><a href="#home">خانه</a><a href="#gallery">نمونه‌کارها</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></nav>
+<nav class="d" aria-label="منوی اصلی"><a href="#home">خانه</a><a href="#gallery">نمونه‌کارها</a><a href="#posts">از کانال</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></nav>
 <a class="btn hd-cta" href="#booking">رزرو عکاسی</a>
 <button class="bg" id="bgb" aria-label="منو" aria-expanded="false"><i></i></button>
 </div></header>
-<div id="mm"><a href="#home">خانه</a><a href="#gallery">نمونه‌کارها</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></div>
+<div id="mm"><a href="#home">خانه</a><a href="#gallery">نمونه‌کارها</a><a href="#posts">از کانال</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></div>
 
 <main>
 <section class="pg" id="home">
@@ -250,6 +279,13 @@ nav.d{display:flex}.hd-cta{display:inline-flex}.bg{display:none}
 <figure class="pic" data-c="street" data-k="p4" style="aspect-ratio:1568/2352" tabindex="0" role="button" aria-label="پرتره خیابانی"><img class="m" data-k="p4" alt="پرتره خیابانی" loading="lazy"><img class="sig" data-k="sig" alt="امضای عکاسی"></figure>
 </div></div></section>
 
+
+<section class="pg posts-section" id="posts"><div class="wrap">
+<div class="posts-intro"><div><span class="eb">From Telegram</span><h2>از <span class="gold">کانال</span></h2><span class="ln"></span><p class="lead">گزیده‌ای از قاب‌ها و نوشته‌هایی که در کانال نیمول گرافی منتشر شده‌اند.</p></div><a class="btn o arr" href="https://t.me/NimolGraphy" target="_blank" rel="noopener noreferrer">رفتن به کانال</a></div>
+<div class="posts-grid" id="posts-grid" aria-live="polite"></div>
+<div class="posts-more-wrap"><button class="btn o posts-more" id="posts-more" type="button">نمایش پست‌های بیشتر</button></div>
+</div></section>
+<dialog class="post-dialog" id="post-dialog" aria-label="تصاویر پست کانال"><div class="post-dialog-inner"><button class="post-dialog-close" type="button" data-dialog-close aria-label="بستن">×</button><div class="post-dialog-gallery" id="post-dialog-gallery"></div><p class="post-dialog-caption" id="post-dialog-caption"></p><time class="post-dialog-date" id="post-dialog-date"></time><a class="post-dialog-link" href="https://t.me/NimolGraphy" target="_blank" rel="noopener noreferrer">مشاهده در کانال تلگرام</a></div></dialog>
 <section class="pg" id="about"><div class="wrap"><div class="split">
 <div class="frame"><img data-k="bs" alt="پشت صحنه عکاسی عروس"></div>
 <div><span class="eb">About</span><h2>درباره <span class="gold">من</span></h2><span class="ln"></span>
@@ -298,7 +334,7 @@ nav.d{display:flex}.hd-cta{display:inline-flex}.bg{display:none}
 
 <footer><div class="wrap">
 <a class="logo" href="#home"><img data-k="logo" alt="" width="46" height="46"><span>نیمول گرافی</span></a>
-<nav><a href="#gallery">نمونه‌کارها</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></nav>
+<nav><a href="#gallery">نمونه‌کارها</a><a href="#posts">از کانال</a><a href="#about">درباره</a><a href="#services">خدمات</a><a href="#booking">رزرو و هماهنگی</a></nav>
 <div class="soc"><a href="https://instagram.com/nimolgraphy" target="_blank" rel="noopener" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://t.me/nimolgraphi" target="_blank" rel="noopener" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5.5 2L10 20l3-4 5 4z"/><path d="m8.5 13 12-8"/></svg></a></div>
 <span class="cp">© نیمول گرافی · 0937 660 99**</span>
 </div></footer>
@@ -359,5 +395,5 @@ document.getElementById("pb").addEventListener("click",function(){document.getEl
 showH(2);
 route();
 </script>
-</body>
+<script type="module" src="js/posts.js"></script>\n</body>
 </html>
