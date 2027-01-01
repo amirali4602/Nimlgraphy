@@ -361,3 +361,10 @@
 - Pages deploy run `53159111871` روی همان SHA موفق شد.
 - Artifact ID `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت و digest برابر `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653` است.
 - فایل‌های `robots.txt` و `sitemap.xml` داخل `artifact.tar` بررسی شدند و در خروجی انتشار حضور دارند.
+
+
+## اصلاحیه مرجع Figma — ۱۴۰۶/۱۰/۱۱
+- لینک رسمی و فعلی Figma از سوی کاربر تأیید شد: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- File key صحیح: `4KR7KBzG1ksY071Q2XZQhf`؛ لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` منسوخ است.
+- بازخوانی فعلی Figma MCP به سقف فراخوانی پلن Starter برخورد کرد؛ این خطا نشانه نداشتن permission کاربر نیست.
+- در کار بعدی، پس از فراهم شدن امکان فراخوانی، metadata و screenshot واقعی فایل را بررسی و سپس مقایسه بصری را انجام دهید. تا آن زمان pixel-perfect را تأیید نکنید و از کاربر درخواست تکرار لینک نداشته باشید.
