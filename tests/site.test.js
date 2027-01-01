@@ -39,6 +39,8 @@ test("gallery is rendered from the content module and has accessible filters", (
   assert.match(js, /aria-pressed/);
   assert.match(js, /showModal\(\)/);
   assert.match(js, /lastFocusedPhoto\?\.focus/);
+  assert.match(js, /event\.key !== "Tab"/);
+  assert.match(js, /focusable\[0\]/);
 });
 
 test("page provides share metadata and a local SVG favicon", () => {
@@ -167,4 +169,12 @@ test("small muted and accent text meet WCAG AA contrast on their intended surfac
   assert.ok(contrastRatio("#6b6a62", "#f4f1eb") >= 4.5);
   assert.ok(contrastRatio("#965039", "#f4f1eb") >= 4.5);
   assert.ok(contrastRatio("#d58b6c", "#262720") >= 4.5);
+});
+
+
+test("all remaining visible decorative text meets its applicable WCAG contrast threshold", () => {
+  assert.ok(css.includes(".hero-index{color:var(--muted)}"));
+  assert.ok(css.includes(".contact-decoration{color:#7d7d75}"));
+  assert.ok(contrastRatio("#6b6a62", "#f4f1eb") >= 4.5, "hero index must meet normal-text AA contrast");
+  assert.ok(contrastRatio("#7d7d75", "#262720") >= 3, "large decorative contact text must meet large-text AA contrast");
 });

@@ -9,3 +9,8 @@
 
 /* WCAG AA contrast for accent text on the dark contact surface */
 .contact-section h2 em{color:#d58b6c}
+
+
+/* Audit 2027-01-01: keep decorative visible labels above WCAG contrast thresholds. */
+.hero-index{color:var(--muted)}
+.contact-decoration{color:#7d7d75}

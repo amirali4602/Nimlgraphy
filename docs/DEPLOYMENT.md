@@ -124,3 +124,11 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 - اجرای خودکار «Publish static site» پس از merge با run `53139894434` روی SHA دقیق merge با نتیجه **success** پایان یافت؛ هر ۸ مرحله موفق شدند.
 - artifact `github-pages`: شناسه `18401886209`، اندازه ۹۸۲۰ بایت، digest برابر `sha256:ddf27137da71089d2a600a60a4c68720e726808cdc4b145bccbfa18798763f6e`.
 - لاگ deploy URL نهایی را تأیید کرد: https://amirali4602.github.io/Nimlgraphy/.
+
+
+## انتشار پس از ادغام PR #21 — ۱۴۰۵/۱۰/۱۱
+- PR #21 با squash merge روی main ادغام شد؛ SHA دقیق: `4be2c6a8edf65a4e6339255247f4d1e76f520108`.
+- CI پس از merge با run `53143008659` روی همین SHA موفق شد.
+- انتشار خودکار Pages با run `53143008662` روی همین SHA با نتیجه success پایان یافت؛ هر ۸ مرحله job انتشار موفق بودند.
+- URL رسمی: https://amirali4602.github.io/Nimlgraphy/
+- Chromium عمومی پاسخ HTTP 200 داد؛ آزمون رندر و تعامل اولیه موفق بود، اما axe-core دو مشکل کنتراست در عناصر تزئینی پیدا کرد که در اصلاحیه بعدی ثبت شده‌اند.
