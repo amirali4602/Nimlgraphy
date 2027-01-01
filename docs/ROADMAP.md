@@ -378,4 +378,7 @@
 - [x] انتقال آرشیو Telegram به مسیر استاندارد و خارج از artifact
 - [x] بازنویسی structural checks و به‌روزرسانی مستندات
 - [x] موفقیت unit، Chromium، Firefox و responsive checks روی head دقیق PR
-- [ ] squash merge و تأیید CI و Pages روی merge SHA دقیق
+- [x] squash merge و تأیید CI و Pages روی merge SHA دقیق
+
+- Merge SHA نهایی: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`؛ CI run `53161624517` موفق.
+- Pages run `53161624545` و artifact `18410356836` موفق؛ آرشیو مرجع در artifact نیست.
