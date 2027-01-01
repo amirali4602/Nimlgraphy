@@ -252,3 +252,16 @@
 - [ ] تأیید CI نهایی روی head پس از همگام‌سازی همین اصلاحیه مستندات.
 - [ ] بازبینی نهایی PR، squash merge، CI پس از merge و Pages deployment.
 - [ ] screenshot Figma هنوز به دلیل محدودیت Figma MCP قابل دریافت نیست؛ تطبیق pixel-perfect تأیید نشده است.
+
+
+
+## نتیجه نهایی Sprint 10 — ۱۴۰۵/۱۰/۱۱
+- [x] جایگزینی صفحه با HTML مرجع «نیمول گرافی» و حفظ ۱۷ تصویر embedded.
+- [x] تکمیل پنج بخش خانه، نمونه‌کارها، درباره، خدمات و رزرو؛ فیلترها، lightbox، انتخاب مدت و رزرو Telegram.
+- [x] CI دقیق head نهایی PR #25: run `53148912682` موفق.
+- [x] PR #25 squash merge شد؛ main SHA: `74086b4113b0b9e09476ed806f12cc43807a5a0c`.
+- [x] CI پس از merge: run `53149345241` موفق، شامل آزمون مرورگر Chromium و Firefox.
+- [x] GitHub Pages: run `53149345269` موفق روی همان SHA؛ URL رسمی https://amirali4602.github.io/Nimlgraphy/ .
+- [ ] بررسی مستقل بصری روی دستگاه‌های واقعی، screen reader و zoom همچنان باقی است.
+- [ ] مقایسه pixel-level با Figma پس از دسترسی به screenshot/design context انجام شود؛ فعلاً تأیید نشده است.
+- [ ] در گام بعد، صحت نهایی محتوای واقعی، راه‌های تماس و مجوز استفاده از عکس‌ها با صاحب سایت بررسی شود.
