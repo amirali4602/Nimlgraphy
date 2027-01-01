@@ -363,7 +363,7 @@
 - فایل‌های `robots.txt` و `sitemap.xml` داخل `artifact.tar` بررسی شدند و در خروجی انتشار حضور دارند.
 
 
-## اصلاحیه مرجع Figma — ۱۴۰۶/۱۰/۱۱
+## اصلاحیه مرجع Figma — ۱۴۰۵/۱۰/۱۱
 - لینک رسمی و فعلی Figma از سوی کاربر تأیید شد: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
 - File key صحیح: `4KR7KBzG1ksY071Q2XZQhf`؛ لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` منسوخ است.
 - بازخوانی فعلی Figma MCP به سقف فراخوانی پلن Starter برخورد کرد؛ این خطا نشانه نداشتن permission کاربر نیست.
