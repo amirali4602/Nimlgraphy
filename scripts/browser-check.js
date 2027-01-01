@@ -88,6 +88,12 @@ async function verifyBrowser(label, browser) {
     await page.keyboard.press("Enter");
     const dialog = page.locator(".lightbox");
     assert.equal(await dialog.evaluate((element) => element.open), true, `${label}: keyboard did not open the lightbox`);
+    const closeButton = dialog.locator(".lightbox-close");
+    await closeButton.focus();
+    await page.keyboard.press("Tab");
+    assert.equal(await closeButton.evaluate((element) => element === document.activeElement), true, `${label}: Tab escaped the lightbox focus boundary`);
+    await page.keyboard.press("Shift+Tab");
+    assert.equal(await closeButton.evaluate((element) => element === document.activeElement), true, `${label}: Shift+Tab escaped the lightbox focus boundary`);
     await page.waitForFunction(() => document.querySelector(".lightbox img")?.classList.contains("is-fallback"));
     const lightboxAlt = await dialog.locator("img").getAttribute("alt");
     assert.match(lightboxAlt, /تصویر در دسترس نیست/, `${label}: lightbox failure was not announced accessibly`);
