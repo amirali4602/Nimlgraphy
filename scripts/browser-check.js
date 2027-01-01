@@ -69,6 +69,7 @@ async function verify(label, browser) {
     await page.locator(".hch").nth(0).click();
     assert.match(await page.locator("#pp").textContent(), /۳,۹۰۰,۰۰۰/);
     await page.locator("#pb").click();
+    await page.waitForFunction(() => document.querySelector("#booking")?.classList.contains("on"));
     assert.equal(await page.locator("#booking").evaluate((el) => el.classList.contains("on")), true, `${label}: package booking link failed`);
 
     await page.locator("#send").click();
