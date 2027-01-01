@@ -57,6 +57,8 @@ async function verify(label, browser) {
     assert.equal(await page.locator("#post-dialog").evaluate((el) => el.open), false, `${label}: Escape did not close post dialog`);
     await page.locator("#posts-more").click();
     assert.equal(await page.locator("#posts-grid .post-card").count(), 12, `${label}: show-more did not append posts`);
+    await page.locator('nav a[href="#gallery"]').first().click();
+    await page.waitForFunction(() => document.querySelector("#gallery")?.classList.contains("on"));
 
     await page.locator('.chip[data-f="kids"]').click();
     assert.ok(await page.locator("#grid .pic:visible").count() > 0, `${label}: kids filter hid all images`);
