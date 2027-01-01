@@ -28,8 +28,8 @@ export function initGallery() {
   function dismiss() { lightbox.classList.remove("on"); lightbox.setAttribute("aria-hidden", "true"); lastPhoto?.focus(); }
   gallery.querySelectorAll(".pic").forEach((photo) => photo.addEventListener("click", () => open(photo)));
   close?.addEventListener("click", dismiss);
-  document.getElementById("lbp")?.addEventListener("click", (event) => { event.stopPropagation(); show(index - 1); });
-  document.getElementById("lbn")?.addEventListener("click", (event) => { event.stopPropagation(); show(index + 1); });
+  document.getElementById("lbp")?.addEventListener("click", (event) => { event.stopPropagation(); show(index + 1); });
+  document.getElementById("lbn")?.addEventListener("click", (event) => { event.stopPropagation(); show(index - 1); });
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) dismiss(); });
   document.addEventListener("keydown", (event) => {
     if (lightbox.classList.contains("on")) {
