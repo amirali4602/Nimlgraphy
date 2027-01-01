@@ -1,4 +1,4 @@
-import { posts } from "./posts-data.js";
+import { posts } from "../data/posts.js";
 
 const grid = document.querySelector("#posts-grid");
 const moreButton = document.querySelector("#posts-more");
