@@ -339,7 +339,7 @@
 ## نتیجه Sprint 12 — تکمیل‌شده
 
 - برنامه‌ریزی Sprint 12 در PR #32 ادغام شد؛ merge SHA: `d5ef51f89da02254c2aa6b2f8576db7338111966`.
-- پیاده‌سازی در PR #34 با squash merge ادغام شد؛ merge SHA نهایی main: `591420ae09de109b7827b5e3b58b06e08f394fb1`.
+- پیاده‌سازی در PR #34 با squash merge ادغام شد؛ merge SHA پیاده‌سازی Sprint 12: `591420ae09de109b7827b5e3b58b06e08f394fb1`.
 - Issueهای #31 و #33 بسته شدند.
 - CI دقیق head پیاده‌سازی: run `53158926472` روی `ccff5f6e4188b2d4a36de162841b58b850e13f39` با موفقیت کامل شد.
 - ۲۰ آزمون واحد و آزمون مرورگرهای Chromium و Firefox موفق شدند.
