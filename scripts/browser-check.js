@@ -37,7 +37,7 @@ async function verify(label, browser) {
       complete: img.complete,
       naturalWidth: img.naturalWidth
     }));
-    assert.match(imageState.src, /^data:image\\//, `${label}: hero image is not embedded`);
+    assert.match(imageState.src, /^data:image\//, `${label}: hero image is not embedded`);
     assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: embedded hero image did not load`);
 
     for (const width of [320, 375, 430, 620, 768, 820, 1024, 1440]) {
@@ -79,12 +79,12 @@ async function verify(label, browser) {
     await page.locator("#send").click();
     const popup = await popupPromise;
     await popup.waitForLoadState("domcontentloaded").catch(() => {});
-    assert.match(popup.url(), /t\\.me\\/nimolgraphi\\?text=/, `${label}: Telegram booking URL was not opened`);
+    assert.match(popup.url(), /t\.me\/nimolgraphi\?text=/, `${label}: Telegram booking URL was not opened`);
     await popup.close();
 
     if (errors.length) throw new Error(`${label}: JavaScript errors: ${errors.join("; ")}`);
     await page.close();
-    process.stdout.write(`PASS ${label}: embedded images, responsive layout, navigation, filters, lightbox, service selection and Telegram booking\\n`);
+    process.stdout.write(`PASS ${label}: embedded images, responsive layout, navigation, filters, lightbox, service selection and Telegram booking\n`);
   } finally {
     await browser.close();
   }
