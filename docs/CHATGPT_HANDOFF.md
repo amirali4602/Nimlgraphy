@@ -587,3 +587,72 @@ FIRST ACTIONS
 6. Verify post-merge CI and Pages on the exact merge SHA.
 7. End with updated Persian docs and a fresh continuation prompt.
 ```
+
+
+## تحویل نشست — پیاده‌سازی Sprint 11 در حال اعتبارسنجی
+
+### وضعیت
+- main مبنای کار پس از ادغام PR برنامه‌ریزی #28: `251812c3bd2a24d60959c6d2da9fce32d4cee9a3`.
+- PR #28 ادغام‌شده؛ CI دقیق head `9bad909857abb0b6749e897b3c054ca8533d9b10` در run `53154966712` با نتیجه success.
+- Issue اجرایی: #27 — https://github.com/amirali4602/Nimlgraphy/issues/27
+- branch اجرایی: `feat/sprint-11-telegram-posts`.
+- آخرین head branch: `f8619dfe70d0f75ce991390d0eb91074b619d567`.
+- تغییرات شامل ۵۱ thumbnail در `assets/posts/`، ۲۷ گروه پست، هشت caption منبع، سکشن جدید، داده مستقل، dialog و نمایش تدریجی است.
+- group بندی فقط برای پیام‌های متوالی با timestamp دقیق یکسان انجام شده؛ پست‌های با اختلاف زمانی حتی یک ثانیه جدا نگه داشته شده‌اند.
+- لینک هر کارت به کانال عمومی `https://t.me/NimolGraphy` می‌رود؛ URL پیام‌های اختصاصی به‌صورت مستقل تأیید نشده‌اند.
+- deploy workflow فقط `index.html`، `css`، `js` و `assets` را منتشر می‌کند؛ آرشیو خام `refrence/` خارج از artifact می‌ماند.
+- CI branch اجرایی هنوز اجرا/تأیید نشده است؛ PR اجرایی هنوز ساخته نشده است.
+
+### اقدام بعدی
+1. وضعیت live main، branch و PRها را تازه‌سازی کن و مطمئن شو head branch هنوز همان SHA ثبت‌شده یا SHA جدیدتر است.
+2. `npm run check` و `npm test` و browser CI را روی PR اجرایی اجرا کن؛ MIME ماژول‌های ES و بارگذاری تصاویر باید بررسی شوند.
+3. اگر CI شکست خورد، log دقیق job را بخوان و روی همان branch اصلاح کن.
+4. پس از موفقیت تمام مراحل روی exact head، changed files/reviews/threads را بررسی کن و PR اجرایی را squash merge کن.
+5. CI و Pages را روی exact merge SHA بررسی کن؛ artifact نباید پوشه `refrence/` را داشته باشد.
+6. اگر Pages و CI موفق شدند، issue #27 و اسناد فارسی را با SHAها و run IDهای واقعی closeout کن.
+
+### پرامپت آماده ادامه کار
+```text
+Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me; keep all repository documentation in Persian.
+Keep the site static HTML/CSS/Vanilla JavaScript only. Do not invent
+photographs, captions, identity details or contact information.
+
+Sprint 11 implementation branch:
+feat/sprint-11-telegram-posts
+
+Last known head:
+f8619dfe70d0f75ce991390d0eb91074b619d567
+
+Planning PR #28 is merged at:
+251812c3bd2a24d60959c6d2da9fce32d4cee9a3
+Planning CI run 53154966712 succeeded on exact head
+9bad909857abb0b6749e897b3c054ca8533d9b10.
+
+Issue #27:
+https://github.com/amirali4602/Nimlgraphy/issues/27
+
+Implementation includes:
+- 51 real Telegram-export thumbnails in assets/posts/
+- 27 posts grouped only by identical source timestamps
+- 8 original captions preserved, no invented captions
+- Persian RTL "From the Channel" section and navigation links
+- Persian-calendar dates from source timestamps
+- Six-at-a-time progressive display
+- Native accessible dialog for multi-photo groups
+- Generic channel links because individual post URLs were not independently verified
+- Structural/unit/browser tests for all features
+- GitHub Pages still copies only index.html, css, js and assets;
+  raw refrence/ export must stay out of the public artifact.
+
+NEXT
+1. Refresh GitHub state and exact branch head.
+2. Create the implementation PR if not already present.
+3. Verify CI on the exact PR head. Fix any failures using job logs.
+4. Inspect changed files, reviews and review threads.
+5. Squash merge only when all checks pass and there are no blockers.
+6. Verify post-merge CI and Pages on the exact merge SHA.
+7. Update Persian docs and close Issue #27 only after verified deployment.
+8. End with a fresh ready-to-copy continuation prompt.
+```
