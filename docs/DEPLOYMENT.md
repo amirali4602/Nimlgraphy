@@ -132,3 +132,13 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 - انتشار خودکار Pages با run `53143008662` روی همین SHA با نتیجه success پایان یافت؛ هر ۸ مرحله job انتشار موفق بودند.
 - URL رسمی: https://amirali4602.github.io/Nimlgraphy/
 - Chromium عمومی پاسخ HTTP 200 داد؛ آزمون رندر و تعامل اولیه موفق بود، اما axe-core دو مشکل کنتراست در عناصر تزئینی پیدا کرد که در اصلاحیه بعدی ثبت شده‌اند.
+
+
+## انتشار پس از PR #22 — ۱۴۰۵/۱۰/۱۱
+- PR #22 با squash merge روی main ادغام شد؛ SHA دقیق: `706c99176cad5ad677a0e49b0c838ce6ea7d966b`.
+- CI پس از merge با run `53143571456` روی همین SHA با نتیجه success پایان یافت.
+- Pages deploy با run `53143571530` روی همین SHA با نتیجه success پایان یافت؛ تمام ۸ مرحله اصلی job موفق شدند.
+- artifact `github-pages`: شناسه `18403366751`، اندازه ۱۰۱۴۵ بایت، digest برابر `sha256:0510062a7d4492a7434fe9b89129f9cd17df62f18a244fe1e2b933beee65b8dc`.
+- URL رسمی سایت: https://amirali4602.github.io/Nimlgraphy/
+- بررسی Chromium پس از انتشار HTTP 200 و بارگذاری CSS جدید را تأیید کرد.
+- ممیزی axe-core پس از انتشار در عرض‌های 320، 375، 720، 768، 1024 و 1440 پیکسل هیچ violation گزارش نکرد؛ برخی contrast checks به دلیل پس‌زمینه/تصویر در وضعیت incomplete ماندند و باید دستی بررسی شوند.
