@@ -39,6 +39,8 @@ test("gallery is rendered from the content module and has accessible filters", (
   assert.match(js, /aria-pressed/);
   assert.match(js, /showModal\(\)/);
   assert.match(js, /lastFocusedPhoto\?\.focus/);
+  assert.match(js, /event\.key !== "Tab"/);
+  assert.match(js, /focusable\[0\]/);
 });
 
 test("page provides share metadata and a local SVG favicon", () => {
