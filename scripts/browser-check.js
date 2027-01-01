@@ -48,6 +48,7 @@ async function verify(label, browser) {
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('nav a[href="#gallery"]').first().click();
+    await page.waitForFunction(() => document.querySelector("#gallery")?.classList.contains("on"));
     assert.equal(await page.locator("#gallery").evaluate((el) => el.classList.contains("on")), true, `${label}: gallery navigation failed`);
     await page.locator('.chip[data-f="kids"]').click();
     assert.ok(await page.locator("#grid .pic:visible").count() > 0, `${label}: kids filter hid all images`);
