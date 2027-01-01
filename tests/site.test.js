@@ -125,7 +125,7 @@ test("robots and sitemap expose only the canonical static homepage", async () =>
 });
 
 test("photography image elements have meaningful alternative text", () => {
-  const images = [...html.matchAll(/<img\\b([^>]*)>/g)].map((match) => match[1]);
+  const images = [...html.matchAll(/<img\b([^>]*)>/g)].map((match) => match[1]);
   assert.ok(images.length >= 15);
   for (const attributes of images) assert.match(attributes, /alt=/);
 });
@@ -137,5 +137,5 @@ test("mobile navigation and image dialog expose managed accessible states", () =
   assert.match(html, /id="lb" role="dialog" aria-modal="true" aria-hidden="true"/);
   assert.match(script, /lastPhoto\.focus\(\)/);
   assert.match(script, /e\.key==="Tab"/);
-  assert.equal((html.match(/<h1\\b/g) ?? []).length, 1);
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
 });
