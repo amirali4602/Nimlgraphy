@@ -792,7 +792,8 @@ End with updated Persian docs and a fresh continuation prompt.
 - متادیتای فارسی، canonical، Open Graph/Twitter، JSON-LD، robots.txt و sitemap.xml اضافه شده‌اند.
 - منوی موبایل و lightbox بهبود دسترس‌پذیری دارند.
 - سنجه‌های CI در preview محلی ثبت شده‌اند؛ این‌ها داده میدانی نیستند. Lighthouse/CrUX score در این Sprint اندازه‌گیری نشده است.
-- Pages deployment روی SHA نهایی باید در آخرین بررسی تأیید شود.
+- Post-merge CI run `53159111964` و Pages deploy run `53159111871` روی همین SHA هر دو success هستند.
+- Pages artifact ID `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت، digest `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653`؛ `robots.txt` و `sitemap.xml` در artifact تأیید شدند.
 - URL سایت: https://amirali4602.github.io/Nimlgraphy/
 
 ### پرامپت آماده نشست بعد
@@ -824,11 +825,9 @@ SPRINT 12 COMPLETE
 
 FIRST:
 1. Refresh live main, open PRs, issues, branches and Actions.
-2. Verify post-merge CI run 53159111964 and Pages deployment
-   run 53159111871 against exact main SHA above.
-3. Confirm robots.txt and sitemap.xml are publicly served.
-4. Inspect the live website if browser access is available.
-5. Review remaining SEO/accessibility/performance gaps before proposing
+2. Confirm the current Pages deployment is still active and inspect
+   the live website if browser access is available.
+3. Review remaining SEO/accessibility/performance gaps before proposing
    the next sprint; do not assume a scope prematurely.
 
 WORKFLOW:
