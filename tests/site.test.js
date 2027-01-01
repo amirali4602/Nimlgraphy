@@ -147,3 +147,24 @@ test("every internal fragment link resolves to an element ID", () => {
     assert.ok(ids.has(decodedTarget), `internal link #${target} has no matching id`);
   }
 });
+
+
+function relativeLuminance(hex) {
+  const channels = hex.slice(1).match(/../g).map((channel) => parseInt(channel, 16) / 255);
+  const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function contrastRatio(foreground, background) {
+  const values = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
+test("small muted and accent text meet WCAG AA contrast on their intended surfaces", () => {
+  assert.match(css, /--muted:#6b6a62/);
+  assert.match(css, /--accent:#965039/);
+  assert.match(css, /\.contact-section h2 em\{color:#d58b6c\}/);
+  assert.ok(contrastRatio("#6b6a62", "#f4f1eb") >= 4.5);
+  assert.ok(contrastRatio("#965039", "#f4f1eb") >= 4.5);
+  assert.ok(contrastRatio("#d58b6c", "#262720") >= 4.5);
+});
