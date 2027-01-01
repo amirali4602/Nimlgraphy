@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const requiredIds = ["home", "gallery", "about", "services", "booking", "grid", "lb", "bgb", "hrs", "send"];
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicateIds.length) throw new Error(`شناسه تکراری در HTML: ${[...new Set(duplicateIds)].join(", ")}`);
@@ -14,16 +14,16 @@ if (!/<html lang="fa" dir="rtl">/.test(html)) throw new Error("زبان فارس
 if (!/<title>نیمول گرافی/.test(html)) throw new Error("عنوان صفحه باید با نام «نیمول گرافی» شروع شود.");
 if (!html.includes("هر قاب، یک خاطره ماندگار")) throw new Error("محتوای hero مرجع پیدا نشد.");
 
-const imageObject = html.match(/var IMG=\\{([\\s\\S]*?)\\};/);
+const imageObject = html.match(/var IMG=\{([\s\S]*?)\};/);
 if (!imageObject) throw new Error("نگاشت تصاویر تعبیه‌شده پیدا نشد.");
-const embeddedKeys = new Set([...imageObject[1].matchAll(/"([a-z0-9]+)"\\s*:\\s*"data:image\\//g)].map((match) => match[1]));
+const embeddedKeys = new Set([...imageObject[1].matchAll(/"([a-z0-9]+)"\s*:\s*"data:image\//g)].map((match) => match[1]));
 const usedKeys = [...html.matchAll(/data-k=["']([^"']+)["']/g)].map((match) => match[1]);
 const missingKeys = [...new Set(usedKeys)].filter((key) => !embeddedKeys.has(key));
 if (missingKeys.length) throw new Error(`تصاویر تعبیه‌شده برای این کلیدها موجود نیست: ${missingKeys.join(", ")}`);
 if (embeddedKeys.size < 10) throw new Error("تعداد تصاویر مرجع تعبیه‌شده کمتر از حد انتظار است.");
-if (/images\\.unsplash\\.com|source\\.unsplash\\.com/i.test(html)) throw new Error("تصاویر نمونه Unsplash نباید در سایت نهایی وجود داشته باشند.");
+if (/images\.unsplash\.com|source\.unsplash\.com/i.test(html)) throw new Error("تصاویر نمونه Unsplash نباید در سایت نهایی وجود داشته باشند.");
 
-const fragments = [...html.matchAll(/\\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
+const fragments = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
 const broken = fragments.filter((target) => !idSet.has(target));
 if (broken.length) throw new Error(`پیوندهای داخلی بدون مقصد: ${[...new Set(broken)].join(", ")}`);
 
