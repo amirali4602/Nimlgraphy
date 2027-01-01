@@ -182,3 +182,10 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 - URL رسمی environment: https://amirali4602.github.io/Nimlgraphy/
 - workflow کپی عمومی را به `index.html`، `css`، `js` و `assets` محدود می‌کند؛ پوشه خام `reference/` وارد artifact نمی‌شود. تصاویر پست‌ها از `assets/posts/` منتشر می‌شوند.
 - بازبینی بصری مستقل صفحه زنده به دلیل محدودیت دسترسی مرورگر انجام نشد؛ CI و deployment موفق‌اند، ولی بررسی دستی دسکتاپ/موبایل همچنان توصیه می‌شود.
+
+
+## انتشار پس از Sprint 13 — PR #38
+- merge SHA: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
+- CI run `53161624517` و Pages deploy run `53161624545` روی همین SHA موفق شدند.
+- artifact `18410356836`، حجم ۲٬۹۸۷٬۱۵۸ بایت، digest `sha256:cbf245840a7242e21500e6286ba8e98cc9e624cc5b2071193fad9ca11294f96e`.
+- محتوای artifact بررسی شد؛ `index.html`، `css/`، `js/`، `assets/`، `robots.txt` و `sitemap.xml` موجودند و پوشه خام `reference/` منتشر نشده است.

@@ -880,16 +880,19 @@ WORKFLOW:
 ```
 
 
-## Sprint 13 — بازآرایی معماری (پیاده‌سازی تکمیل؛ PR #38 آماده merge پس از بررسی نهایی)
+## Sprint 13 — بازآرایی معماری (تکمیل و منتشرشده)
 - Issue #37: https://github.com/amirali4602/Nimlgraphy/issues/37
-- Branch: `feat/sprint-13-clean-architecture`
-- Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`
+- Implementation PR #38: merged; merge SHA `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
+- Current main: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`
 - پیاده‌سازی: CSS و application script فعال از `index.html` استخراج شدند؛ featureها و data جدا شدند؛ prototypeهای بلااستفاده حذف و ۱۴۷ فایل آرشیو Telegram به `reference/telegram-channel/` منتقل شدند.
 - ساختار نهایی باید با `docs/ARCHITECTURE.md` منطبق باشد.
-- CI run `53161298591` روی head `6ae9da6e630015d2539f93b9cbc0094a52ae393f` موفق شد؛ Chromium، Firefox و آزمون‌های ساختار/واحد موفق بودند. پیش از merge، head فعلی، changed files، reviews و mergeability را دوباره بررسی کن.
-- پس از merge، CI و Pages روی merge SHA دقیق بررسی و artifact از نظر دارایی‌های عمومی و نبود آرشیو خام Telegram بازبینی شود.
+- PR #38 squash-merge شد؛ merge SHA: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
+- CI پس از merge run `53161624517` و Pages run `53161624545` روی همان SHA موفق شدند.
+- artifact `18410356836` بررسی شد؛ فایل‌های عمومی حاضر و آرشیو خام `reference/telegram-channel/` غایب است.
+- Issue #37 بسته شد؛ PR و Issue باز وجود ندارد.
+- بررسی نهایی CI، Pages و artifact روی merge SHA کامل شد.
 
-### پرامپت ادامه کار — تأیید نهایی Sprint 13 و برنامه‌ریزی Sprint 14
+### پرامپت ادامه کار — برنامه‌ریزی Sprint 14
 ```text
 Continue Nimlgraphy:
 https://github.com/amirali4602/Nimlgraphy
@@ -898,20 +901,17 @@ Speak English with me. Keep repository documentation in Persian.
 Keep the website static HTML/CSS/Vanilla JavaScript with native ES Modules.
 Do not invent Nima's biography, photos, captions, prices or contact details.
 
-SPRINT 13 — FINALIZE AND CLOSE
-Issue #37:
-https://github.com/amirali4602/Nimlgraphy/issues/37
-Branch: feat/sprint-13-clean-architecture
+SPRINT 14 — PLAN THE NEXT IMPROVEMENT
+Sprint 13 is complete and merged. There are no open PRs or issues.
 
 FIRST:
-1. Refresh PR #38 and confirm its latest head and exact-head CI.
-2. Review all changed files, review threads and mergeability.
-3. If checks remain green and there are no blockers, squash merge PR #38.
-4. Verify post-merge CI and Pages on the exact merge SHA.
-5. Inspect the Pages artifact to confirm the public assets are present and
-   reference/telegram-channel is absent.
-6. Close issue #37 and refresh main, open PRs/issues and Actions.
-7. Plan Sprint 14 only after the final repository refresh.
+1. Refresh live main, open PRs/issues, branches, Actions and deployment.
+2. Confirm main SHA b7ad1b726106ac83adc60442a507f6a1e1ac39a5.
+3. Review the current site and identify the next highest-value improvement.
+4. Propose one measurable Sprint 14 before implementation.
+5. Keep the static HTML/CSS/native ES Modules architecture and Persian docs.
+6. Use a dedicated branch, PR, exact-head CI and post-merge deployment checks.
+7. End with updated docs and a ready-to-copy prompt.
 
 Do not redesign the site or add a framework/bundler/backend.
 End with updated docs and a ready-to-copy next prompt.

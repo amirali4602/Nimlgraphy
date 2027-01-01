@@ -347,11 +347,14 @@
 - اطلاعات ساختاری قبلی Sprint 10 در این سند، تا زمان بازخوانی مجدد، صرفاً سابقه ثبت‌شده است؛ جزئیات تازه‌ای از طراحی حدس زده نشود.
 
 
-## Sprint 13 — بازآرایی معماری (پیاده‌سازی تکمیل؛ تأیید پس از merge)
+## Sprint 13 — بازآرایی معماری (تکمیل و منتشرشده)
 - Issue #37 برنامه و معیارهای پذیرش Sprint 13 را ثبت می‌کند.
 - شاخه اجرا: `feat/sprint-13-clean-architecture`.
 - Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`.
 - یافته مهم: implementation واقعی سایت در stylesheet و script inline در `index.html` قرار داشت؛ `js/main.js` و CSSهای قدیمی در صفحه استفاده نمی‌شدند.
 - پیاده‌سازی انجام شد: CSS و منطق فعال استخراج شدند؛ feature modules با ES Modules بومی و data مستقل ساخته شدند؛ prototypeهای بلااستفاده حذف و ۱۴۷ فایل آرشیو Telegram به `reference/telegram-channel/` منتقل شدند.
 - هیچ تغییر طراحی یا محتوایی در محدوده این Sprint نیست.
-- CI روی head `6ae9da6e630015d2539f93b9cbc0094a52ae393f` با run `53161298591` موفق شد؛ آزمون‌های ساختار، واحد، Chromium و Firefox موفق بودند. SHA merge و Pages باید پس از merge ثبت شوند.
+- CI روی head دقیق PR و پس از merge روی main SHA `b7ad1b726106ac83adc60442a507f6a1e1ac39a5` موفق شد؛ run پس از merge: `53161624517`.
+- Pages deployment run `53161624545` روی همین SHA موفق شد؛ artifact `18410356836` با digest `sha256:cbf245840a7242e21500e6286ba8e98cc9e624cc5b2071193fad9ca11294f96e`.
+- آرشیو خام Telegram در artifact حضور ندارد؛ ۱۷ تصویر پرتفولیو، ۲۷ پست و ۵۱ تصویر پست حفظ شده‌اند.
+- PR #38 ادغام و Issue #37 بسته شد.

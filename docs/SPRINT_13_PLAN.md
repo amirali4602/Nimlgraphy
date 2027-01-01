@@ -47,3 +47,12 @@
 - ۱۷ تصویر پرتفولیو، ۲۷ پست و ۵۱ تصویر Telegram حفظ شدند.
 - ۱۴۷ فایل آرشیو خام Telegram بدون تغییر محتوا به `reference/telegram-channel/` منتقل شدند.
 - PR و deployment پس از merge باید روی SHA نهایی دوباره تأیید شوند؛ تا پیش از آن انتشار نهایی این Sprint ثبت نشود.
+
+
+## تأیید نهایی پس از merge
+- PR #38 با squash merge ادغام شد؛ merge SHA و main نهایی: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
+- CI پس از merge run `53161624517` روی همین SHA با نتیجه success؛ بررسی ساختار، unit، Chromium و Firefox موفق شدند.
+- Pages deploy run `53161624545` روی همین SHA با نتیجه success.
+- artifact ID `18410356836`؛ حجم ZIP برابر ۲٬۹۸۷٬۱۵۸ بایت؛ digest برابر `sha256:cbf245840a7242e21500e6286ba8e98cc9e624cc5b2071193fad9ca11294f96e`.
+- محتوای `artifact.tar` بازبینی شد: `index.html`، دو stylesheet، تمام ماژول‌های JS، دارایی‌های عمومی، `robots.txt` و `sitemap.xml` حاضرند؛ آرشیو `reference/telegram-channel/` وارد artifact نشده است.
+- Issue #37 بسته شد؛ پس از closeout، PR باز و Issue باز وجود ندارد.
