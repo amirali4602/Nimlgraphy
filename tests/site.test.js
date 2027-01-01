@@ -171,8 +171,8 @@ test("small muted and accent text meet WCAG AA contrast on their intended surfac
 
 
 test("all remaining visible decorative text meets its applicable WCAG contrast threshold", () => {
-  assert.match(css, /\\.hero-index\\{color:var\\(--muted\\)\\}/);
-  assert.match(css, /\\.contact-decoration\\{color:#7d7d75\\}/);
+  assert.ok(css.includes(".hero-index{color:var(--muted)}"));
+  assert.ok(css.includes(".contact-decoration{color:#7d7d75}"));
   assert.ok(contrastRatio("#6b6a62", "#f4f1eb") >= 4.5, "hero index must meet normal-text AA contrast");
   assert.ok(contrastRatio("#7d7d75", "#262720") >= 3, "large decorative contact text must meet large-text AA contrast");
 });
