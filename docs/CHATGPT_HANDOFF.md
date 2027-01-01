@@ -465,3 +465,42 @@ Speak English; keep repository documentation in Persian. Sprint 10 is the active
 - Figma metadata was inspected, but screenshot/design-context requests hit the Starter MCP call limit. Do not claim pixel-perfect matching without screenshot comparison.
 
 Refresh main, PR #25, branches, reviews, review threads and Actions. Verify exact-head CI and inspect all seven changed files. If checks pass and no blocking review threads exist, squash merge PR #25. Verify post-merge CI and Pages deployment on the exact merge SHA. Update Persian project state, roadmap, deployment and handoff docs. End with a refreshed ready-to-copy prompt.»
+
+
+
+## نتیجه نهایی Sprint 10 و وضعیت ادامه کار — ۱۴۰۵/۱۰/۱۱
+- PR #25 ادغام شده است: https://github.com/amirali4602/Nimlgraphy/pull/25
+- main SHA: `74086b4113b0b9e09476ed806f12cc43807a5a0c`.
+- CI دقیق head PR #25: run `53148912682` success.
+- CI پس از merge روی SHA دقیق main: run `53149345241` success، شامل structural، unit و Playwright Chromium/Firefox.
+- Pages deploy روی همان SHA: run `53149345269` success؛ artifact `18406210689`؛ URL https://amirali4602.github.io/Nimlgraphy/ .
+- تغییرات Sprint 10: HTML مرجع کامل و ۱۷ تصویر embedded، پنج بخش فارسی RTL، فیلتر گالری، lightbox، انتخاب مدت خدمات و ارسال پیام رزرو Telegram.
+- screenshot/design-context فایل Figma به علت محدودیت فراخوانی MCP در دسترس نبود؛ تطبیق pixel-perfect ادعا نشود.
+- بررسی بصری مستقل صفحه live در این نشست به دلیل محدودیت شبکه انجام نشد. بررسی دستی با مرورگر/دستگاه واقعی، screen reader، zoom و تأیید محتوای واقعی هنوز باقی است.
+- workflow انتشار فعلی پوشه‌های قدیمی css/js/assets را نیز کپی می‌کند؛ index جدید به آن‌ها وابستگی ندارد. پاک‌سازی امن این فایل‌های قدیمی می‌تواند کار بعدی باشد، اما قبل از حذف باید بررسی وابستگی و فایل‌های مستندات انجام شود.
+
+## پرامپت آماده ادامه کار
+```text
+Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me; keep repository documentation in Persian. The website must remain static HTML/CSS/Vanilla JavaScript. Never invent Nima’s photos, biography, experience, location or contact details.
+
+CURRENT STATE
+- Sprint 10 PR #25 merged: https://github.com/amirali4602/Nimlgraphy/pull/25
+- Current main SHA: 74086b4113b0b9e09476ed806f12cc43807a5a0c
+- Exact-head PR CI run 53148912682: success.
+- Post-merge CI run 53149345241 on the exact main SHA: success, including Chromium and Firefox browser tests.
+- GitHub Pages run 53149345269 on the exact main SHA: success. Artifact 18406210689. Published URL: https://amirali4602.github.io/Nimlgraphy/
+- New homepage uses the supplied HTML and its 17 embedded images; five sections and gallery/lightbox/services/Telegram booking interactions are present.
+- Figma screenshot/design-context retrieval was blocked by the Starter MCP call limit. Do not claim pixel-perfect matching.
+- Independent live visual inspection could not be completed in the previous session due to network access limitations.
+
+NEXT
+1. Refresh live main, open PRs, branches, Issues and Actions before changing anything.
+2. Inspect the live website manually if browser access is available; check mobile/desktop layouts, image rendering, navigation, filters, lightbox and Telegram booking flow.
+3. Review the deployment workflow: it still copies legacy css/js/assets directories even though the new self-contained index.html does not reference them. Remove obsolete files only after confirming no references and updating the workflow/docs/tests safely.
+4. Consider a dedicated accessibility/manual-content verification sprint. Do not invent personal content or replace the provided images.
+5. For every change, use a branch and PR, inspect changed files/reviews/threads, verify exact-head CI, squash merge only when checks pass, and verify post-merge CI and Pages on the exact merge SHA.
+6. Keep PROJECT_STATE.md, ROADMAP.md, DEPLOYMENT.md and CHATGPT_HANDOFF.md in Persian and update all four as the project changes.
+7. End the session with a fresh ready-to-copy continuation prompt.
+```
