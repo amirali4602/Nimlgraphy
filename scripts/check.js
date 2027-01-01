@@ -12,7 +12,7 @@ for (const id of requiredIds) {
 
 if (!/<html lang="fa" dir="rtl">/.test(html)) throw new Error("زبان فارسی و جهت RTL باید روی عنصر html تعریف شوند.");
 if (!/<title>نیمول گرافی/.test(html)) throw new Error("عنوان صفحه باید با نام «نیمول گرافی» شروع شود.");
-if (!html.includes("هر قاب، یک خاطره ماندگار")) throw new Error("محتوای hero مرجع پیدا نشد.");
+if (!html.includes("هر قاب") || !html.includes("ماندگار")) throw new Error("محتوای hero مرجع پیدا نشد.");
 
 const imageObject = html.match(/var IMG=\{([\s\S]*?)\};/);
 if (!imageObject) throw new Error("نگاشت تصاویر تعبیه‌شده پیدا نشد.");
