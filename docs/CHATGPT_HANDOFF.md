@@ -839,3 +839,42 @@ WORKFLOW:
 - Verify post-merge CI and Pages on the exact merge SHA.
 - End with updated docs and another ready-to-copy prompt.
 ```
+
+
+## اصلاحیه لازم‌الاجرا — مرجع Figma فعلی
+- کاربر لینک فعلی فایل Figma را ارائه و تأیید کرده است: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- File key: `4KR7KBzG1ksY071Q2XZQhf`؛ لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` دیگر معتبرِ مرجع نیست.
+- لینک جدید را از کاربر دوباره درخواست نکنید؛ این فایل در حساب Figma کاربر موجود است.
+- آخرین تلاش خواندن فایل در Figma MCP به سقف فراخوانی پلن Starter برخورد کرد. این فقط محدودیت سهمیه ابزار در آن نشست است و نباید به‌عنوان permission denied یا عدم دسترسی کاربر گزارش شود.
+- وقتی سهمیه ابزار در دسترس شد، ابتدا همین فایل را با File key بالا بررسی کنید؛ ساختار و جزئیات بصری را از خود فایل استخراج کنید. بدون screenshot/design context و مقایسه واقعی، ادعای pixel-perfect نداشته باشید.
+- مرجع قابل‌نگهداری در مخزن: `design/figma-reference.md`. هر سند یا prompt قدیمی که لینک قبلی یا درخواست ارسال دوباره لینک را دارد، در اولین ویرایش مرتبط با همین مرجع اصلاح شود.
+
+### پرامپت ادامه کار پس از همگام‌سازی Figma
+```text
+Continue Nimlgraphy:
+https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me. Keep repository documentation in Persian.
+The website must remain static HTML/CSS/Vanilla JavaScript.
+Do not invent Nima's biography, photographs, captions or contact details.
+
+CURRENT FIGMA REFERENCE (already supplied by the user)
+https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+File key: 4KR7KBzG1ksY071Q2XZQhf
+Do not ask me to resend the link.
+
+FIRST:
+1. Refresh live main, PRs, issues, branches and Actions.
+2. Read design/figma-reference.md and current project handoff/state docs.
+3. If Figma MCP calls are available, inspect this exact file's pages, frames, metadata and screenshots/design context. If the Starter call limit still blocks access, record that as a tool quota limitation and continue with source/code review without claiming pixel-perfect verification.
+4. Compare the current website with the actual Figma frames once screenshots are available; identify concrete visual gaps before proposing changes.
+5. Propose a measurable next sprint before implementation.
+
+WORKFLOW:
+- Use a separate branch and PR for each sprint.
+- Keep documentation in Persian.
+- Verify exact-head CI, changed files, reviews and review threads.
+- Squash merge only when checks pass and no blockers remain.
+- Verify post-merge CI and Pages on the exact merge SHA.
+- End with updated Persian docs and another ready-to-copy prompt.
+```
