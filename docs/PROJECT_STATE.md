@@ -332,6 +332,6 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 
 ### وضعیت انتشار
 - main روی `591420ae09de109b7827b5e3b58b06e08f394fb1` قرار دارد.
-- CI پس از merge با run `53159111964` و Pages deploy با run `53159111871` روی همین SHA اجرا شده‌اند؛ نتیجه نهایی آن‌ها باید در آخرین بررسی handoff تأیید شود.
+- CI پس از merge با run `53159111964` و Pages deploy با run `53159111871` روی همین SHA هر دو با نتیجه success پایان یافتند. Artifact شناسه `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت و digest برابر `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653` است؛ وجود `robots.txt` و `sitemap.xml` در artifact نیز بررسی شد.
 - URL رسمی: https://amirali4602.github.io/Nimlgraphy/
 - workflow انتشار اکنون `robots.txt` و `sitemap.xml` را نیز در artifact قرار می‌دهد.
