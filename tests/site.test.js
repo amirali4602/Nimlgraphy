@@ -6,6 +6,7 @@ import { posts } from "../js/posts-data.js";
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const style = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "";
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
+const postsScript = await readFile(new URL("../js/posts.js", import.meta.url), "utf8");
 
 test("brand and document metadata use the exact Persian site name", () => {
   assert.match(html, /<title>نیمول گرافی \| عکاسی عروس، کودک و پرتره<\/title>/);
