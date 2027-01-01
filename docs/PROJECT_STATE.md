@@ -172,3 +172,10 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - بازبینی کد و محاسبه نسبت کنتراست نشان داد رنگ متن کم‌رنگ و accent روی زمینه روشن به حد WCAG AA برای متن عادی نمی‌رسیدند. شاخه `fix/final-accessibility-contrast-audit` رنگ‌ها را اصلاح و آزمون محاسبه نسبت کنتراست را اضافه می‌کند؛ PR و CI دقیق head باید بررسی شوند.
 - تصاویر Unsplash همچنان نمونه‌اند؛ بیوگرافی، مکان، پروژه‌های واقعی و راه‌های تماس تا دریافت اطلاعات تأییدشده placeholder می‌مانند.
 - آزمون خودکار responsive/interaction در CI سبز است؛ بررسی دستی دستگاه واقعی، screen reader و zoom هنوز انجام نشده است.
+ 
+
+## PR #20 — اصلاح کنتراست WCAG AA
+- PR #20 با عنوان `fix(a11y): improve WCAG AA text contrast` باز است.
+- شاخه: `fix/final-accessibility-contrast-audit`؛ head فعلی هنگام ثبت این اصلاحیه: `101bfc9ed67563f73b1e2c2c8425156a981680bc`.
+- CI run `53138547357` روی همین head در حال اجراست؛ تا پایان موفق همه مراحل، merge انجام نشود.
+- تغییرات شامل اصلاح رنگ‌های متن و آزمون محاسبه نسبت کنتراست WCAG AA است.
