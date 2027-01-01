@@ -3,6 +3,7 @@ import { posts } from "../js/posts-data.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const htmlStats = await stat(new URL("../index.html", import.meta.url));
+const postsScript = await readFile(new URL("../js/posts.js", import.meta.url), "utf8");
 const requiredIds = ["home", "gallery", "posts", "post-dialog", "posts-grid", "posts-more", "about", "services", "booking", "grid", "lb", "bgb", "hrs", "send"];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
@@ -64,7 +65,8 @@ if (sitemapUrls.length !== 1 || sitemapUrls[0] !== canonical) throw new Error("s
 
 if (!html.includes('id="bgb" aria-label="منو" aria-expanded="false" aria-controls="mm"')) throw new Error("دکمه منوی موبایل باید به منو متصل باشد.");
 if (!html.includes('<div id="mm" aria-hidden="true" inert>') || !html.includes("mm.inert=!o")) throw new Error("منوی بسته باید از ترتیب focus و درخت دسترس‌پذیری خارج شود.");
-if (!html.includes('id="lb" role="dialog" aria-modal="true" aria-hidden="true"') || !html.includes("lastPhoto.focus()")) throw new Error("دیالوگ گالری باید modal باشد و focus را بازگرداند.");
+if (!html.includes('id="lb" role="dialog" aria-modal="true" aria-hidden="true"') || !html.includes("lastPhoto.focus()") || !html.includes("im.alt=vis[cur].querySelector")) throw new Error("دیالوگ گالری باید modal باشد، متن جایگزین عکس را تنظیم کند و focus را بازگرداند.");
+if (!postsScript.includes('image.loading = "lazy"')) throw new Error("تصاویر پست‌های خارج از viewport باید lazy-load شوند.");
 if (!html.includes('i.loading=(key==="logo"||i.closest(".hero"))?"eager":"lazy"') || !html.includes('i.fetchPriority="high"')) throw new Error("تصویر hero باید اولویت بالا و تصاویر غیر بحرانی باید lazy باشند.");
 if (!/<h1\b/.test(html) || (html.match(/<h1\b/g) ?? []).length !== 1) throw new Error("صفحه باید دقیقاً یک عنوان اصلی h1 داشته باشد.");
 const images = [...html.matchAll(/<img\b([^>]*)>/g)].map((match) => match[1]);
