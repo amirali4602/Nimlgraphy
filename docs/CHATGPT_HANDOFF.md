@@ -882,15 +882,15 @@ WORKFLOW:
 
 ## Sprint 13 — بازآرایی معماری (تکمیل و منتشرشده)
 - Issue #37: https://github.com/amirali4602/Nimlgraphy/issues/37
-- Branch: `Sprint 13 is complete and merged as b7ad1b726106ac83adc60442a507f6a1e1ac39a5.`
-- Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`
+- Implementation PR #38: merged; merge SHA `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
+- Current main: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`
 - پیاده‌سازی: CSS و application script فعال از `index.html` استخراج شدند؛ featureها و data جدا شدند؛ prototypeهای بلااستفاده حذف و ۱۴۷ فایل آرشیو Telegram به `reference/telegram-channel/` منتقل شدند.
 - ساختار نهایی باید با `docs/ARCHITECTURE.md` منطبق باشد.
 - PR #38 squash-merge شد؛ merge SHA: `b7ad1b726106ac83adc60442a507f6a1e1ac39a5`.
 - CI پس از merge run `53161624517` و Pages run `53161624545` روی همان SHA موفق شدند.
 - artifact `18410356836` بررسی شد؛ فایل‌های عمومی حاضر و آرشیو خام `reference/telegram-channel/` غایب است.
 - Issue #37 بسته شد؛ PR و Issue باز وجود ندارد.
-- پس از merge، CI و Pages روی merge SHA دقیق بررسی و artifact از نظر دارایی‌های عمومی و نبود آرشیو خام Telegram بازبینی شود.
+- بررسی نهایی CI، Pages و artifact روی merge SHA کامل شد.
 
 ### پرامپت ادامه کار — برنامه‌ریزی Sprint 14
 ```text
@@ -902,9 +902,7 @@ Keep the website static HTML/CSS/Vanilla JavaScript with native ES Modules.
 Do not invent Nima's biography, photos, captions, prices or contact details.
 
 SPRINT 14 — PLAN THE NEXT IMPROVEMENT
-Issue #37:
-https://github.com/amirali4602/Nimlgraphy/issues/37
-Branch: feat/sprint-13-clean-architecture
+Sprint 13 is complete and merged. There are no open PRs or issues.
 
 FIRST:
 1. Refresh live main, open PRs/issues, branches, Actions and deployment.
