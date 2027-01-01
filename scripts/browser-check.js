@@ -32,10 +32,28 @@ async function verify(label, browser) {
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#home")?.classList.contains("on"));
     await page.waitForSelector("#posts-grid .post-card", { state: "attached" });
+    await page.waitForFunction(() => { const image = document.querySelector(".hero img[data-k]"); return image?.complete && image.naturalWidth > 0; });
+
+    const performanceMetrics = await page.evaluate(() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const resources = performance.getEntriesByType("resource");
+      return {
+        documentEncodedBytes: navigation?.encodedBodySize ?? 0,
+        documentTransferBytes: navigation?.transferSize ?? 0,
+        resourceCount: resources.length,
+        resourceTransferBytes: resources.reduce((sum, resource) => sum + resource.transferSize, 0),
+        imageRequests: resources.filter((resource) => /\.(?:png|jpe?g|webp|avif)(?:\?|$)/i.test(resource.name)).length,
+        imageTransferBytes: resources.filter((resource) => /\.(?:png|jpe?g|webp|avif)(?:\?|$)/i.test(resource.name)).reduce((sum, resource) => sum + resource.transferSize, 0)
+      };
+    });
+    assert.ok(performanceMetrics.documentEncodedBytes > 0, `${label}: document transfer metrics unavailable`);
+    process.stdout.write(`METRICS ${label}: ${JSON.stringify(performanceMetrics)}\\n`);
+    const heroLoading = await page.locator(".hero img[data-k]").evaluate((img) => ({ loading: img.loading, fetchPriority: img.fetchPriority }));
+    assert.deepEqual(heroLoading, { loading: "eager", fetchPriority: "high" }, `${label}: hero image priority is incorrect`);
     assert.equal(await page.title(), "نیمول گرافی | عکاسی عروس، کودک و پرتره", `${label}: wrong title`);
     const imageState = await page.locator("#home img[data-k]").first().evaluate((img) => ({ src: img.src, alt: img.alt, complete: img.complete, naturalWidth: img.naturalWidth }));
-    assert.match(imageState.src, /^data:image\//, `${label}: hero image is not embedded`);
-    assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: embedded hero image did not load`);
+    assert.match(imageState.src, /assets\/portfolio\/p1\.jpg$/, `${label}: local hero image path is incorrect`);
+    assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: external hero image did not load`);
 
     for (const width of [320, 375, 430, 620, 768, 820, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -69,12 +87,20 @@ async function verify(label, browser) {
     await firstPhoto.focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator("#lb").evaluate((el) => el.classList.contains("on")), true, `${label}: keyboard did not open lightbox`);
+    assert.equal(await page.locator("#lb").getAttribute("aria-hidden"), "false", `${label}: dialog accessible state did not open`);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "lbx", `${label}: dialog did not move focus to close control`);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "lbx", `${label}: dialog focus did not wrap`);
     const before = await page.locator("#lb img").getAttribute("src");
     await page.keyboard.press("ArrowRight");
     const after = await page.locator("#lb img").getAttribute("src");
     assert.notEqual(after, before, `${label}: next-image keyboard control failed`);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#lb").evaluate((el) => el.classList.contains("on")), false, `${label}: Escape did not close lightbox`);
+    assert.equal(await page.locator("#lb").getAttribute("aria-hidden"), "true", `${label}: dialog accessible state did not close`);
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains("pic")), true, `${label}: dialog did not restore focus`);
 
     await page.locator("#services").evaluate((el) => el.classList.add("on"));
     await page.locator(".hch").nth(0).click();
@@ -93,6 +119,16 @@ async function verify(label, browser) {
     await popup.waitForLoadState("domcontentloaded").catch(() => {});
     assert.match(popup.url(), /t\.me\/nimolgraphi\?text=/, `${label}: Telegram booking URL was not opened`);
     await popup.close();
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.locator("#bgb").click();
+    assert.equal(await page.locator("#bgb").getAttribute("aria-expanded"), "true", `${label}: mobile menu did not open`);
+    assert.equal(await page.locator("#mm").getAttribute("aria-hidden"), "false", `${label}: open menu remained hidden to assistive technology`);
+    assert.equal(await page.locator("#mm").evaluate((el) => el.inert), false, `${label}: open menu remained inert`);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#bgb").getAttribute("aria-expanded"), "false", `${label}: Escape did not close mobile menu`);
+    assert.equal(await page.locator("#mm").evaluate((el) => el.inert), true, `${label}: closed menu remained focusable`);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "bgb", `${label}: menu did not restore focus`);
 
     if (errors.length) throw new Error(`${label}: JavaScript errors: ${errors.join("; ")}`);
     await page.close();

@@ -33,7 +33,7 @@ function renderPost(post, index) {
   image.alt = post.photos[0].alt;
   image.width = post.photos[0].width;
   image.height = post.photos[0].height;
-  image.loading = index < 3 ? "eager" : "lazy";
+  image.loading = "lazy";
   image.decoding = "async";
   cover.append(image);
   if (post.photos.length > 1) {
