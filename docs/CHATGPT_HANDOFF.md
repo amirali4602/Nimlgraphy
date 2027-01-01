@@ -880,16 +880,16 @@ WORKFLOW:
 ```
 
 
-## Sprint 13 — بازآرایی معماری (در حال اجرا)
+## Sprint 13 — بازآرایی معماری (پیاده‌سازی تکمیل؛ PR #38 آماده merge پس از بررسی نهایی)
 - Issue #37: https://github.com/amirali4602/Nimlgraphy/issues/37
 - Branch: `feat/sprint-13-clean-architecture`
 - Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`
-- هدف: استخراج CSS و application script فعال از `index.html`، جداسازی featureها و data، حذف prototypeهای بلااستفاده، انتقال آرشیو Telegram به `reference/telegram-channel/` و حفظ دقیق رفتار و محتوا.
+- پیاده‌سازی: CSS و application script فعال از `index.html` استخراج شدند؛ featureها و data جدا شدند؛ prototypeهای بلااستفاده حذف و ۱۴۷ فایل آرشیو Telegram به `reference/telegram-channel/` منتقل شدند.
 - ساختار نهایی باید با `docs/ARCHITECTURE.md` منطبق باشد.
-- پیش از هر merge، CI روی آخرین head دقیق PR و review/change paths بررسی شود.
+- CI run `53161298591` روی head `6ae9da6e630015d2539f93b9cbc0094a52ae393f` موفق شد؛ Chromium، Firefox و آزمون‌های ساختار/واحد موفق بودند. پیش از merge، head فعلی، changed files، reviews و mergeability را دوباره بررسی کن.
 - پس از merge، CI و Pages روی merge SHA دقیق بررسی و artifact از نظر دارایی‌های عمومی و نبود آرشیو خام Telegram بازبینی شود.
 
-### پرامپت ادامه همین Sprint
+### پرامپت ادامه کار — تأیید نهایی Sprint 13 و برنامه‌ریزی Sprint 14
 ```text
 Continue Nimlgraphy:
 https://github.com/amirali4602/Nimlgraphy
@@ -898,22 +898,20 @@ Speak English with me. Keep repository documentation in Persian.
 Keep the website static HTML/CSS/Vanilla JavaScript with native ES Modules.
 Do not invent Nima's biography, photos, captions, prices or contact details.
 
-SPRINT 13 — CLEAN ARCHITECTURE
+SPRINT 13 — FINALIZE AND CLOSE
 Issue #37:
 https://github.com/amirali4602/Nimlgraphy/issues/37
 Branch: feat/sprint-13-clean-architecture
 
 FIRST:
-1. Refresh main, branch head, PRs, issue #37 and Actions.
-2. Inspect active modules and current tree.
-3. Run exact-head CI and browser tests; fix any regressions.
-4. Finish updating README, ARCHITECTURE, CONTRIBUTING, DEPLOYMENT,
-   GALLERY_CONTENT, PROJECT_STATE, ROADMAP and CHATGPT_HANDOFF in Persian.
-5. Verify no broken imports/cycles, no inline app script/style, and
-   no raw Telegram archive in Pages artifact.
-6. Open one implementation PR for the entire sprint.
-7. Review changed files, reviews and exact-head CI before squash merge.
-8. Verify post-merge CI and Pages on the exact merge SHA.
+1. Refresh PR #38 and confirm its latest head and exact-head CI.
+2. Review all changed files, review threads and mergeability.
+3. If checks remain green and there are no blockers, squash merge PR #38.
+4. Verify post-merge CI and Pages on the exact merge SHA.
+5. Inspect the Pages artifact to confirm the public assets are present and
+   reference/telegram-channel is absent.
+6. Close issue #37 and refresh main, open PRs/issues and Actions.
+7. Plan Sprint 14 only after the final repository refresh.
 
 Do not redesign the site or add a framework/bundler/backend.
 End with updated docs and a ready-to-copy next prompt.
