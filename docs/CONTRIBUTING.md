@@ -16,3 +16,14 @@
 - metadata و structured data فقط از اطلاعات واقعی و تأییدشده ساخته شوند؛ داده ساختگی درباره عکاس یا کسب‌وکار ممنوع است.
 - نتایج Playwright آزمایشگاهی را با داده میدانی CrUX یا امتیاز Lighthouse یکی ندانید.
 - برای کنترل‌های تعاملی، keyboard، focus، ARIA، متن جایگزین و رفتار reduced-motion آزمون regression اضافه شود.
+
+## معماری و ساختار
+- HTML معنایی در `index.html` ریشه نگهداری شود؛ CSS و JavaScript اجرایی inline اضافه نکنید.
+- `js/app.js` فقط featureها را راه‌اندازی کند.
+- منطق هر رفتار در ماژول مستقل `js/features/` قرار گیرد؛ داده‌های بدون DOM در `js/data/` بمانند.
+- ماژول data نباید به DOM یا browser globals وابسته شود.
+- از import متقابل featureها و circular dependency اجتناب کنید.
+- CSS tokenها در `css/tokens.css` و قواعد صفحه در `css/site.css` قرار گیرند؛ ترتیب cascade موجود را بی‌دلیل تغییر ندهید.
+- فایل‌های خام در `reference/` فقط برای provenance هستند و نباید در Pages artifact منتشر شوند.
+- حذف فایل قدیمی فقط پس از جست‌وجوی ارجاع‌ها و به‌روزرسانی آزمون‌ها مجاز است.
+- هر تغییر ساختاری باید در `docs/ARCHITECTURE.md` و `scripts/check.js` منعکس شود.

@@ -878,3 +878,43 @@ WORKFLOW:
 - Verify post-merge CI and Pages on the exact merge SHA.
 - End with updated Persian docs and another ready-to-copy prompt.
 ```
+
+
+## Sprint 13 — بازآرایی معماری (در حال اجرا)
+- Issue #37: https://github.com/amirali4602/Nimlgraphy/issues/37
+- Branch: `feat/sprint-13-clean-architecture`
+- Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`
+- هدف: استخراج CSS و application script فعال از `index.html`، جداسازی featureها و data، حذف prototypeهای بلااستفاده، انتقال آرشیو Telegram به `reference/telegram-channel/` و حفظ دقیق رفتار و محتوا.
+- ساختار نهایی باید با `docs/ARCHITECTURE.md` منطبق باشد.
+- پیش از هر merge، CI روی آخرین head دقیق PR و review/change paths بررسی شود.
+- پس از merge، CI و Pages روی merge SHA دقیق بررسی و artifact از نظر دارایی‌های عمومی و نبود آرشیو خام Telegram بازبینی شود.
+
+### پرامپت ادامه همین Sprint
+```text
+Continue Nimlgraphy:
+https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me. Keep repository documentation in Persian.
+Keep the website static HTML/CSS/Vanilla JavaScript with native ES Modules.
+Do not invent Nima's biography, photos, captions, prices or contact details.
+
+SPRINT 13 — CLEAN ARCHITECTURE
+Issue #37:
+https://github.com/amirali4602/Nimlgraphy/issues/37
+Branch: feat/sprint-13-clean-architecture
+
+FIRST:
+1. Refresh main, branch head, PRs, issue #37 and Actions.
+2. Inspect active modules and current tree.
+3. Run exact-head CI and browser tests; fix any regressions.
+4. Finish updating README, ARCHITECTURE, CONTRIBUTING, DEPLOYMENT,
+   GALLERY_CONTENT, PROJECT_STATE, ROADMAP and CHATGPT_HANDOFF in Persian.
+5. Verify no broken imports/cycles, no inline app script/style, and
+   no raw Telegram archive in Pages artifact.
+6. Open one implementation PR for the entire sprint.
+7. Review changed files, reviews and exact-head CI before squash merge.
+8. Verify post-merge CI and Pages on the exact merge SHA.
+
+Do not redesign the site or add a framework/bundler/backend.
+End with updated docs and a ready-to-copy next prompt.
+```

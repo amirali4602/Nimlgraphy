@@ -345,3 +345,13 @@
 - فایل مرجع محلی `design/figma-reference.md` و راهنمای ادامه کار باید از همین لینک و File key استفاده کنند.
 - ابزار Figma MCP در تلاش فعلی به سقف فراخوانی پلن Starter برخورد کرد؛ بنابراین screenshot یا design context تازه دریافت نشد. این محدودیت ابزار را با مشکل permission حساب کاربر اشتباه نگیرید و از کاربر نخواهید لینک را دوباره ارسال کند.
 - اطلاعات ساختاری قبلی Sprint 10 در این سند، تا زمان بازخوانی مجدد، صرفاً سابقه ثبت‌شده است؛ جزئیات تازه‌ای از طراحی حدس زده نشود.
+
+
+## Sprint 13 — بازآرایی معماری (در حال اجرا)
+- Issue #37 برنامه و معیارهای پذیرش Sprint 13 را ثبت می‌کند.
+- شاخه اجرا: `feat/sprint-13-clean-architecture`.
+- Base main: `50f10facdfee71581efea62eb5b4dedd9172ed69`.
+- یافته مهم: implementation واقعی سایت در stylesheet و script inline در `index.html` قرار داشت؛ `js/main.js` و CSSهای قدیمی در صفحه استفاده نمی‌شدند.
+- برنامه: استخراج CSS و منطق فعال، feature modules با ES Modules بومی، جداسازی data، حذف prototypeهای بی‌استفاده و انتقال آرشیو Telegram به `reference/telegram-channel/`.
+- هیچ تغییر طراحی یا محتوایی در محدوده این Sprint نیست.
+- وضعیت نهایی و SHAهای CI/Pages باید پس از اجرای PR تکمیل شوند.
