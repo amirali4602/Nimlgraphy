@@ -272,3 +272,26 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - نمایش تدریجی، lazy loading، ابعاد ذاتی، alt واقعی، keyboard accessibility و reduced motion الزامی‌اند.
 - معماری فقط HTML/CSS/Vanilla JS باقی بماند؛ بدون backend، database یا Telegram API.
 - قبل از انتخاب نهایی، هر گروه عکس/کپشن با export تطبیق داده شود؛ کپشن ساختگی ممنوع.
+
+
+## پیشرفت اجرایی Sprint 11 — ۱۴۰۶/۱۰/۱۱
+- PR برنامه‌ریزی #28 با CI موفق روی head دقیق `9bad909857abb0b6749e897b3c054ca8533d9b10` squash merge شد؛ merge SHA: `251812c3bd2a24d60959c6d2da9fce32d4cee9a3`.
+- branch اجرایی: `feat/sprint-11-telegram-posts`؛ آخرین head ثبت‌شده در این مرحله: `f8619dfe70d0f75ce991390d0eb91074b619d567`.
+- خروجی Telegram با بررسی HTML و مشاهده thumbnailها بازبینی شد. ۵۱ تصویر در ۲۷ گروه زمانی/پستی بر اساس timestamp دقیق منبع قرار گرفتند؛ گروه‌های چندتصویری یک کارت واحد دارند.
+- هشت caption موجود از متن پیام منبع استخراج و در داده حفظ شدند؛ برای پست‌های بدون caption متن ساختگی تولید نشده است.
+- thumbnailهای واقعی در `assets/posts/photo-01.jpg` تا `photo-51.jpg` کپی شدند. فایل‌های مرجع خام تغییر نکرده‌اند.
+- سکشن «از کانال» به ناوبری دسکتاپ/موبایل/پاورقی افزوده شد. کارت‌ها تاریخ شمسی تبدیل‌شده از timestamp واقعی، caption اختیاری، نشان تعداد قاب، نمایش تدریجی شش‌تایی و dialog بومی با پشتیبانی Escape دارند.
+- `js/posts-data.js` داده صریح و `js/posts.js` رفتار UI را نگه می‌دارند. هیچ framework، backend یا Telegram API اضافه نشده است.
+- workflow انتشار فقط `index.html` و پوشه‌های `css`، `js` و `assets` را کپی می‌کند؛ بنابراین پوشه خام `refrence/` وارد artifact صفحات نمی‌شود.
+- checker، unit tests و browser tests برای داده/رسانه‌ها، نمایش بیشتر، dialog، MIME صحیح ماژول‌ها و ناوبری به‌روزرسانی شدند.
+- وضعیت فعلی: پیاده‌سازی روی branch انجام شده؛ هنوز PR اجرایی، CI دقیق head و deployment پس از merge تأیید نشده‌اند. تا پایان این بررسی، Sprint 11 را کامل اعلام نکن.
+
+
+## اصلاحیه Sprint 11 — آزمون مرورگر و وضعیت PR
+- پس از بررسی شکست‌های اولیه CI، تست مرورگر اصلاح شد تا کارت‌های پست را ابتدا در DOM انتظار بکشد و برای کنترل گالری پس از آزمون سکشن پست‌ها دوباره به گالری بازگردد.
+- route داخلی صفحه نیز به‌روزرسانی شد تا `posts` در فهرست مسیرهای معتبر قرار گیرد؛ بدون این اصلاح، hash سکشن جدید به صفحه خانه برمی‌گشت.
+- PR اجرایی #29: https://github.com/amirali4602/Nimlgraphy/pull/29
+- head دقیق تأییدشده در آخرین اجرای کامل CI: `eceeb8f982362fbe15a254628c127ecb8087d20f`.
+- CI run `53156494868` روی همین head با نتیجه **success** پایان یافت؛ ساختار، ۱۶ آزمون واحد و آزمون‌های مرورگر Chromium و Firefox موفق شدند.
+- PR #29 mergeable است؛ review و review thread وجود ندارد. main هنوز `251812c3bd2a24d60959c6d2da9fce32d4cee9a3` است.
+- این اصلاحیه پس از هر تغییر مستندات/کد، head جدیدتری ایجاد می‌کند؛ بنابراین پیش از merge باید CI روی آخرین SHA PR دوباره تأیید شود.

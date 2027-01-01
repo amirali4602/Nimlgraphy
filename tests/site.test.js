@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
+import { posts } from "../js/posts-data.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const style = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "";
@@ -12,10 +13,8 @@ test("brand and document metadata use the exact Persian site name", () => {
   assert.match(html, /aria-label="نیمول گرافی"/);
 });
 
-test("all five Figma sections exist and are addressable", () => {
-  for (const id of ["home", "gallery", "about", "services", "booking"]) {
-    assert.match(html, new RegExp(`id=["']${id}["']`));
-  }
+test("all six main sections exist and are addressable", () => {
+  for (const id of ["home", "gallery", "posts", "about", "services", "booking"]) assert.match(html, new RegExp(`id=["']${id}["']`));
   assert.match(html, /class="pg"/);
   assert.match(script, /function route\(\)/);
 });
@@ -40,6 +39,26 @@ test("gallery includes the supplied categories, image controls and filters", () 
   assert.match(script, /function openLb\(el\)/);
 });
 
+test("Telegram posts are grouped by source timestamp and retain only source captions", async () => {
+  assert.equal(posts.length, 27);
+  assert.equal(posts.reduce((sum, post) => sum + post.photos.length, 0), 51);
+  assert.equal(posts.filter((post) => post.caption).length, 8);
+  assert.equal(posts[0].caption, "دوتا دل کوچیک، روی یک سیم باریک>>");
+  assert.equal(posts[1].photos[0].number, 2);
+  assert.equal(posts[2].photos.length, 2);
+  assert.equal(posts[3].photos.length, 3);
+  for (const post of posts) for (const photo of post.photos) await stat(new URL(`../${photo.asset}`, import.meta.url));
+});
+
+test("posts section provides progressive disclosure and a native accessible dialog", () => {
+  assert.match(html, /id="posts-grid"/);
+  assert.match(html, /id="posts-more"/);
+  assert.match(html, /<dialog[^>]+id="post-dialog"/);
+  assert.match(html, /data-dialog-close/);
+  assert.match(html, /type="module" src="js\/posts.js"/);
+  assert.match(html, /https:\/\/t\.me\/NimolGraphy/);
+});
+
 test("lightbox supports close, previous/next and keyboard shortcuts", () => {
   for (const id of ["lb", "lbx", "lbp", "lbn"]) assert.match(html, new RegExp(`id=["']${id}["']`));
   assert.match(script, /e\.key==="Escape"/);
@@ -48,9 +67,7 @@ test("lightbox supports close, previous/next and keyboard shortcuts", () => {
 });
 
 test("booking form exposes labelled controls and Telegram submission", () => {
-  for (const id of ["n", "ph", "t", "pk", "age", "d", "lc", "m", "send", "er"]) {
-    assert.match(html, new RegExp(`id=["']${id}["']`));
-  }
+  for (const id of ["n", "ph", "t", "pk", "age", "d", "lc", "m", "send", "er"]) assert.match(html, new RegExp(`id=["']${id}["']`));
   assert.match(script, /t\.me\/nimolgraphi/);
   assert.match(script, /encodeURIComponent/);
   assert.match(script, /لطفاً نام و راه ارتباطی را وارد کنید/);
