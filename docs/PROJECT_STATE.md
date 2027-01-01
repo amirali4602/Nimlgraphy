@@ -307,3 +307,31 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - Issue #27 با وضعیت completed بسته شد.
 - سکشن «از کانال» با ۲۷ گروه پست، ۵۱ thumbnail و ۸ caption منبع اکنون روی main است.
 - بررسی بصری مستقل URL زنده در ابزار مرورگر این نشست ممکن نشد؛ موفقیت CI و deployment تأیید شده، اما این دو را معادل بازبینی بصری دستی ندان.
+
+## وضعیت نهایی Sprint 12 — ۱۴۰۵/۱۰/۱۱
+
+## نتیجه Sprint 12 — تکمیل‌شده
+
+- برنامه‌ریزی Sprint 12 در PR #32 ادغام شد؛ merge SHA: `d5ef51f89da02254c2aa6b2f8576db7338111966`.
+- پیاده‌سازی در PR #34 با squash merge ادغام شد؛ merge SHA نهایی main: `591420ae09de109b7827b5e3b58b06e08f394fb1`.
+- Issueهای #31 و #33 بسته شدند.
+- CI دقیق head پیاده‌سازی: run `53158926472` روی `ccff5f6e4188b2d4a36de162841b58b850e13f39` با موفقیت کامل شد.
+- ۲۰ آزمون واحد و آزمون مرورگرهای Chromium و Firefox موفق شدند.
+- اندازه فایل HTML از ۱٬۶۴۹٬۵۱۱ بایت به ۴۲٬۴۸۰ بایت رسید؛ کاهش ۱٬۶۰۷٬۰۳۱ بایتی (۹۷٫۴۲٪).
+- ۱۷ تصویر تعبیه‌شده به فایل‌های محلی منتقل شدند؛ مجموع اندازه فایل‌های استخراج‌شده ۱٬۲۰۷٬۹۹۵ بایت است.
+- تصاویر غیر بحرانی پرتفولیو و همه thumbnailهای پست‌های Telegram به‌صورت lazy بارگذاری می‌شوند؛ تصویر hero eager و با اولویت بالا باقی می‌ماند.
+- metadata فارسی، canonical، Open Graph، Twitter Card، favicon و JSON-LD محدود به `WebSite` و `WebPage` اضافه شدند.
+- `robots.txt` و `sitemap.xml` اضافه و در workflow انتشار GitHub Pages کپی می‌شوند.
+- منوی موبایل و lightbox از نظر ARIA، inert، keyboard، focus trap، بازگردانی focus و alt تصویر فعال بهبود یافتند.
+- سنجه‌های مرورگر در preview محلی CI ثبت شدند:
+  - Chromium: سند ۴۲٬۴۸۰ بایت encoded؛ ۹ منبع؛ ۵۴۶٬۰۹۱ بایت انتقال منابع؛ ۶ درخواست تصویر با ۵۲۳٬۰۰۷ بایت.
+  - Firefox: سند ۴۲٬۴۸۰ بایت encoded؛ ۱۵ منبع؛ ۵۲۶٬۰۸۶ بایت انتقال منابع؛ ۵ درخواست تصویر با ۳۵۲٬۳۱۵ بایت.
+- این سنجه‌ها اندازه‌گیری آزمایشگاهی در preview محلی CI هستند، نه داده میدانی CrUX. Lighthouse/PageSpeed score در این Sprint اندازه‌گیری نشد؛ هیچ امتیازی حدس زده نشده است.
+- `srcset`/AVIF/WebP اضافه نشد؛ تصاویر اصلی موجود حفظ شدند و بهینه‌سازی قابل‌سنجش این Sprint بر کاهش HTML اولیه و بارگذاری تنبل متمرکز بود.
+
+
+### وضعیت انتشار
+- SHA ادغام پیاده‌سازی Sprint 12: `591420ae09de109b7827b5e3b58b06e08f394fb1`؛ پیش از هر کار جدید، main زنده را تازه‌سازی کنید.
+- CI پس از merge با run `53159111964` و Pages deploy با run `53159111871` روی همین SHA هر دو با نتیجه success پایان یافتند. Artifact شناسه `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت و digest برابر `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653` است؛ وجود `robots.txt` و `sitemap.xml` در artifact نیز بررسی شد.
+- URL رسمی: https://amirali4602.github.io/Nimlgraphy/
+- workflow انتشار اکنون `robots.txt` و `sitemap.xml` را نیز در artifact قرار می‌دهد.

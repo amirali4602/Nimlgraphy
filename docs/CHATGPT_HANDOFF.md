@@ -780,3 +780,62 @@ a separate branch and PR, verify exact-head CI, merge only when
 checks and reviews are clean, then verify post-merge CI and Pages.
 End with updated Persian docs and a fresh continuation prompt.
 ```
+
+## وضعیت فعلی پس از Sprint 12 — ۱۴۰۵/۱۰/۱۱
+
+- Sprint 12 implementation merge SHA: `591420ae09de109b7827b5e3b58b06e08f394fb1`; refresh main before any new work.
+- PR #32 برنامه‌ریزی Sprint 12 و PR #34 پیاده‌سازی Sprint 12 ادغام شده‌اند.
+- Issueهای #31 و #33 بسته‌اند.
+- CI exact-head پیاده‌سازی: run `53158926472` روی `ccff5f6e4188b2d4a36de162841b58b850e13f39` موفق؛ ۲۰ آزمون واحد و مرورگرهای Chromium/Firefox موفق.
+- اندازه HTML از ۱٬۶۴۹٬۵۱۱ به ۴۲٬۴۸۰ بایت رسیده (۹۷٫۴۲٪ کاهش).
+- ۱۷ تصویر پرتفولیو به assets محلی منتقل شده‌اند؛ تصاویر غیر بحرانی و thumbnailهای Telegram lazy هستند.
+- متادیتای فارسی، canonical، Open Graph/Twitter، JSON-LD، robots.txt و sitemap.xml اضافه شده‌اند.
+- منوی موبایل و lightbox بهبود دسترس‌پذیری دارند.
+- سنجه‌های CI در preview محلی ثبت شده‌اند؛ این‌ها داده میدانی نیستند. Lighthouse/CrUX score در این Sprint اندازه‌گیری نشده است.
+- Post-merge CI run `53159111964` و Pages deploy run `53159111871` روی همین SHA هر دو success هستند.
+- Pages artifact ID `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت، digest `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653`؛ `robots.txt` و `sitemap.xml` در artifact تأیید شدند.
+- URL سایت: https://amirali4602.github.io/Nimlgraphy/
+
+### پرامپت آماده نشست بعد
+```text
+Continue Nimlgraphy:
+https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me. Keep all repository documentation in Persian.
+Keep the website static HTML/CSS/Vanilla JavaScript.
+Do not invent Nima's biography, photographs, captions or contact details.
+
+SPRINT 12 IMPLEMENTATION BASELINE
+591420ae09de109b7827b5e3b58b06e08f394fb1
+
+SPRINT 12 COMPLETE
+- Planning PR #32 merged.
+- Implementation PR #34 merged.
+- Issues #31 and #33 closed.
+- 17 embedded portfolio images extracted into local assets.
+- Homepage HTML reduced from 1,649,511 to 42,480 bytes (97.42%).
+- Persian SEO metadata, canonical, Open Graph, Twitter and WebSite/WebPage JSON-LD.
+- robots.txt and sitemap.xml added and included in Pages artifact.
+- Lazy loading, hero priority, accessible mobile menu and lightbox focus handling.
+- 20 unit tests passed; Chromium and Firefox browser checks passed.
+- Exact-head CI run 53158926472 succeeded on
+  ccff5f6e4188b2d4a36de162841b58b850e13f39.
+- Browser metrics are local CI preview measurements, not CrUX field data.
+- Lighthouse/PageSpeed scores were not measured; do not invent them.
+
+FIRST:
+1. Refresh live main, open PRs, issues, branches and Actions.
+2. Confirm the current Pages deployment is still active and inspect
+   the live website if browser access is available.
+3. Review remaining SEO/accessibility/performance gaps before proposing
+   the next sprint; do not assume a scope prematurely.
+
+WORKFLOW:
+- Separate branch and PR for every sprint.
+- Preserve static HTML/CSS/Vanilla JavaScript.
+- Keep all docs in Persian.
+- Verify exact-head CI, changed files and reviews.
+- Squash merge only when checks pass and no blockers remain.
+- Verify post-merge CI and Pages on the exact merge SHA.
+- End with updated docs and another ready-to-copy prompt.
+```
