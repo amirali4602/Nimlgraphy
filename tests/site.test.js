@@ -137,5 +137,12 @@ test("mobile navigation and image dialog expose managed accessible states", () =
   assert.match(html, /id="lb" role="dialog" aria-modal="true" aria-hidden="true"/);
   assert.match(script, /lastPhoto\.focus\(\)/);
   assert.match(script, /e\.key==="Tab"/);
+  assert.match(script, /im\.alt=vis\[cur\]\.querySelector/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+});
+
+test("Telegram post thumbnails remain deferred until their section is viewed", () => {
+  assert.match(postsScript, /image\.loading = "lazy"/);
+  assert.doesNotMatch(postsScript, /index < 3 \? "eager"/);
+  assert.match(postsScript, /image\.loading = "eager"/);
 });
