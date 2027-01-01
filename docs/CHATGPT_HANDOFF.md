@@ -504,3 +504,86 @@ NEXT
 6. Keep PROJECT_STATE.md, ROADMAP.md, DEPLOYMENT.md and CHATGPT_HANDOFF.md in Persian and update all four as the project changes.
 7. End the session with a fresh ready-to-copy continuation prompt.
 ```
+
+
+## تحویل نشست — برنامه‌ریزی Sprint 11 بر اساس export کانال Telegram
+
+### وضعیت زنده در شروع
+- main پس از commit جدید کاربر: `9adb3776853afc6fb68f3da2c0de0925b003383f`.
+- commit والد: `634798de39826b39c1b8085d7bcc282392f92a68`.
+- پیام commit: `Adding Refrence files of telegram`.
+- PR باز: none؛ issue باز پیش از این sprint: none.
+- Issue جدید Sprint 11: https://github.com/amirali4602/Nimlgraphy/issues/27
+- branch مستندسازی این برنامه: `docs/sprint-11-telegram-posts-plan`.
+- سایت فعلی همچنان نسخه Sprint 10 است؛ این نشست هنوز سایت را تغییر نداده است.
+
+### بررسی منبع Telegram
+- منبع اصلی: `refrence/telegram channel/messages.html` (حدود ۱۰۰٬۰۱۲ کاراکتر).
+- تعداد بلوک‌های پیام/خدمت در parse اولیه: ۷۰.
+- پوشه photos: ۵۱ تصویر اصلی `photo_1` تا `photo_51` و thumbnailهای مرتبط.
+- پیام‌های خروجی همگی پست عکاسی نیستند. مواردی بدون عکس، ویدئوهای صادرنشده، متن/لینک‌های نامرتبط و پیام‌های خارج از موضوع وجود دارند.
+- کپشن‌های عکاسی که در parse اولیه به تصویر متصل بودند: 
+  - «دوتا دل کوچیک، روی یک سیم باریک>>»
+  - «۱۶ شهریور، یادگاری از آسمون… ماهی که عاشقانه سرخ شد.»
+  - «الشتر زیبا>>»
+  - «speed parkour»
+  - «در مسیرِ آرامش… 🌅»
+  - «شاهکار 💫»
+  - «در امتداد یک غروبِ خیس.»
+  - «ساکنان بی‌ادعای پارک.»
+- این فهرست صرفاً نمونه کپشن‌های استخراج‌شده است، نه انتخاب نهایی همه پست‌ها. قبل از پیاده‌سازی باید group/albumها و ارتباط دقیق متن و عکس بازبینی شوند. پیام‌های joined ممکن است متن را فقط در اولین/یکی از اعضای گروه داشته باشند.
+- پیام‌های بدون caption نباید متن ساختگی بگیرند. متن‌های تکراری تبلیغ کانال/اینستاگرام نباید داخل هر کارت تکرار شوند.
+- بعضی پیام‌ها دارای لینک‌های نامرتبط یا محتوای غیرعکاسی هستند؛ آن‌ها را در سکشن پست‌ها قرار نده.
+- ویدئوهای exportشده به‌صورت «Not included» هستند و فایل ویدئو در این مرجع موجود نیست؛ بازسازی آن‌ها خارج از محدوده است.
+
+### طرح اجرایی مورد توافق
+1. سکشن مستقل «از کانال» / «نوشته‌ها» در صفحه و ناوبری با طراحی editorial هماهنگ با زغالی/طلایی و RTL.
+2. داده‌های صریح برای هر پست: شناسه، timestamp واقعی، تصویر/تصاویر همان پست، caption اصلی اختیاری و لینک مقصد.
+3. چند تصویر یک آلبوم به یک کارت/پست گروه شوند؛ امکان دیدن تصاویر بیشتر از همان پست با lightbox یا gallery.
+4. فقط کپشن‌های واقعاً متصل به عکس استفاده شوند؛ متن فارسی عیناً حفظ شود و اصلاح/ترجمه/بازنویسی نشود.
+5. لینک مستقیم پیام فقط وقتی قابل ساخت و تأیید باشد؛ در غیر این صورت لینک عمومی کانال `https://t.me/NimolGraphy`.
+6. تصاویر انتخاب‌شده به مسیر عمومی مجزا مانند `assets/posts/` منتقل و در صورت نیاز بهینه شوند. فایل خام export `refrence/` نباید در خروجی Pages منتشر شود.
+7. کارت‌ها از thumbnail و lazy loading/ابعاد ذاتی استفاده کنند؛ تصویر اصلی فقط برای بازکردن/مشاهده کامل بارگذاری شود. «مشاهده بیشتر» یا pagination سبک برای کنترل تعداد تصاویر.
+8. تست ساختاری/واحد/مرورگر برای داده، caption association، لینک‌ها، تصاویر، keyboard، reduced-motion و responsive layout.
+9. هیچ Telegram API، backend، database یا framework اضافه نشود.
+
+### اقدام بعدی
+- ابتدا بررسی دقیق HTML export و فایل‌های photo برای گروه‌بندی آلبوم‌ها، کپشن‌ها، تاریخ‌ها، تکرار و انتخاب گزیده انجام بده.
+- ساختار فعلی `index.html`، checker، آزمون‌ها و workflow Pages را بررسی کن؛ مطمئن شو پوشه `refrence/` وارد artifact انتشار نمی‌شود.
+- سپس branch اجرایی Sprint 11 را از جدیدترین main بساز، فقط رسانه‌های انتخاب‌شده را بهینه و در مسیر عمومی مستقل کپی کن، سکشن/ناوبری و داده پست‌ها را پیاده‌سازی کن.
+- CI را روی head دقیق PR اجرا کن و همه jobها/stepها را بررسی کن. PR را پس از موفقیت و نبود blocker squash merge کن؛ post-merge CI و Pages را روی SHA دقیق main تأیید کن.
+- در پایان اسناد فارسی PROJECT_STATE، ROADMAP، DEPLOYMENT در صورت تغییر workflow، CHATGPT_HANDOFF و پرامپت بعدی را به‌روز کن.
+
+### پرامپت آماده ادامه کار
+```text
+Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me; keep all repository documentation in Persian. Keep the website static HTML/CSS/Vanilla JavaScript only. Do not invent Nima's biography, photography captions, images, location or contact details.
+
+CURRENT MAIN
+- SHA: 9adb3776853afc6fb68f3da2c0de0925b003383f
+- New user commit: "Adding Refrence files of telegram".
+- Telegram export: refrence/telegram channel/messages.html and refrence/telegram channel/photos/.
+- Sprint 11 planning issue: https://github.com/amirali4602/Nimlgraphy/issues/27
+- Documentation planning branch: docs/sprint-11-telegram-posts-plan (PR may not yet exist).
+
+SPRINT 11
+Build a curated, editorial-style "From the Channel" / "Posts" section using only verified photography posts from the Telegram export. The export has 70 message/service blocks and 51 original photo files with thumbnails; it also contains non-photo messages, missing video media, unrelated links and messages. Do not publish the raw archive or every message indiscriminately.
+- Carefully map each caption to its exact photo or album; group joined album photos into one post.
+- Preserve original Persian captions exactly when present. Leave captions absent when no source caption exists. Do not invent captions or transfer text from adjacent messages.
+- Exclude no-photo, unrelated promotional, off-topic and unavailable-video messages.
+- Use source timestamps only; link to individual Telegram posts only when the exact public URL is verified, otherwise link to https://t.me/NimolGraphy.
+- Create optimized public media under assets/posts/; ensure the raw refrence/ folder is not copied to GitHub Pages.
+- Add a responsive RTL section consistent with the current charcoal/gold identity, with editorial cards, natural image ratios, optional captions/dates, and a restrained show-more/pagination interaction.
+- Add intrinsic dimensions, meaningful alt text, lazy loading, keyboard support and reduced-motion behavior.
+- No Telegram API, backend, database or framework.
+
+FIRST ACTIONS
+1. Refresh live main, PRs, branches, issues and Actions.
+2. Review exact source content and inspect all candidate images/groups before choosing posts.
+3. Inspect current index, site checker, browser tests and Pages workflow.
+4. Implement Sprint 11 on a fresh branch from latest main, with tests and Persian documentation updates.
+5. Verify all checks on the exact PR head, inspect changed files/reviews/threads, then squash merge only when clean.
+6. Verify post-merge CI and Pages on the exact merge SHA.
+7. End with updated Persian docs and a fresh continuation prompt.
+```
