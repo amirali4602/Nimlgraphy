@@ -300,3 +300,37 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 - ممیزی WCAG AA، responsive، keyboard، dialog/lightbox، alt text، لینک‌ها و محتوای نمونه را ادامه بده. آزمون دستی screen reader، zoom و دستگاه واقعی هنوز لازم است.
 - تصاویر نمونه Unsplash و placeholderهای بیوگرافی/تماس را فقط با محتوای واقعی و مجاز نیما جایگزین کن.
 - docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی به‌روز نگه دار و در پایان prompt آماده نشست بعد ارائه بده.»
+
+
+## وضعیت زنده پس از ادغام PR #20
+- PR #20 بسته و ادغام شده است: https://github.com/amirali4602/Nimlgraphy/pull/20
+- main SHA: `87e45a836141fc36c1c35c36428c1709f04077e7`.
+- PR head پیش از merge: `6461dee83098420286519fb15fd96d0323051c96`.
+- CI دقیق head موفق: runهای `53138636244` و `53138671460`؛ هر دو تمام مراحل ساختار، آزمون واحد و Playwright را با موفقیت گذراندند.
+- reviewها و review threadها خالی بودند؛ شش فایل تغییر کردند.
+- Pages run `53139894434` روی merge SHA در حال اجراست؛ نتیجه را تازه‌سازی و ثبت کن.
+- یادداشت‌های قبلی همین فایل که PR #20 را باز یا CI آن را در حال اجرا معرفی می‌کنند قدیمی‌اند و این بخش وضعیت معتبر را تعیین می‌کند.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن؛ مستندات مخزن فارسی بمانند. پروژه فقط HTML، CSS و Vanilla JavaScript ES Modules است. هیچ عکس، بیوگرافی، پروژه، مکان یا راه تماس شخصی نیما را جعل نکن.
+
+وضعیت پایه:
+- PR #19 و PR #20 هر دو squash merge شده‌اند.
+- main فعلی: `87e45a836141fc36c1c35c36428c1709f04077e7`.
+- PR #20 head پیش از merge: `6461dee83098420286519fb15fd96d0323051c96`.
+- CI روی همان head با runهای `53138636244` و `53138671460` موفق شد؛ همه مراحل Playwright و آزمون‌های واحد موفق‌اند.
+- Pages deploy run `53139894434` روی merge SHA با نتیجه success پایان یافت؛ artifact `github-pages` شناسه `18401886209`، اندازه ۹۸۲۰ بایت و URL رسمی https://amirali4602.github.io/Nimlgraphy/ است.
+
+کارهای بعدی:
+1. تازه‌سازی main، PRها، branchها و Actions.
+2. انتشار تأییدشده Pages run `53139894434` را ثبت‌شده بدان؛ در هر انتشار جدید باید SHA، artifact و URL مجدداً بررسی شوند.
+3. تلاش برای بررسی مستقل رندر عمومی در مرورگر واقعی؛ اگر ابزار مرورگر در دسترس نبود، این کار را صریحاً باز نگه دار.
+4. ادامه ممیزی WCAG AA برای همه متن‌ها/حالت‌ها، keyboard، focus، منوی موبایل، gallery filter، dialog/lightbox، alt text و لینک‌های داخلی/خارجی.
+5. بررسی responsive در عرض‌های 320، 375، 768، 1024 و 1440 پیکسل و zoom؛ تست دستی screen reader و دستگاه واقعی همچنان لازم است.
+6. تصاویر Unsplash نمونه و placeholderهای بیوگرافی/تماس را فقط با دارایی و اطلاعات واقعیِ تأییدشده جایگزین کن.
+7. هر تغییر را با PR و CI روی SHA دقیق انجام بده؛ پس از merge، Pages را بررسی کن.
+8. docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی نگه دار.
+
+در پایان نشست، پرامپت ادامه کار را به‌روز و آماده کپی ارائه کن.»
