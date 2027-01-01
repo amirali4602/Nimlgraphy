@@ -295,3 +295,15 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - CI run `53156494868` روی همین head با نتیجه **success** پایان یافت؛ ساختار، ۱۶ آزمون واحد و آزمون‌های مرورگر Chromium و Firefox موفق شدند.
 - PR #29 mergeable است؛ review و review thread وجود ندارد. main هنوز `251812c3bd2a24d60959c6d2da9fce32d4cee9a3` است.
 - این اصلاحیه پس از هر تغییر مستندات/کد، head جدیدتری ایجاد می‌کند؛ بنابراین پیش از merge باید CI روی آخرین SHA PR دوباره تأیید شود.
+
+
+## تکمیل Sprint 11 — ۱۴۰۶/۱۰/۱۱
+- PR اجرایی #29 با squash merge ادغام شد؛ merge SHA نهایی main: `5e9f82dbce5b9b03ca35e459c24884178233fbb6`.
+- head دقیق PR پیش از merge: `f8757a8651cc9b7e9ca2121a4677b5e973afb2c5`; CI run `53156673540` با نتیجه success.
+- CI پس از merge روی SHA دقیق main در run `53156804433` با نتیجه success؛ مراحل ساختار، unit و browser tests در Chromium و Firefox موفق شدند.
+- GitHub Pages deploy run `53156804276` روی همین merge SHA با نتیجه success. artifact `github-pages` شناسه `18408147899`، حجم ۲٬۹۹۴٬۴۵۵ بایت، SHA-256 برابر `b650fd65fde117b991096d3ff7303b1346cd34ea0f374d029dfd10dc390576f2`.
+- URL رسمی ثبت‌شده در log: https://amirali4602.github.io/Nimlgraphy/
+- artifact از `index.html`، `css`، `js` و `assets` آماده شده؛ طبق workflow، پوشه خام `refrence/` در آن کپی نمی‌شود. مسیر عمومی تصاویر `assets/posts/` است.
+- Issue #27 با وضعیت completed بسته شد.
+- سکشن «از کانال» با ۲۷ گروه پست، ۵۱ thumbnail و ۸ caption منبع اکنون روی main است.
+- بررسی بصری مستقل URL زنده در ابزار مرورگر این نشست ممکن نشد؛ موفقیت CI و deployment تأیید شده، اما این دو را معادل بازبینی بصری دستی ندان.
