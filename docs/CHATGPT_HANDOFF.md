@@ -372,3 +372,41 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 6. بررسی link destinations و alt text را تکمیل کن.
 7. اسناد فارسی را همگام نگه دار و در پایان نشست prompt ادامه آماده کپی ارائه کن.»
 - بررسی keyboard عمیق‌تر نشان داد Tab و Shift+Tab در lightbox تک‌دکمه‌ای از مرز dialog خارج می‌شدند؛ شاخه اصلاح کنتراست این focus trap و آزمون Chromium regression را نیز اضافه کرده است.
+
+
+## وضعیت قطعی پس از PR #22 — ۱۴۰۵/۱۰/۱۱
+- PR #22 squash merge شده است؛ main: `706c99176cad5ad677a0e49b0c838ce6ea7d966b`.
+- CI دقیق head PR #22 با run `53143479805` موفق شد؛ CI پس از merge روی main با run `53143571456` نیز موفق شد.
+- Pages deploy پس از merge با run `53143571530` موفق شد؛ artifact `github-pages` شناسه `18403366751` و اندازه ۱۰۱۴۵ بایت.
+- سایت عمومی پس از انتشار در Chromium با HTTP 200 بارگذاری شد.
+- axe-core روی عرض‌های 320، 375، 720، 768، 1024 و 1440 پیکسل هیچ violation نداشت؛ چند مورد contrast در وضعیت incomplete هستند و نیازمند بررسی دستی‌اند.
+- تصاویر alt دارند، تصویر شکسته/دکمه بی‌نام/پیوند fragment خراب پیدا نشد.
+- lightbox focus trap تأیید شد: Tab و Shift+Tab داخل dialog می‌مانند؛ Escape dialog را می‌بندد و focus را بازمی‌گرداند.
+- هنوز screen reader دستی، zoom واقعی، دستگاه واقعی و تأیید محتوای واقعی نیما لازم است.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن؛ مستندات مخزن فارسی بمانند. پروژه فقط HTML، CSS و Vanilla JavaScript ES Modules است. هیچ عکس، بیوگرافی، پروژه، مکان یا راه تماس شخصی نیما را جعل نکن.
+
+وضعیت پایه:
+- PRهای #19 تا #22 ادغام شده‌اند.
+- main: `706c99176cad5ad677a0e49b0c838ce6ea7d966b`.
+- PR #22 exact-head CI: run `53143479805` موفق.
+- CI پس از merge: run `53143571456` موفق.
+- Pages deployment: run `53143571530` موفق؛ artifact `github-pages` شناسه `18403366751`، اندازه ۱۰۱۴۵ بایت، digest `sha256:0510062a7d4492a7434fe9b89129f9cd17df62f18a244fe1e2b933beee65b8dc`.
+- URL عمومی: https://amirali4602.github.io/Nimlgraphy/
+- Chromium و axe-core روی نسخه منتشرشده در عرض‌های 320، 375، 720، 768، 1024 و 1440 پیکسل بررسی شدند؛ هیچ axe violation، overflow افقی، تصویر شکسته، alt مفقود، دکمه بی‌نام یا fragment خراب پیدا نشد.
+- focus trap در lightbox و بازگشت focus پس از Escape تأیید شد.
+
+کارهای بعدی:
+1. main، PRها، branchها و Actions را تازه‌سازی کن.
+2. بررسی دستی contrastهای axe که incomplete گزارش شدند، به‌ویژه روی پس‌زمینه‌های تصویری.
+3. ممیزی کامل keyboard/focus و screen reader دستی را ادامه بده.
+4. zoom واقعی 200% و 400% و دستگاه واقعی را بررسی کن؛ عرض 720 پیکسل فقط شبیه‌سازی تقریبی zoom بوده است.
+5. لینک‌ها، alt text، خطای بارگذاری تصویر و رفتار منوی موبایل را بازبینی کن.
+6. تصاویر Unsplash نمونه را فقط با تصاویر واقعی و مجاز نیما جایگزین کن؛ بیوگرافی و اطلاعات تماس فقط پس از دریافت اطلاعات تأییدشده اضافه شوند.
+7. برای تغییرات کد PR بساز و CI را روی SHA دقیق بررسی کن؛ پس از merge، CI و Pages را روی SHA دقیق main تأیید کن.
+8. docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی نگه دار.
+
+در پایان نشست، prompt ادامه کار را به‌روز و آماده کپی ارائه کن.»
