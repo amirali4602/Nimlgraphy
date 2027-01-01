@@ -440,3 +440,28 @@ First refresh live main, open PRs, branches and Actions. Previous PR #23 merge S
 Continue implementation on the Sprint 10 branch, inspect all changes and add automated regression tests. Create a PR, verify exact-head CI, reviews, review threads and changed files, then squash merge when checks pass. Verify post-merge CI and Pages against the exact merge SHA. Update docs/PROJECT_STATE.md, docs/ROADMAP.md, docs/DEPLOYMENT.md and this handoff in Persian. Never claim Figma pixel fidelity without an actual screenshot comparison.
 
 At the end, provide an updated ready-to-copy continuation prompt.»
+
+
+## اصلاحیه اجرای Sprint 10 و وضعیت PR #25
+- PR #25: https://github.com/amirali4602/Nimlgraphy/pull/25
+- Branch: feat/sprint-10-nimolgraphy-figma-redesign
+- فایل index.html با HTML مرجع کامل جایگزین شده و هر ۱۷ تصویر داخلی آن حفظ شده‌اند؛ تصاویر Unsplash حذف شده‌اند.
+- بخش‌های home، gallery، about، services و booking، فیلترها، lightbox، انتخاب مدت و رزرو تلگرام پیاده‌سازی شده‌اند.
+- آزمون‌های ساختار و unit موفق‌اند؛ آزمون‌های Playwright در Chromium و Firefox نیز در run 53148797180 روی head 4b6c09a4c765bacf64619f19ab3fe628e06ad2f8 موفق شدند.
+- چون مستندات با این اصلاحیه تغییر می‌کنند، ابتدا CI را روی head نهایی پس از اصلاحیه دوباره اجرا کن؛ سپس changed files، reviews و review threads را بررسی کن و در صورت موفقیت squash merge کن.
+
+## پرامپت آماده نشست بعد
+«Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English; keep repository documentation in Persian. Sprint 10 is the active redesign using the supplied HTML and Figma file. The site remains static HTML/CSS/Vanilla JavaScript.
+
+- Issue #24: https://github.com/amirali4602/Nimlgraphy/issues/24
+- PR #25: https://github.com/amirali4602/Nimlgraphy/pull/25
+- Branch: feat/sprint-10-nimolgraphy-figma-redesign
+- Exact brand: نیمول گرافی.
+- index.html now uses the supplied full HTML and its 17 embedded image assets; no Unsplash photos remain.
+- Five sections and interactions are implemented: home, portfolio, about, services, booking; category filters, keyboard lightbox, package duration and Telegram message submission.
+- CI run 53148797180 passed on previous head 4b6c09a4c765bacf64619f19ab3fe628e06ad2f8, including structural, unit, Playwright browser installation and Chromium/Firefox interaction tests. A documentation sync was committed afterwards, so verify CI on the newest exact PR head before merge.
+- Figma metadata was inspected, but screenshot/design-context requests hit the Starter MCP call limit. Do not claim pixel-perfect matching without screenshot comparison.
+
+Refresh main, PR #25, branches, reviews, review threads and Actions. Verify exact-head CI and inspect all seven changed files. If checks pass and no blocking review threads exist, squash merge PR #25. Verify post-merge CI and Pages deployment on the exact merge SHA. Update Persian project state, roadmap, deployment and handoff docs. End with a refreshed ready-to-copy prompt.»
