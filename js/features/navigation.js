@@ -9,7 +9,6 @@ export function initNavigation() {
     document.body.style.overflow = open ? "hidden" : "";
   }
   button.addEventListener("click", () => setMenuOpen(!menu.classList.contains("on")));
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.classList.contains("on")) { setMenuOpen(false); button.focus(); }
   });
