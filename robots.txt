@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amirali4602.github.io/Nimlgraphy/sitemap.xml
