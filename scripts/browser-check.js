@@ -7,13 +7,14 @@ import { once } from "node:events";
 import { chromium, firefox } from "playwright";
 
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
+const mimeTypes = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
     const filePath = resolve(root, pathname === "/" ? "index.html" : pathname.slice(1));
     if (filePath !== root && !filePath.startsWith(root + sep)) return response.writeHead(403).end("Forbidden");
     const body = await readFile(filePath);
-    response.writeHead(200, { "content-type": extname(filePath) === ".html" ? "text/html; charset=utf-8" : "application/octet-stream" });
+    response.writeHead(200, { "content-type": mimeTypes[extname(filePath)] ?? "application/octet-stream" });
     response.end(body);
   } catch {
     response.writeHead(404).end("Not found");
@@ -30,13 +31,9 @@ async function verify(label, browser) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#home")?.classList.contains("on"));
+    await page.waitForSelector("#posts-grid .post-card");
     assert.equal(await page.title(), "نیمول گرافی | عکاسی عروس، کودک و پرتره", `${label}: wrong title`);
-    const imageState = await page.locator("#home img[data-k]").first().evaluate((img) => ({
-      src: img.src,
-      alt: img.alt,
-      complete: img.complete,
-      naturalWidth: img.naturalWidth
-    }));
+    const imageState = await page.locator("#home img[data-k]").first().evaluate((img) => ({ src: img.src, alt: img.alt, complete: img.complete, naturalWidth: img.naturalWidth }));
     assert.match(imageState.src, /^data:image\//, `${label}: hero image is not embedded`);
     assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: embedded hero image did not load`);
 
@@ -50,6 +47,17 @@ async function verify(label, browser) {
     await page.locator('nav a[href="#gallery"]').first().click();
     await page.waitForFunction(() => document.querySelector("#gallery")?.classList.contains("on"));
     assert.equal(await page.locator("#gallery").evaluate((el) => el.classList.contains("on")), true, `${label}: gallery navigation failed`);
+    await page.locator('nav a[href="#posts"]').first().click();
+    await page.waitForFunction(() => document.querySelector("#posts")?.classList.contains("on"));
+    assert.equal(await page.locator("#posts-grid .post-card").count(), 6, `${label}: first posts batch was not rendered`);
+    await page.locator("#posts-grid .post-cover").first().click();
+    assert.equal(await page.locator("#post-dialog").evaluate((el) => el.open), true, `${label}: post dialog did not open`);
+    assert.ok(await page.locator("#post-dialog-gallery img").count() > 0, `${label}: post images missing in dialog`);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#post-dialog").evaluate((el) => el.open), false, `${label}: Escape did not close post dialog`);
+    await page.locator("#posts-more").click();
+    assert.equal(await page.locator("#posts-grid .post-card").count(), 12, `${label}: show-more did not append posts`);
+
     await page.locator('.chip[data-f="kids"]').click();
     assert.ok(await page.locator("#grid .pic:visible").count() > 0, `${label}: kids filter hid all images`);
     assert.equal(await page.locator('#grid .pic:not([style*="display: none"])').count(), await page.locator('#grid .pic[data-c="kids"]').count(), `${label}: filter did not isolate kids`);
@@ -86,7 +94,7 @@ async function verify(label, browser) {
 
     if (errors.length) throw new Error(`${label}: JavaScript errors: ${errors.join("; ")}`);
     await page.close();
-    process.stdout.write(`PASS ${label}: embedded images, responsive layout, navigation, filters, lightbox, service selection and Telegram booking\n`);
+    process.stdout.write(`PASS ${label}: responsive layout, navigation, Telegram posts, dialog, gallery, services and booking\n`);
   } finally {
     await browser.close();
   }
