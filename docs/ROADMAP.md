@@ -368,3 +368,14 @@
 - File key صحیح: `4KR7KBzG1ksY071Q2XZQhf`؛ لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` منسوخ است.
 - بازخوانی فعلی Figma MCP به سقف فراخوانی پلن Starter برخورد کرد؛ این خطا نشانه نداشتن permission کاربر نیست.
 - در کار بعدی، پس از فراهم شدن امکان فراخوانی، metadata و screenshot واقعی فایل را بررسی و سپس مقایسه بصری را انجام دهید. تا آن زمان pixel-perfect را تأیید نکنید و از کاربر درخواست تکرار لینک نداشته باشید.
+
+
+## Sprint 13 — بازآرایی معماری و پاک‌سازی ساختار
+- [x] استخراج CSS و JavaScript فعال از HTML
+- [x] ایجاد bootstrap کوچک و feature modules مستقل
+- [x] جداسازی داده‌ها از منطق UI
+- [x] حذف فایل‌های prototype بلااستفاده
+- [x] انتقال آرشیو Telegram به مسیر استاندارد و خارج از artifact
+- [x] بازنویسی structural checks و به‌روزرسانی مستندات
+- [x] موفقیت unit، Chromium، Firefox و responsive checks روی head دقیق PR
+- [ ] squash merge و تأیید CI و Pages روی merge SHA دقیق
