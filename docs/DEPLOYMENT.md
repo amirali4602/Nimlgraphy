@@ -121,5 +121,6 @@ workflow فقط این موارد را به `_site` کپی می‌کند:
 ## انتشار پس از PR #20 — ۱۴۰۵/۱۰/۱۱
 - PR #20 با squash merge روی main ادغام شد؛ SHA: `87e45a836141fc36c1c35c36428c1709f04077e7`.
 - CI پیش از merge روی head دقیق PR `6461dee83098420286519fb15fd96d0323051c96` با دو اجرای موفق پایان یافت: `53138636244` و `53138671460`.
-- اجرای خودکار «Publish static site» پس از merge با run `53139894434` روی SHA دقیق merge آغاز شد.
-- نتیجه نهایی انتشار و URL environment باید پس از پایان run تأیید شوند؛ تا آن زمان deployment نهایی این SHA را success اعلام نکن.
+- اجرای خودکار «Publish static site» پس از merge با run `53139894434` روی SHA دقیق merge با نتیجه **success** پایان یافت؛ هر ۸ مرحله موفق شدند.
+- artifact `github-pages`: شناسه `18401886209`، اندازه ۹۸۲۰ بایت، digest برابر `sha256:ddf27137da71089d2a600a60a4c68720e726808cdc4b145bccbfa18798763f6e`.
+- لاگ deploy URL نهایی را تأیید کرد: https://amirali4602.github.io/Nimlgraphy/.
