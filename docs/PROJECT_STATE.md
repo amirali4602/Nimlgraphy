@@ -187,5 +187,5 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - head دقیق PR پیش از merge: `6461dee83098420286519fb15fd96d0323051c96`.
 - هر دو اجرای CI روی head دقیق PR موفق شدند: `53138636244` و `53138671460`؛ هر دو job شامل بررسی ساختار، آزمون واحد، نصب Playwright و آزمون واکنش‌گرایی/تعامل مرورگر با موفقیت پایان یافتند.
 - بررسی reviewها و review threadها خالی بود؛ شش فایل تغییر کرده بود.
-- انتشار Pages پس از merge با run `53139894434` روی SHA دقیق main آغاز شده است؛ وضعیت نهایی deploy باید بررسی شود.
+- انتشار Pages پس از merge با run `53139894434` روی SHA دقیق main با نتیجه success پایان یافت؛ artifact `github-pages` شناسه `18401886209`، اندازه ۹۸۲۰ بایت و digest برابر `sha256:ddf27137da71089d2a600a60a4c68720e726808cdc4b145bccbfa18798763f6e` تولید شد. URL رسمی: https://amirali4602.github.io/Nimlgraphy/.
 - این بخش بر یادداشت‌های قبلی که PR #20 را باز یا CI آن را در حال اجرا معرفی می‌کنند اولویت دارد.
