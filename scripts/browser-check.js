@@ -48,9 +48,10 @@ async function verify(label, browser) {
     const heroLoading = await page.locator(".hero img[data-k]").evaluate((img) => ({ loading: img.loading, fetchPriority: img.fetchPriority }));
     assert.deepEqual(heroLoading, { loading: "eager", fetchPriority: "high" }, `${label}: hero image priority is incorrect`);
     assert.equal(await page.title(), "نیمول گرافی | عکاسی عروس، کودک و پرتره", `${label}: wrong title`);
+    await page.waitForFunction(() => { const image = document.querySelector(".hero img[data-k]"); return image?.complete && image.naturalWidth > 0; });
     const imageState = await page.locator("#home img[data-k]").first().evaluate((img) => ({ src: img.src, alt: img.alt, complete: img.complete, naturalWidth: img.naturalWidth }));
-    assert.match(imageState.src, /^data:image\//, `${label}: hero image is not embedded`);
-    assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: embedded hero image did not load`);
+    assert.match(imageState.src, /assets\/portfolio\/p1\.jpg$/, `${label}: local hero image path is incorrect`);
+    assert.ok(imageState.alt && imageState.naturalWidth > 0, `${label}: external hero image did not load`);
 
     for (const width of [320, 375, 430, 620, 768, 820, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
