@@ -110,3 +110,10 @@
 - [x] آزمون واحد و مرورگر در Chromium و Firefox موفق شد.
 - [x] محتوای زیستی/تجاری، عکس یا caption ساختگی اضافه نشد.
 - [x] مستندات فارسی و handoff نشست بعد به‌روز شدند.
+
+
+## تأیید انتشار نهایی
+- CI پس از merge: run `53159111964` روی SHA `591420ae09de109b7827b5e3b58b06e08f394fb1` با نتیجه success.
+- GitHub Pages: run `53159111871` روی همان SHA با نتیجه success.
+- Artifact: ID `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت، digest `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653`.
+- بررسی artifact.tar تأیید کرد که `robots.txt` و `sitemap.xml` در artifact حضور دارند.
