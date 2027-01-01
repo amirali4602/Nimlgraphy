@@ -119,7 +119,7 @@ test("robots and sitemap expose only the canonical static homepage", async () =>
   const robots = await readFile(new URL("../robots.txt", import.meta.url), "utf8");
   const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
   assert.match(robots, /User-agent: \*/);
-  assert.match(robots, /Allow: \/);
+  assert.ok(robots.includes("Allow: /"));
   assert.match(robots, /Sitemap: https:\/\/amirali4602\.github\.io\/Nimlgraphy\/sitemap\.xml/);
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), ["https://amirali4602.github.io/Nimlgraphy/"]);
 });
