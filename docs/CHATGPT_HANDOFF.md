@@ -371,3 +371,4 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 5. ممیزی keyboard/focus را برای تمام مسیرهای تعاملی کامل کن؛ screen reader دستی، zoom و دستگاه واقعی همچنان بازند.
 6. بررسی link destinations و alt text را تکمیل کن.
 7. اسناد فارسی را همگام نگه دار و در پایان نشست prompt ادامه آماده کپی ارائه کن.»
+- بررسی keyboard عمیق‌تر نشان داد Tab و Shift+Tab در lightbox تک‌دکمه‌ای از مرز dialog خارج می‌شدند؛ شاخه اصلاح کنتراست این focus trap و آزمون Chromium regression را نیز اضافه کرده است.
