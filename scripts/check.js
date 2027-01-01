@@ -73,6 +73,6 @@ const images = [...html.matchAll(/<img\b([^>]*)>/g)].map((match) => match[1]);
 for (const attributes of images) if (!/\balt=/.test(attributes)) throw new Error("هر تصویر باید ویژگی alt داشته باشد.");
 
 const deploy = await readFile(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8");
-if (!deploy.includes("cp -R css js assets _site") || deploy.includes("cp -R refrence")) throw new Error("آرشیو خام Telegram نباید وارد artifact صفحات شود.");
+if (!deploy.includes("cp -R css js assets _site") || !deploy.includes("cp robots.txt sitemap.xml _site/") || deploy.includes("cp -R refrence")) throw new Error("فایل‌های عمومی، robots و sitemap باید منتشر شوند و آرشیو خام Telegram نباید وارد artifact صفحات شود.");
 
 console.log(`ساختار معتبر است؛ HTML برابر ${htmlStats.size.toLocaleString("en-US")} بایت، ${imageEntries.length} تصویر پرتفولیو، ${galleryItems.length} کارت گالری، ${posts.length} پست و ${posts.reduce((sum, post) => sum + post.photos.length, 0)} تصویر کانال بررسی شد.`);
