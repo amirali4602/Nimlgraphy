@@ -1,3 +1,10 @@
+
+
+## اصلاحیه جاری — PR #20
+- PR #20 باز است؛ عنوان: `fix(a11y): improve WCAG AA text contrast`.
+- شاخه: `fix/final-accessibility-contrast-audit`؛ head: `101bfc9ed67563f73b1e2c2c8425156a981680bc`.
+- CI run `53138547357` روی head دقیق در حال اجراست؛ نتیجه نهایی و همه مراحل باید بررسی شوند.
+- handoff و roadmap اکنون PR موجود را منعکس می‌کنند؛ PR را دوباره ایجاد نکن.
 # تحویل پروژه به نشست بعدی
 
 ## پروژه
@@ -266,3 +273,30 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 3. برای شخصی‌سازی نهایی، از نیما عکس‌های مجاز، متن بیوگرافی، توضیح پروژه‌ها و اطلاعات تماس تأییدشده دریافت کن؛ تا آن زمان نمونه‌ها را واضحاً نمونه نگه دار.
 4. هر تغییر را با CI روی SHA دقیق بررسی کن؛ فقط پس از عبور gateها squash merge کن و deployment خودکار را بررسی کن.
 5. اسناد PROJECT_STATE، ROADMAP، CHATGPT_HANDOFF و DEPLOYMENT را فارسی به‌روز نگه دار و در پایان پرامپت آماده نشست بعد بده.»
+
+
+## وضعیت زنده — پس از PR #19 و ممیزی کنتراست
+- PR #19 ادغام شده است؛ main: `4e8f78a371895b7cbc566b9a4d604a282fc0761b`.
+- CI پس از merge: run `53138336125` روی SHA دقیق main با نتیجه success؛ تمام مراحل validate، ۲۱ آزمون واحد و Playwright موفق شدند.
+- Pages پس از merge: run `53138336089` روی همان SHA با نتیجه success؛ artifact `github-pages` شناسه `18400039180`، اندازه ۹۷۷۱ بایت.
+- URL ثبت‌شده در لاگ رسمی deploy: https://amirali4602.github.io/Nimlgraphy/
+- بررسی مستقل رندر عمومی هنوز انجام نشده است؛ ابزار web نتوانست URL را باز کند و ابزار مرورگر جایگزین نیز به علت موجودنبودن اعتبار حساب قابل اجرا نبود.
+- ممیزی دستی کد، مشکل کنتراست برخی متن‌های کم‌رنگ و accent را پیدا کرد. شاخه `fix/final-accessibility-contrast-audit` اصلاح رنگ‌ها و آزمون محاسبه WCAG AA را دارد؛ head فعلی هنگام ساخت این handoff برابر `101bfc9ed67563f73b1e2c2c8425156a981680bc` است و PR/CI آن باید تازه‌سازی شود.
+- تصاویر Unsplash نمونه‌اند و هیچ اطلاعات شخصی، عکس، پروژه، مکان یا راه تماس واقعی نیما نباید حدس زده شود.
+- آزمون خودکار responsive و interaction موفق است؛ آزمون دستی دستگاه واقعی، screen reader و zoom همچنان باز است.
+
+## پرامپت آماده نشست بعد
+«ادامه Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+با من انگلیسی صحبت کن؛ تمام مستندات مخزن فارسی باشند. فقط HTML، CSS و Vanilla JavaScript با ES Modules مجاز است. اطلاعات شخصی، عکس واقعی، پروژه، مکان، تماس یا دامنه نیما را جعل نکن.
+
+ابتدا وضعیت زنده main، PRها، branchها، reviewها، changed files و Actions را تازه کن.
+- PR #19 ادغام شده؛ main SHA: `4e8f78a371895b7cbc566b9a4d604a282fc0761b`.
+- CI پس از merge run `53138336125` موفق شد؛ ۲۱ آزمون واحد و آزمون‌های Playwright سبز هستند.
+- Pages deploy run `53138336089` روی همان SHA موفق شد؛ artifact `github-pages` شناسه `18400039180` و URL رسمی https://amirali4602.github.io/Nimlgraphy/ است.
+- شاخه اصلاح کنتراست: `fix/final-accessibility-contrast-audit`؛ head ثبت‌شده `101bfc9ed67563f73b1e2c2c8425156a981680bc`. PR #20 اکنون باز است؛ CI run `53138547357` روی head دقیق `101bfc9ed67563f73b1e2c2c8425156a981680bc` در حال اجراست. نتیجه را تازه‌سازی کن، همه jobها/stepها و reviewها را بررسی کن و فقط پس از موفقیت کامل squash merge کن.
+- پس از merge، CI و Pages deploy را روی SHA دقیق main بررسی کن.
+- بررسی مستقل صفحه عمومی را در صورت دسترسی مرورگر انجام بده؛ اگر دسترسی نبود، آن را صریحاً باز نگه دار و موفقیت deployment را تأیید بصری معرفی نکن.
+- ممیزی WCAG AA، responsive، keyboard، dialog/lightbox، alt text، لینک‌ها و محتوای نمونه را ادامه بده. آزمون دستی screen reader، zoom و دستگاه واقعی هنوز لازم است.
+- تصاویر نمونه Unsplash و placeholderهای بیوگرافی/تماس را فقط با محتوای واقعی و مجاز نیما جایگزین کن.
+- docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی به‌روز نگه دار و در پایان prompt آماده نشست بعد ارائه بده.»
