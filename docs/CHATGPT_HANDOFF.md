@@ -410,3 +410,33 @@ PR #16 ادغام شده است؛ head دقیق `fbed53fbb744f32a148cc0e6d18d978
 8. docs/PROJECT_STATE.md، docs/ROADMAP.md، docs/DEPLOYMENT.md و docs/CHATGPT_HANDOFF.md را فارسی نگه دار.
 
 در پایان نشست، prompt ادامه کار را به‌روز و آماده کپی ارائه کن.»
+
+
+## Sprint 10 — وضعیت شروع بازطراحی نیمول گرافی
+- Issue #24: https://github.com/amirali4602/Nimlgraphy/issues/24
+- Branch: feat/sprint-10-nimolgraphy-figma-redesign
+- مرجع HTML: فایل پیوست گفتگو با نام «نیمول گرافی (2).html»؛ شامل ۱۷ تصویر embedded و پنج بخش اصلی سایت.
+- مرجع Figma: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf/Nimolgraphy?node-id=0-1
+- ساختار Figma قابل خواندن بود، اما screenshot و design context به‌علت سقف فراخوانی Figma MCP در پلن Starter در دسترس نشد؛ pixel-perfect را تأیید نکن.
+- CI و Pages مربوط به merge قبلی PR #23 با runهای 53147270633 و 53147270672 هر دو success هستند.
+- پیاده‌سازی Sprint 10 هنوز انجام و PR نشده است.
+
+## پرامپت آماده نشست بعد
+«Continue Nimlgraphy: https://github.com/amirali4602/Nimlgraphy
+
+Speak English with me; keep all repository documentation in Persian. The project must remain a static HTML/CSS/Vanilla JavaScript website (no framework, backend or database). Never invent Nima’s photos, biography, experience, location or contact details.
+
+Sprint 10 is active:
+- Issue #24: https://github.com/amirali4602/Nimlgraphy/issues/24
+- Branch: feat/sprint-10-nimolgraphy-figma-redesign
+- Figma: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf/Nimolgraphy?node-id=0-1
+- HTML source and its embedded images are attached in the conversation as نیمول گرافی (2).html; use its 17 embedded image assets and supplied content.
+- Figma metadata shows five main sections: home, portfolio, about, services and booking. Screenshot/design-context calls were blocked by the Figma Starter MCP rate limit, so do not claim pixel-perfect visual verification until access is restored.
+- Design direction: Persian RTL, charcoal/dark surfaces, cream text and muted gold accents. Exact brand name: نیمول گرافی.
+- Keep the existing static architecture and implement responsive navigation, gallery filters/lightbox, services package selection and Telegram booking message.
+
+First refresh live main, open PRs, branches and Actions. Previous PR #23 merge SHA was 33c7d839c6a417b47292b67d1aa027473b2e0a73; its post-merge CI run 53147270633 and Pages run 53147270672 both succeeded. Verify current main rather than assuming it has not moved.
+
+Continue implementation on the Sprint 10 branch, inspect all changes and add automated regression tests. Create a PR, verify exact-head CI, reviews, review threads and changed files, then squash merge when checks pass. Verify post-merge CI and Pages against the exact merge SHA. Update docs/PROJECT_STATE.md, docs/ROADMAP.md, docs/DEPLOYMENT.md and this handoff in Persian. Never claim Figma pixel fidelity without an actual screenshot comparison.
+
+At the end, provide an updated ready-to-copy continuation prompt.»
