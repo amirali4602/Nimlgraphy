@@ -55,8 +55,11 @@
 - دامنه canonical، CNAME و تصویر اجتماعی فقط با اطلاعات واقعی و تأییدشده اضافه شوند.
 
 ## مرجع Figma
-https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
-دسترسی قبلی موفق نبود؛ پیاده‌سازی به‌عنوان تطبیق قطعی Figma معرفی نشود.
+- لینک مرجع فعلی که کاربر مستقیماً تأیید کرده است: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- File key: `4KR7KBzG1ksY071Q2XZQhf`.
+- لینک قدیمی `gHHjQnHUyFG4aK7gA6Qb6v` منسوخ است و نباید در کارهای جدید استفاده شود.
+- درخواست بازخوانی Figma MCP در نشست اخیر به سقف فراخوانی پلن Starter برخورد کرد؛ این موضوع اثبات‌کننده مشکل permission یا نبود دسترسی در حساب کاربر نیست.
+- تا زمان دریافت screenshot/design context معتبر و مقایسه با سایت، pixel-perfect بودن را تأیید نکنید.
 
 ## چک‌لیست پیش از انتشار عمومی
 - [x] تأیید CI پس از merge روی main؛ run `53011478613` موفق شد
@@ -335,3 +338,10 @@ https://www.figma.com/design/gHHjQnHUyFG4aK7gA6Qb6v/
 - CI پس از merge با run `53159111964` و Pages deploy با run `53159111871` روی همین SHA هر دو با نتیجه success پایان یافتند. Artifact شناسه `18408903600`، حجم ۲٬۹۹۲٬۰۰۷ بایت و digest برابر `sha256:2c03eaa8bf8b4a4fadf6ee6ba1b1e1d38135f4b97d8390e94d82c56816691653` است؛ وجود `robots.txt` و `sitemap.xml` در artifact نیز بررسی شد.
 - URL رسمی: https://amirali4602.github.io/Nimlgraphy/
 - workflow انتشار اکنون `robots.txt` و `sitemap.xml` را نیز در artifact قرار می‌دهد.
+
+
+## اصلاحیه مرجع Figma — ۱۴۰۶/۱۰/۱۱
+- کاربر لینک فعلی فایل Figma را مستقیماً ارائه و تأیید کرد: https://www.figma.com/design/4KR7KBzG1ksY071Q2XZQhf
+- فایل مرجع محلی `design/figma-reference.md` و راهنمای ادامه کار باید از همین لینک و File key استفاده کنند.
+- ابزار Figma MCP در تلاش فعلی به سقف فراخوانی پلن Starter برخورد کرد؛ بنابراین screenshot یا design context تازه دریافت نشد. این محدودیت ابزار را با مشکل permission حساب کاربر اشتباه نگیرید و از کاربر نخواهید لینک را دوباره ارسال کند.
+- اطلاعات ساختاری قبلی Sprint 10 در این سند، تا زمان بازخوانی مجدد، صرفاً سابقه ثبت‌شده است؛ جزئیات تازه‌ای از طراحی حدس زده نشود.
