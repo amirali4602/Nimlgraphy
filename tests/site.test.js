@@ -82,5 +82,5 @@ test("all local fragment links resolve to unique IDs", () => {
 test("photography image elements have meaningful alternative text", () => {
   const images = [...html.matchAll(/<img\b([^>]*)>/g)].map((match) => match[1]);
   assert.ok(images.length >= 15);
-  assert.match(attributes, /alt=/);
+  for (const attributes of images) assert.match(attributes, /alt=/);
 });
